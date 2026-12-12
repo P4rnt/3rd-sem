@@ -562,9 +562,9 @@ function LandingPage({
               </a>
               <div className="broad-trust-status" aria-label="Source and review status">
                 <p>
-                  <b>Verified against source PDFs:</b> the official source portal is linked; map-by-map checks are not recorded yet. <a href={sitePath("/about/sources-and-review/")}>Source notes</a>
+                  <b>Source PDFs:</b> the official source portal is linked; map-by-map checks are not recorded yet. <a href={sitePath("/about/sources-and-review/")}>Source notes</a>
                 </p>
-                <p><b>Expert reviewed:</b> reviewer sign-off is not recorded yet.</p>
+                <p><b>Expert review:</b> reviewer sign-off is not recorded yet.</p>
               </div>
               <p className="broad-availability">
                 Independent project, not the official board website.
@@ -572,23 +572,27 @@ function LandingPage({
             </div>
             <figure className="broad-hero-image">
               <div className="broad-photo-frame">
-              <img
-                src="https://images.pexels.com/photos/18650478/pexels-photo-18650478.jpeg?auto=compress&cs=tinysrgb&w=1600"
-                alt="Two children reading a book together in a classroom in Gurugram, India"
-                width="1280"
-                height="853"
-                fetchPriority="high"
-              />
+                <img
+                  src={sitePath("/images/landing-hero-illustration.webp")}
+                  alt="Hand-drawn illustration of a student reviewing mechanical drawings beside a chalkboard of engineering sketches"
+                  width="1200"
+                  height="896"
+                  fetchPriority="high"
+                />
+                <svg
+                  className="broad-hero-motion-mark"
+                  viewBox="0 0 124 54"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path className="broad-motion-path" d="M5 43 C28 8 67 8 101 28" />
+                  <path className="broad-motion-arrow" d="M94 17 L104 29 L89 31" />
+                  <circle className="broad-motion-dot" cx="105" cy="29" r="3" />
+                </svg>
               </div>
               <figcaption>
                 <span>Saath padhna, saath samajhna.</span>
-                <a
-                  href="https://www.pexels.com/photo/two-children-reading-in-a-classroom-18650478/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Photo: school projects / Pexels
-                </a>
+                <span>Original illustration made for 3rd-sem</span>
               </figcaption>
             </figure>
           </div>
