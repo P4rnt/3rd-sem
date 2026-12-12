@@ -1,6 +1,8 @@
 node_modules/
 .next/
 out/
+/public/pdf.worker.min.mjs
+/public/PDFJS-LICENSE.txt
 coverage/
 .env*
 !.env.example

@@ -2,14 +2,14 @@
   "name": "3rd-sem — Syllabus Learning",
   "short_name": "3rd-sem",
   "description": "Learn your syllabus, one step at a time.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f8f7f2",
   "theme_color": "#f8f7f2",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

@@ -1,32 +1,34 @@
-import { NextResponse } from "next/server";
-import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
-
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 const maxBytes = 15 * 1024 * 1024;
 
-export async function POST(request: Request) {
-  const form = await request.formData();
-  const file = form.get("file");
+export type ParsedPdfOutline = {
+  pages: number;
+  words: number;
+  courseCodes: string[];
+  unitHeadings: string[];
+};
+
+/** Parse a selectable-text PDF locally in the learner's browser. */
+export async function parsePdf(file: File): Promise<ParsedPdfOutline> {
   if (
-    !(file instanceof File) ||
     !file.name.toLowerCase().endsWith(".pdf") ||
     (file.type && file.type !== "application/pdf")
   ) {
-    return NextResponse.json({ error: "Choose a PDF file." }, { status: 400 });
+    throw new Error("Choose a PDF file.");
   }
   if (file.size > maxBytes) {
-    return NextResponse.json(
-      { error: "PDF must be 15 MB or smaller." },
-      { status: 413 },
-    );
+    throw new Error("PDF must be 15 MB or smaller.");
   }
 
-  try {
-    const pdf = await getDocument({
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/pdf.worker.min.mjs`;
+  const pdf = await pdfjs
+    .getDocument({
       data: new Uint8Array(await file.arrayBuffer()),
       isEvalSupported: false,
-    }).promise;
+    })
+    .promise;
+
+  try {
     const pages: string[] = [];
     for (let number = 1; number <= pdf.numPages; number += 1) {
       const page = await pdf.getPage(number);
@@ -35,6 +37,7 @@ export async function POST(request: Request) {
         content.items.map((item) => ("str" in item ? item.str : "")).join(" "),
       );
     }
+
     const text = pages.join("\n");
     const courseCodes = [...new Set(text.match(/\b\d{7}\b/g) ?? [])];
     const seen = new Set<string>();
@@ -58,7 +61,7 @@ export async function POST(request: Request) {
           topicStart > 0 ? section.slice(0, topicStart) : section.slice(0, 140)
         )
           .replace(/\s+/g, " ")
-          .replace(/\s+[A-Z]{1,3}\d?\s+\d+.*$/, "")
+          .replace(/\s+[A-Z]{1,3}\s?\d?\s+\d+.*$/, "")
           .trim();
         if (title.length < 4 || title.length > 130) continue;
         seen.add(identity);
@@ -67,23 +70,14 @@ export async function POST(request: Request) {
         );
       }
     });
-    return NextResponse.json({
-      name: file.name,
+
+    return {
       pages: pdf.numPages,
       words: text.trim().split(/\s+/).length,
       courseCodes,
       unitHeadings: unitHeadings.slice(0, 60),
-      needsReview: true,
-      stored: false,
-    });
-  } catch (error) {
-    console.error("PDF parse failed", error);
-    return NextResponse.json(
-      {
-        error:
-          "We could not read this PDF. Try a text-based PDF or check its password.",
-      },
-      { status: 422 },
-    );
+    };
+  } finally {
+    await pdf.destroy();
   }
 }

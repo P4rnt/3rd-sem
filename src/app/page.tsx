@@ -28,6 +28,7 @@ import {
 import { copy, type Language } from "@/lib/i18n";
 import { courses, type Course } from "@/lib/syllabus";
 import { learningReferences } from "@/lib/references";
+import { parsePdf } from "@/lib/parse-pdf";
 
 type Screen =
   | "home"
@@ -118,7 +119,7 @@ export default function App() {
       /* Start fresh if local data is unreadable. */
     }
     if ("serviceWorker" in navigator)
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     const install = (event: Event) => {
       event.preventDefault();
       setInstallPrompt(event);
@@ -165,16 +166,8 @@ export default function App() {
     setMessage("Reading PDF text for review…");
     const docs: Document[] = await Promise.all(
       files.map(async (file, index) => {
-        const form = new FormData();
-        form.append("file", file);
         try {
-          const response = await fetch("/api/parse", {
-            method: "POST",
-            body: form,
-          });
-          const result = await response.json();
-          if (!response.ok)
-            throw new Error(result.error ?? "Could not parse this PDF.");
+          const result = await parsePdf(file);
           return {
             name: file.name,
             role:
@@ -1112,9 +1105,9 @@ function UploadPage({
             )}
           </button>
           <p className="privacy-note">
-            <ShieldCheck size={15} /> PDFs are sent to this app's parser for a
-            temporary preview, then discarded. Only names and outline metadata
-            are saved in this browser.
+            <ShieldCheck size={15} /> PDFs are parsed locally in this browser
+            and are not uploaded. Only filenames and outline metadata are saved
+            in this browser.
           </p>
         </section>
         <aside className="upload-aside">

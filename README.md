@@ -11,12 +11,17 @@ npm run dev
 
 `npm run build` creates a production build; `npm run typecheck` checks TypeScript.
 
+## Deploy on GitHub Pages
+
+The GitHub Actions workflow in `.github/workflows/pages.yml` builds a static export from the active Arena branch and publishes it under the repository path. The PDF outline parser runs locally in the browser so the published site does not depend on a server API. The workflow does not deploy `main`.
+
 ## Current prototype
 
 - Responsive dashboard, course/unit map, content-pending lesson shell, review/exam placeholders, progress, profile, and multi-PDF upload/review screens.
 - English/Hindi/Hinglish selector; device language is suggested on first visit and can be changed.
 - Select multiple PDFs as separate syllabus spaces or combine syllabus, exam pattern and notes in one space.
-- The server extracts course codes and unit headings for student correction. PDF bytes and extracted body text are discarded after parsing; only source names and corrected outline metadata are saved in the browser. Scanned/image-only PDFs require OCR, which is not yet included.
+- Selectable-text PDFs are parsed locally in the browser for student correction; PDF bytes and extracted body text are not uploaded. Only filenames and outline metadata are saved in the browser. Scanned/image-only PDFs require OCR, which is not yet included.
+- The PDF.js worker is copied from the installed dependency at build time; its Apache 2.0 license is included in the deployed output as `PDFJS-LICENSE.txt`.
 - PWA manifest, icon, offline shell, and browser-local preferences.
 - Supabase schema groundwork with row-level access policies is in `supabase/migrations/`; it has not been applied to a live project.
 

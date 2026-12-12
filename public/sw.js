@@ -1,9 +1,16 @@
-const CACHE = "3rd-sem-shell-v1";
-const SHELL = ["/", "/manifest.webmanifest", "/icon.svg"];
+const CACHE = "3rd-sem-shell-v2";
+const scopeUrl = new URL("./", self.location.href);
+const SHELL = [
+  scopeUrl.href,
+  new URL("manifest.webmanifest", scopeUrl).href,
+  new URL("icon.svg", scopeUrl).href,
+];
+
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)));
   self.skipWaiting();
 });
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
@@ -16,14 +23,17 @@ self.addEventListener("activate", (event) => {
   );
   self.clients.claim();
 });
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
+  const url = new URL(request.url);
   if (
     request.method !== "GET" ||
-    new URL(request.url).origin !== self.location.origin ||
-    new URL(request.url).pathname.startsWith("/api/")
+    url.origin !== self.location.origin ||
+    !url.pathname.startsWith(scopeUrl.pathname)
   )
     return;
+
   event.respondWith(
     fetch(request)
       .then((response) => {
@@ -36,7 +46,9 @@ self.addEventListener("fetch", (event) => {
       .catch(
         async () =>
           (await caches.match(request)) ||
-          (request.mode === "navigate" ? caches.match("/") : Response.error()),
+          (request.mode === "navigate"
+            ? caches.match(scopeUrl.href)
+            : Response.error()),
       ),
   );
 });
