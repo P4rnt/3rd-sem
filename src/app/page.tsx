@@ -498,167 +498,121 @@ function LandingPage({
           />
         </button>
         <nav className="landing-links" aria-label="Landing page">
-          <a href="#course-map">Learning paths</a>
+          <a href="#learning-paths">Learning paths</a>
           <a href="#how-it-works">How it works</a>
           <button onClick={onSources}>About &amp; sources</button>
         </nav>
-        <button className="landing-nav-cta" onClick={onEnter}>
-          Start learning <ChevronRight size={16} />
-        </button>
+        <a className="landing-nav-cta" href="#learning-paths">
+          Find your path <ChevronRight size={16} />
+        </a>
       </header>
 
       <div id="landing-main">
         <section className="landing-hero">
-          <div className="landing-copy">
-            <div className="landing-kicker">
-              <span className="landing-kicker-dot" /> LEARNING, WITH DIRECTION
+          <div className="landing-hero-panel">
+            <div className="landing-copy">
+              <div className="landing-kicker">
+                <span className="landing-kicker-dot" /> ONE HOME FOR MANY
+                LEARNING GOALS
+              </div>
+              <h1>
+                A learning home for
+                <br />
+                <span>every next step.</span>
+              </h1>
+              <p className="landing-lede">
+                We’re building clear, source-aware paths for school learners,
+                entrance aspirants, and diploma students—one reviewed pathway at
+                a time.
+              </p>
+              <div className="landing-actions">
+                <a className="landing-primary" href="#learning-paths">
+                  Explore learning paths <ChevronRight size={18} />
+                </a>
+                <button className="landing-secondary" onClick={onExplore}>
+                  Open the current pilot
+                </button>
+              </div>
+              <div className="landing-proof-row">
+                <span>
+                  <ShieldCheck size={15} /> Learning content is human-reviewed
+                </span>
+                <span>
+                  <ExternalLink size={15} /> Sources and rights stay visible
+                </span>
+              </div>
             </div>
-            <h1>
-              A clearer way to find
-              <br />
-              <span>your learning path.</span>
-            </h1>
-            <p className="landing-lede">
-              Begin with a thoughtfully organized course map. Keep sources in
-              view, learn at your pace, and take the next step when you’re
-              ready.
-            </p>
-            <div className="landing-actions">
-              <button className="landing-primary" onClick={onExplore}>
-                Explore learning paths <ChevronRight size={18} />
-              </button>
-              <a className="landing-secondary" href="#how-it-works">
-                How it works
-              </a>
-            </div>
-            <div className="landing-proof-row">
-              <span>
-                <Check size={15} /> Start with SBTE Mechanical · Semester III
-              </span>
-              <span>
-                <ShieldCheck size={15} /> Human-review first
-              </span>
+
+            <div className="hero-path-card" aria-label="Learning path overview">
+              <div className="hero-path-card-head">
+                <div>
+                  <span className="hero-path-overline">
+                    YOUR LEARNING JOURNEY
+                  </span>
+                  <h2>Choose a direction</h2>
+                </div>
+                <span className="hero-path-count">01 / 04</span>
+              </div>
+              <div className="hero-path-list">
+                <div className="hero-path-row">
+                  <span className="hero-path-index">01</span>
+                  <span className="hero-path-title">
+                    <b>School &amp; NCERT</b>
+                    <small>Classes 8–12 · all boards</small>
+                  </span>
+                  <span className="hero-path-state">Planned</span>
+                </div>
+                <div className="hero-path-row">
+                  <span className="hero-path-index">02</span>
+                  <span className="hero-path-title">
+                    <b>JEE &amp; NEET</b>
+                    <small>Entrance preparation</small>
+                  </span>
+                  <span className="hero-path-state">Planned</span>
+                </div>
+                <button
+                  className="hero-path-row hero-path-current"
+                  onClick={onExplore}
+                >
+                  <span className="hero-path-index">03</span>
+                  <span className="hero-path-title">
+                    <b>Diploma</b>
+                    <small>All branches &amp; semesters</small>
+                  </span>
+                  <span className="hero-path-state is-live">Pilot</span>
+                </button>
+                <div className="hero-path-row">
+                  <span className="hero-path-index">04</span>
+                  <span className="hero-path-title">
+                    <b>College &amp; beyond</b>
+                    <small>More learning goals</small>
+                  </span>
+                  <span className="hero-path-state">Planned</span>
+                </div>
+              </div>
+              <div className="hero-pilot-note">
+                <span className="pilot-dot" />
+                <span>
+                  <small>FIRST PILOT</small>
+                  <b>Bihar · SBTE · Mechanical · Semester III</b>
+                </span>
+                <ChevronRight size={17} />
+              </div>
             </div>
           </div>
-
-          <figure
-            className="journey-illustration"
-            aria-label="Illustrated learning journey"
-          >
-            <div className="journey-label journey-label-school">SCHOOL</div>
-            <div className="journey-label journey-label-entrance">
-              JEE · NEET
-            </div>
-            <div className="journey-label journey-label-diploma">DIPLOMA</div>
-            <div className="journey-label journey-label-college">COLLEGE</div>
-            <svg
-              viewBox="0 0 520 430"
-              role="img"
-              aria-labelledby="journey-title journey-desc"
-            >
-              <title id="journey-title">Many paths, one place to learn</title>
-              <desc id="journey-desc">
-                A hand-drawn path rises from an open book, joining small
-                milestones and a discovery spark.
-              </desc>
-              <path
-                d="M72 298C141 249 130 190 211 183s62-79 138-82 59-32 81-53"
-                fill="none"
-                stroke="#E8E2DF"
-                strokeWidth="2"
-                strokeDasharray="3 9"
-                strokeLinecap="round"
-              />
-              <path
-                d="M75 299C142 253 142 213 201 204s66-82 128-83 79-30 100-58"
-                fill="none"
-                stroke="#F85326"
-                strokeWidth="5"
-                strokeLinecap="round"
-              />
-              <circle
-                cx="119"
-                cy="267"
-                r="8"
-                fill="#F85326"
-                stroke="#FFFDF9"
-                strokeWidth="5"
-              />
-              <circle
-                cx="203"
-                cy="203"
-                r="8"
-                fill="#F85326"
-                stroke="#FFFDF9"
-                strokeWidth="5"
-              />
-              <circle
-                cx="329"
-                cy="120"
-                r="8"
-                fill="#F85326"
-                stroke="#FFFDF9"
-                strokeWidth="5"
-              />
-              <path
-                d="M426 37l6 13 14 6-14 6-6 14-6-14-14-6 14-6z"
-                fill="#F85326"
-              />
-              <path
-                d="M80 315c43-5 76 2 109 29 33-27 65-34 109-29v45c-41-4-75 4-109 30-33-26-67-34-109-30z"
-                fill="#FFFEFA"
-                stroke="#231D1F"
-                strokeWidth="4"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M189 344v46M94 326c31-2 62 6 95 22 34-16 65-24 96-22"
-                fill="none"
-                stroke="#231D1F"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              <path
-                d="M101 335c29 0 57 8 88 24m-84-15c25 2 50 10 73 22m30-7c23-12 47-20 70-23m-70 33c24-12 49-19 74-20"
-                fill="none"
-                stroke="#F4E8E4"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M45 392c39 12 88 17 144 17s105-5 144-17"
-                fill="none"
-                stroke="#F85326"
-                strokeWidth="2"
-                strokeLinecap="round"
-                opacity=".8"
-              />
-            </svg>
-            <figcaption>
-              <span className="caption-rule" />
-              One thoughtful place for every next step.
-            </figcaption>
-            <div className="journey-availability">
-              <span className="availability-mark" />
-              <span>
-                <b>Available now</b>
-                <small>SBTE Bihar · Mechanical · Semester III</small>
-              </span>
-            </div>
-          </figure>
         </section>
 
         <section
           className="landing-trust-strip"
-          aria-label="Product principles"
+          aria-label="Platform principles"
         >
           <div>
             <span className="trust-icon">
               <BookOpen size={18} />
             </span>
             <span>
-              <b>Start with a clear map</b>
-              <small>Units organized around a real syllabus</small>
+              <b>One platform</b>
+              <small>Many ages, subjects, and goals</small>
             </span>
           </div>
           <div>
@@ -683,50 +637,96 @@ function LandingPage({
 
         <section
           className="learning-journeys"
-          aria-label="Learning platform vision"
+          id="learning-paths"
+          aria-label="Learning paths"
         >
-          <div>
-            <p className="landing-section-kicker">ONE PLATFORM, MANY GOALS</p>
-            <h2>
-              Different goals.
-              <br />A considered place to begin.
-            </h2>
+          <div className="learning-journeys-heading">
+            <p className="landing-section-kicker">
+              BUILT FOR DIFFERENT LEARNING GOALS
+            </p>
+            <h2>Find the path that feels like yours.</h2>
+            <p>
+              The platform is growing across school, entrance preparation, and
+              diploma learning. We’ll open each path as its map is researched
+              and reviewed.
+            </p>
           </div>
-          <div
-            className="journey-categories"
-            aria-label="Future learning paths"
-          >
-            <span>
-              School <small>planned</small>
-            </span>
-            <span>
-              JEE &amp; NEET <small>planned</small>
-            </span>
-            <span>
-              Diploma <small>available now</small>
-            </span>
-            <span>
-              College <small>planned</small>
-            </span>
+          <div className="learning-path-grid">
+            <article className="learning-path-card">
+              <span className="learning-path-number">01</span>
+              <span className="learning-path-icon">
+                <BookOpen size={20} />
+              </span>
+              <p className="learning-path-kicker">SCHOOL &amp; NCERT</p>
+              <h3>Classes 8–12</h3>
+              <p className="learning-path-description">
+                Course maps for NCERT and state-board learners.
+              </p>
+              <span className="learning-path-status">In planning</span>
+            </article>
+            <article className="learning-path-card">
+              <span className="learning-path-number">02</span>
+              <span className="learning-path-icon">
+                <Target size={20} />
+              </span>
+              <p className="learning-path-kicker">ENTRANCE PREP</p>
+              <h3>JEE &amp; NEET</h3>
+              <p className="learning-path-description">
+                Structured preparation paths for engineering and medical
+                aspirants.
+              </p>
+              <span className="learning-path-status">In planning</span>
+            </article>
+            <button
+              className="learning-path-card learning-path-active"
+              onClick={onExplore}
+            >
+              <span className="learning-path-number">03</span>
+              <span className="learning-path-icon">
+                <Library size={20} />
+              </span>
+              <p className="learning-path-kicker">DIPLOMA</p>
+              <h3>All branches &amp; semesters</h3>
+              <p className="learning-path-description">
+                Starting with Bihar SBTE Mechanical · Semester III.
+              </p>
+              <span className="learning-path-status is-live">
+                Current pilot <ChevronRight size={14} />
+              </span>
+            </button>
+            <article className="learning-path-card">
+              <span className="learning-path-number">04</span>
+              <span className="learning-path-icon">
+                <Sparkles size={20} />
+              </span>
+              <p className="learning-path-kicker">MORE TO COME</p>
+              <h3>College &amp; beyond</h3>
+              <p className="learning-path-description">
+                Room to grow into new subjects and learning goals.
+              </p>
+              <span className="learning-path-status">In planning</span>
+            </article>
           </div>
-          <p className="journey-note">
-            More learning paths will appear here as their course maps are
-            researched and reviewed.
+          <p className="learning-path-footnote">
+            Only the Bihar SBTE Mechanical Semester III course map is in the
+            current pilot; other paths are not live yet.
           </p>
         </section>
 
         <section className="landing-course-section" id="course-map">
           <div className="landing-section-heading">
             <div>
-              <p className="landing-section-kicker">AVAILABLE LEARNING PATH</p>
-              <h2>Start with the course map.</h2>
+              <p className="landing-section-kicker">
+                CURRENT DIPLOMA PILOT · BIHAR
+              </p>
+              <h2>Mechanical · Semester III</h2>
               <p>
-                Browse the nine Semester III courses. Open a subject to see its
-                unit structure and source notes.
+                Explore the nine SBTE course maps. Unit structure and source
+                notes are visible; lesson content remains pending expert review.
               </p>
             </div>
             <button className="landing-text-link" onClick={onExplore}>
-              View all courses <ChevronRight size={16} />
+              Open all nine courses <ChevronRight size={16} />
             </button>
           </div>
           <div className="landing-course-grid">
@@ -767,26 +767,24 @@ function LandingPage({
               <span>01</span>
               <BookOpen size={21} />
               <h3>Find your direction</h3>
-              <p>
-                Choose a course map that matches the syllabus you are studying.
-              </p>
+              <p>Choose a learning path that matches your goal.</p>
             </article>
             <article>
               <span>02</span>
               <ExternalLink size={21} />
               <h3>Study with structure</h3>
               <p>
-                See the units, references, and notes together in one calm
+                See course maps, references, and notes together in one
                 workspace.
               </p>
             </article>
             <article>
               <span>03</span>
               <ShieldCheck size={21} />
-              <h3>See what comes next</h3>
+              <h3>Learn with confidence</h3>
               <p>
-                Track your progress; learning content waits for human and
-                subject-expert review.
+                Materials wait for human authors and subject experts to review
+                them.
               </p>
             </article>
           </div>
@@ -844,7 +842,7 @@ function LandingPage({
                 Entrance preparation <small>JEE · IIT · NEET</small>
               </li>
               <li>
-                Diploma <small>Semesters 3–6</small>
+                Diploma <small>All branches · semesters 3–6</small>
               </li>
               <li>College &amp; beyond</li>
             </ul>
@@ -870,8 +868,8 @@ function LandingPage({
               MIT software license <ExternalLink size={13} />
             </a>
             <p className="footer-rights-note">
-              The software license does not cover third-party learning content.
-              Each source keeps its own rights and attribution requirements.
+              Software licensing does not cover third-party learning materials.
+              Each item keeps its own rights and attribution requirements.
             </p>
           </div>
         </div>
