@@ -5589,3 +5589,85 @@
     margin: 0;
   }
 }
+
+/* Approved hero artwork: the copy sits directly on its quiet text-safe paper area. */
+.broad-home .broad-hero-overlap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: 0;
+  background: var(--brand-neutral);
+}
+.broad-home .broad-hero-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 57px 20%;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  overflow: hidden;
+  pointer-events: none;
+}
+.broad-home .broad-hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+}
+.broad-home .broad-hero-overlap .broad-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: 0;
+  min-height: 610px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.broad-home .broad-hero-overlap .broad-hero-copy {
+  grid-column: 1 / 8;
+  max-width: 690px;
+  padding: 12px 18px 12px 0;
+  border: 0;
+  background: transparent;
+}
+.broad-home .broad-hero-overlap h1 {
+  max-width: 14ch;
+  text-wrap: pretty;
+}
+.broad-home .broad-hero-overlap .broad-hero-image { display: none; }
+@media (max-width: 1000px) and (min-width: 761px) {
+  .broad-home .broad-hero-art { left: 15%; }
+  .broad-home .broad-hero-overlap .broad-hero-inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    min-height: 570px;
+  }
+  .broad-home .broad-hero-overlap .broad-hero-copy { grid-column: 1 / 8; }
+}
+@media (max-width: 760px) {
+  .broad-home .broad-hero-art {
+    inset: auto 0 49px 0;
+    height: 300px;
+    opacity: .74;
+  }
+  .broad-home .broad-hero-art img {
+    object-position: right bottom;
+  }
+  .broad-home .broad-hero-overlap .broad-hero-inner {
+    display: block;
+    min-height: 0;
+    padding-top: 30px;
+    padding-bottom: 290px;
+  }
+  .broad-home .broad-hero-overlap .broad-hero-copy {
+    width: min(100%, 570px);
+    max-width: 570px;
+    padding: 0;
+  }
+  .broad-home .broad-hero-overlap h1 {
+    max-width: 15ch;
+    font-size: clamp(38px, 9vw, 52px);
+  }
+}

@@ -543,6 +543,15 @@ function LandingPage({
 
       <div id="landing-main">
         <section className="broad-hero broad-hero-overlap" aria-labelledby="broad-hero-title">
+          <div className="broad-hero-art" aria-hidden="true">
+            <img
+              src={sitePath("/images/hero-syllabus-cutaway.webp")}
+              alt=""
+              width="1672"
+              height="941"
+              fetchPriority="high"
+            />
+          </div>
           <div className="broad-hero-inner">
             <div className="broad-hero-copy">
               <p className="broad-eyebrow">Class 8–12 · JEE · NEET · Diploma</p>
@@ -570,31 +579,6 @@ function LandingPage({
                 Independent project, not the official board website.
               </p>
             </div>
-            <figure className="broad-hero-image">
-              <div className="broad-photo-frame">
-                <img
-                  src={sitePath("/images/landing-hero-illustration.webp")}
-                  alt="Hand-drawn illustration of a student reviewing mechanical drawings beside a chalkboard of engineering sketches"
-                  width="1200"
-                  height="896"
-                  fetchPriority="high"
-                />
-                <svg
-                  className="broad-hero-motion-mark"
-                  viewBox="0 0 124 54"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path className="broad-motion-path" d="M5 43 C28 8 67 8 101 28" />
-                  <path className="broad-motion-arrow" d="M94 17 L104 29 L89 31" />
-                  <circle className="broad-motion-dot" cx="105" cy="29" r="3" />
-                </svg>
-              </div>
-              <figcaption>
-                <span>Saath padhna, saath samajhna.</span>
-                <span>Original illustration made for 3rd-sem</span>
-              </figcaption>
-            </figure>
           </div>
           <div className="broad-hero-bottom" aria-label="Study areas">
             <span>Class 8–12 &amp; Boards</span>
