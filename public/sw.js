@@ -1,9 +1,10 @@
-const CACHE = "3rd-sem-shell-v2";
+const CACHE = "3rd-sem-shell-v3";
 const scopeUrl = new URL("./", self.location.href);
 const SHELL = [
   scopeUrl.href,
   new URL("manifest.webmanifest", scopeUrl).href,
   new URL("icon.svg", scopeUrl).href,
+  new URL("brand-logo.svg", scopeUrl).href,
 ];
 
 self.addEventListener("install", (event) => {

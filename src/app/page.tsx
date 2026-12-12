@@ -30,7 +30,10 @@ import { courses, type Course } from "@/lib/syllabus";
 import { learningReferences } from "@/lib/references";
 import { parsePdf } from "@/lib/parse-pdf";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 type Screen =
+  | "landing"
   | "home"
   | "courses"
   | "upload"
@@ -77,7 +80,7 @@ const prettySize = (size: number) =>
     : `${Math.ceil(size / 1024)} KB`;
 
 export default function App() {
-  const [screen, setScreen] = useState<Screen>("home");
+  const [screen, setScreen] = useState<Screen>("landing");
   const [language, setLanguage] = useState<Language>("en");
   const [deviceLanguage, setDeviceLanguage] = useState("en");
   const [spaces, setSpaces] = useState<Space[]>([]);
@@ -222,6 +225,16 @@ export default function App() {
     );
   }
 
+  if (screen === "landing") {
+    return (
+      <LandingPage
+        onEnter={() => setScreen("home")}
+        onExplore={() => setScreen("courses")}
+        onSources={() => setScreen("sources")}
+      />
+    );
+  }
+
   const nav = (
     <nav className="nav-list" aria-label="Main navigation">
       {navItems.map(({ id, label, icon: Icon }) => (
@@ -246,10 +259,13 @@ export default function App() {
           onClick={() => setScreen("home")}
           aria-label="3rd-sem home"
         >
-          <span className="brand-mark">
-            <BookOpen size={21} />
-          </span>
-          <span>3rd-sem</span>
+          <img
+            className="brand-logo"
+            src={`${basePath}/brand-logo.svg`}
+            alt="3rd-sem"
+            width="178"
+            height="46"
+          />
         </button>
         <div className="side-caption">YOUR LEARNING SPACE</div>
         {nav}
@@ -270,10 +286,14 @@ export default function App() {
       <main className="main-area">
         <header className="topbar">
           <button className="mobile-brand" onClick={() => setScreen("home")}>
-            <span className="brand-mark">
-              <BookOpen size={19} />
-            </span>
-            3rd-sem
+            <img
+              className="mobile-brand-mark"
+              src={`${basePath}/icon.svg`}
+              alt=""
+              width="30"
+              height="30"
+            />
+            <span>3rd-sem</span>
           </button>
           <label className="searchbox">
             <Search size={17} />
@@ -425,6 +445,286 @@ export default function App() {
         <div className="mobile-bottom">{nav}</div>
       </main>
     </div>
+  );
+}
+
+function LandingPage({
+  onEnter,
+  onExplore,
+  onSources,
+}: {
+  onEnter: () => void;
+  onExplore: () => void;
+  onSources: () => void;
+}) {
+  return (
+    <main className="landing-page">
+      <a className="skip-link" href="#landing-main">
+        Skip to content
+      </a>
+      <header className="landing-nav">
+        <button
+          className="landing-brand"
+          onClick={onEnter}
+          aria-label="Open 3rd-sem workspace"
+        >
+          <img
+            src={`${basePath}/brand-logo.svg`}
+            alt="3rd-sem"
+            width="210"
+            height="54"
+          />
+        </button>
+        <nav className="landing-links" aria-label="Landing page">
+          <a href="#course-map">Course map</a>
+          <a href="#how-it-works">How it works</a>
+          <button onClick={onSources}>Sources</button>
+        </nav>
+        <button className="landing-nav-cta" onClick={onEnter}>
+          Open workspace <ChevronRight size={16} />
+        </button>
+      </header>
+
+      <div id="landing-main">
+        <section className="landing-hero">
+          <div className="landing-copy">
+            <div className="landing-kicker">
+              <span className="landing-kicker-dot" /> SBTE BIHAR
+              <span className="landing-kicker-divider">/</span> MECHANICAL
+              <span className="landing-kicker-divider">/</span> SEMESTER III
+            </div>
+            <h1>
+              Your semester,
+              <br />
+              <span>clearly mapped.</span>
+            </h1>
+            <p className="landing-lede">
+              Find your course units, follow the syllabus, and see where
+              learning materials come from—all in one calm, student-first space.
+            </p>
+            <div className="landing-actions">
+              <button className="landing-primary" onClick={onExplore}>
+                Explore the course map <ChevronRight size={18} />
+              </button>
+              <button className="landing-secondary" onClick={onEnter}>
+                Open learner workspace
+              </button>
+            </div>
+            <div className="landing-proof-row">
+              <span>
+                <Check size={15} /> 9 Semester III courses
+              </span>
+              <span>
+                <ShieldCheck size={15} /> Human-review first
+              </span>
+            </div>
+          </div>
+
+          <div
+            className="landing-visual"
+            aria-label="Preview of the syllabus dashboard"
+          >
+            <div className="landing-orbit orbit-a" />
+            <div className="landing-orbit orbit-b" />
+            <div className="landing-preview-card">
+              <div className="landing-preview-top">
+                <span className="landing-preview-icon">
+                  <img src={`${basePath}/icon.svg`} alt="" />
+                </span>
+                <span>
+                  <small>YOUR SEMESTER MAP</small>
+                  <b>Mechanical · Semester III</b>
+                </span>
+                <span
+                  className="landing-live-dot"
+                  title="Course outline available"
+                />
+              </div>
+              <div className="landing-preview-stat">
+                <strong>09</strong>
+                <span>
+                  courses organized
+                  <br />
+                  around the SBTE syllabus
+                </span>
+              </div>
+              <div className="landing-preview-list">
+                {courses.slice(0, 3).map((course, index) => (
+                  <div className="landing-preview-row" key={course.id}>
+                    <span className={`landing-mini-icon mini-${index + 1}`}>
+                      {index === 0 ? (
+                        <BookOpen size={16} />
+                      ) : index === 1 ? (
+                        <FileText size={16} />
+                      ) : (
+                        <Target size={16} />
+                      )}
+                    </span>
+                    <span>
+                      <small>{course.code}</small>
+                      <b>{course.short}</b>
+                    </span>
+                    <ChevronRight size={15} />
+                  </div>
+                ))}
+              </div>
+              <div className="landing-preview-footer">
+                <span>
+                  <span className="landing-status-dot" /> Syllabus outline ready
+                </span>
+                <span>Lessons await faculty review</span>
+              </div>
+            </div>
+            <div className="landing-float-note">
+              <span>
+                <Sparkles size={16} />
+              </span>
+              <div>
+                <b>Clear, not crowded</b>
+                <small>One course at a time</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          className="landing-trust-strip"
+          aria-label="Product principles"
+        >
+          <div>
+            <span className="trust-icon">
+              <BookOpen size={18} />
+            </span>
+            <span>
+              <b>Syllabus-first</b>
+              <small>Course maps tied to Semester III</small>
+            </span>
+          </div>
+          <div>
+            <span className="trust-icon trust-cyan">
+              <ExternalLink size={18} />
+            </span>
+            <span>
+              <b>Sources in view</b>
+              <small>Links and rights notes stay visible</small>
+            </span>
+          </div>
+          <div>
+            <span className="trust-icon trust-amber">
+              <ShieldCheck size={18} />
+            </span>
+            <span>
+              <b>Human-reviewed</b>
+              <small>No invented lessons or answer keys</small>
+            </span>
+          </div>
+        </section>
+
+        <section className="landing-course-section" id="course-map">
+          <div className="landing-section-heading">
+            <div>
+              <p className="landing-section-kicker">START WITH THE MAP</p>
+              <h2>Every course has a place.</h2>
+              <p>
+                Browse the course outline first. Open a subject to see its unit
+                structure and source notes.
+              </p>
+            </div>
+            <button className="landing-text-link" onClick={onExplore}>
+              View all courses <ChevronRight size={16} />
+            </button>
+          </div>
+          <div className="landing-course-grid">
+            {courses.map((course) => (
+              <button
+                className="landing-course-card"
+                key={course.id}
+                onClick={onExplore}
+              >
+                <span className={`landing-course-mark tone-${course.tone}`}>
+                  {course.icon}
+                </span>
+                <span className="landing-course-copy">
+                  <small>{course.code}</small>
+                  <b>{course.short}</b>
+                  <span>
+                    {course.units.length
+                      ? `${course.units.length} units`
+                      : "Activity-based"}{" "}
+                    · {course.assessment}
+                  </span>
+                </span>
+                <ChevronRight size={16} />
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="landing-how" id="how-it-works">
+          <div className="landing-section-heading">
+            <div>
+              <p className="landing-section-kicker">A SIMPLE WAY IN</p>
+              <h2>Know where you are. See what comes next.</h2>
+            </div>
+          </div>
+          <div className="landing-steps">
+            <article>
+              <span>01</span>
+              <BookOpen size={21} />
+              <h3>Choose a course</h3>
+              <p>
+                Start with the official course map and unit headings for
+                Semester III.
+              </p>
+            </article>
+            <article>
+              <span>02</span>
+              <ExternalLink size={21} />
+              <h3>Check the sources</h3>
+              <p>
+                See candidate learning references and their access or reuse
+                notes.
+              </p>
+            </article>
+            <article>
+              <span>03</span>
+              <ShieldCheck size={21} />
+              <h3>Learn with confidence</h3>
+              <p>
+                Lessons stay unavailable until human authors and subject experts
+                review them.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="landing-content-note">
+          <span className="content-note-icon">
+            <ShieldCheck size={20} />
+          </span>
+          <div>
+            <p className="landing-section-kicker">OUR CONTENT PROMISE</p>
+            <h2>References guide the work. People approve the lessons.</h2>
+            <p>
+              Public access does not automatically grant reuse rights. 3rd-sem
+              keeps source links visible and waits for human-authored,
+              faculty-reviewed material.
+            </p>
+          </div>
+          <button onClick={onSources}>
+            Explore source notes <ChevronRight size={16} />
+          </button>
+        </section>
+      </div>
+
+      <footer className="landing-footer">
+        <button className="landing-footer-brand" onClick={onEnter}>
+          <img src={`${basePath}/icon.svg`} alt="" /> 3rd-sem
+        </button>
+        <span>SBTE Bihar · Diploma Mechanical · Semester III</span>
+        <button onClick={onSources}>Sources &amp; attributions</button>
+      </footer>
+    </main>
   );
 }
 
@@ -1486,8 +1786,8 @@ function ProfilePage({
         <aside className="brand-panel">
           <div className="brand-art">
             <img
-              src="/3rd-sem-logo.png"
-              alt="Generated 3rd-sem logo concept: a learning path and wordmark"
+              src={`${basePath}/brand-logo.svg`}
+              alt="3rd-sem logo: an open book, drafting nodes and focus point"
             />
           </div>
           <div>
