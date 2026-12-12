@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   Bell,
@@ -457,6 +457,28 @@ function LandingPage({
   onExplore: () => void;
   onSources: () => void;
 }) {
+  const footerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer) return;
+    if (!("IntersectionObserver" in window)) {
+      footer.classList.add("footer-is-visible");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          footer.classList.add("footer-is-visible");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className="landing-page">
       <a className="skip-link" href="#landing-main">
@@ -542,7 +564,7 @@ function LandingPage({
               <path
                 d="M72 298C141 249 130 190 211 183s62-79 138-82 59-32 81-53"
                 fill="none"
-                stroke="#C7CDBB"
+                stroke="#E8E2DF"
                 strokeWidth="2"
                 strokeDasharray="3 9"
                 strokeLinecap="round"
@@ -550,7 +572,7 @@ function LandingPage({
               <path
                 d="M75 299C142 253 142 213 201 204s66-82 128-83 79-30 100-58"
                 fill="none"
-                stroke="#557351"
+                stroke="#F85326"
                 strokeWidth="5"
                 strokeLinecap="round"
               />
@@ -558,55 +580,55 @@ function LandingPage({
                 cx="119"
                 cy="267"
                 r="8"
-                fill="#C86F4A"
-                stroke="#F6F2E9"
+                fill="#F85326"
+                stroke="#FFFDF9"
                 strokeWidth="5"
               />
               <circle
                 cx="203"
                 cy="203"
                 r="8"
-                fill="#C9A15A"
-                stroke="#F6F2E9"
+                fill="#F85326"
+                stroke="#FFFDF9"
                 strokeWidth="5"
               />
               <circle
                 cx="329"
                 cy="120"
                 r="8"
-                fill="#557351"
-                stroke="#F6F2E9"
+                fill="#F85326"
+                stroke="#FFFDF9"
                 strokeWidth="5"
               />
               <path
                 d="M426 37l6 13 14 6-14 6-6 14-6-14-14-6 14-6z"
-                fill="#C9A15A"
+                fill="#F85326"
               />
               <path
                 d="M80 315c43-5 76 2 109 29 33-27 65-34 109-29v45c-41-4-75 4-109 30-33-26-67-34-109-30z"
-                fill="#FFFCF5"
-                stroke="#234538"
+                fill="#FFFEFA"
+                stroke="#231D1F"
                 strokeWidth="4"
                 strokeLinejoin="round"
               />
               <path
                 d="M189 344v46M94 326c31-2 62 6 95 22 34-16 65-24 96-22"
                 fill="none"
-                stroke="#234538"
+                stroke="#231D1F"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
               <path
                 d="M101 335c29 0 57 8 88 24m-84-15c25 2 50 10 73 22m30-7c23-12 47-20 70-23m-70 33c24-12 49-19 74-20"
                 fill="none"
-                stroke="#BCC8B3"
+                stroke="#F4E8E4"
                 strokeWidth="2"
                 strokeLinecap="round"
               />
               <path
                 d="M45 392c39 12 88 17 144 17s105-5 144-17"
                 fill="none"
-                stroke="#C86F4A"
+                stroke="#F85326"
                 strokeWidth="2"
                 strokeLinecap="round"
                 opacity=".8"
@@ -770,7 +792,7 @@ function LandingPage({
           </div>
         </section>
 
-        <section className="landing-content-note">
+        <section className="landing-content-note" id="content-promise">
           <span className="content-note-icon">
             <ShieldCheck size={20} />
           </span>
@@ -789,12 +811,79 @@ function LandingPage({
         </section>
       </div>
 
-      <footer className="landing-footer">
-        <button className="landing-footer-brand" onClick={onEnter}>
-          <img src={`${basePath}/icon.svg`} alt="" /> 3rd-sem
-        </button>
-        <span>Learning paths, built with care.</span>
-        <button onClick={onSources}>Sources &amp; attributions</button>
+      <footer className="landing-footer" ref={footerRef}>
+        <span className="footer-motion-line" aria-hidden="true">
+          <span />
+        </span>
+        <div className="landing-footer-main">
+          <div className="footer-brand-column">
+            <button className="landing-footer-brand" onClick={onEnter}>
+              <img src={`${basePath}/icon.svg`} alt="" />
+              <span>3rd-sem</span>
+            </button>
+            <p>One learning space. Many ways to grow.</p>
+            <span className="footer-brand-note">
+              A thoughtful platform for school, entrance preparation, diploma,
+              and college learning paths.
+            </span>
+            <div className="footer-brand-actions">
+              <button onClick={onEnter}>Explore the platform</button>
+              <button onClick={onSources}>View source notes</button>
+            </div>
+          </div>
+          <div className="footer-link-column footer-journey-column">
+            <h2>Learning paths</h2>
+            <p>
+              Planned journeys, added as each map is researched and reviewed.
+            </p>
+            <ul>
+              <li>
+                School &amp; NCERT <small>Classes 8–12</small>
+              </li>
+              <li>
+                Entrance preparation <small>JEE · IIT · NEET</small>
+              </li>
+              <li>
+                Diploma <small>Semesters 3–6</small>
+              </li>
+              <li>College &amp; beyond</li>
+            </ul>
+          </div>
+          <div className="footer-link-column">
+            <h2>About 3rd-sem</h2>
+            <a href="#how-it-works">How it works</a>
+            <a href="#content-promise">Content promise</a>
+            <button onClick={onSources}>Sources &amp; attributions</button>
+            <button onClick={onSources}>Content rights</button>
+          </div>
+          <div className="footer-about-column">
+            <h2>Developer &amp; licenses</h2>
+            <p className="footer-developer-credit">
+              Project developer: <strong>Prashant Kumar</strong>
+            </p>
+            <a
+              className="footer-license-link"
+              href={`${basePath}/SOFTWARE-LICENSE.txt`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              MIT software license <ExternalLink size={13} />
+            </a>
+            <p className="footer-rights-note">
+              The software license does not cover third-party learning content.
+              Each source keeps its own rights and attribution requirements.
+            </p>
+          </div>
+        </div>
+        <div className="landing-footer-bottom">
+          <span>
+            © 2026 Prashant Kumar · 3rd-sem · Independent learning project · No
+            board, exam, or institution affiliation implied
+          </span>
+          <button onClick={onSources}>
+            Sources &amp; rights notes <ChevronRight size={14} />
+          </button>
+        </div>
       </footer>
     </main>
   );
@@ -932,10 +1021,11 @@ function HomePage({
               </button>
             </div>
             <div className="continue-art" aria-hidden="true">
-              <div className="orbit orbit-one" />
-              <div className="orbit orbit-two" />
-              <div className="gear-art">⚙</div>
-              <span className="art-spark spark-a">✦</span>
+              <div className="learning-mark-art">
+                <span />
+                <span />
+                <span />
+              </div>
             </div>
           </article>
           <section className="section-block">

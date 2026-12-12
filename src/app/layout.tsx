@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   manifest: `${basePath}/manifest.webmanifest`,
   icons: {
     icon: `${basePath}/icon.svg`,
-    apple: `${basePath}/3rd-sem-logo.png`,
+    apple: `${basePath}/apple-touch-icon.png`,
   },
   appleWebApp: { capable: true, statusBarStyle: "default", title: "3rd-sem" },
 };
 export const viewport: Viewport = {
-  themeColor: "#234538",
+  themeColor: "#F85326",
   width: "device-width",
   initialScale: 1,
 };
