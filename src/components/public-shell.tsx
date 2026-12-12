@@ -50,6 +50,9 @@ export function PublicHeader({
           <a href={`${home}#content-promise`} onClick={closeMenu}>
             Sources &amp; rights
           </a>
+          <a href={sitePath("/dashboard/")} onClick={closeMenu}>
+            Dashboard
+          </a>
           {showPrimaryCta && (
             <a
               className="public-header-cta"
