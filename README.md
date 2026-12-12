@@ -17,7 +17,8 @@ The GitHub Actions workflow in `.github/workflows/static.yml` builds a static ex
 
 ## Current prototype
 
-- The visual identity follows the supplied 3rd-sem mark: vivid orange `#F85326`, charcoal `#231D1F`, and warm white `#FFFDF9`. The three-circle symbol is used in the wordmark, app icon, and footer; orange is the accent and darker rust `#C83D1C` is reserved for readable interactive text. Assets are in `public/brand-logo.svg` and `public/icon.svg`. The footer keeps future learning paths distinct from currently available course maps.
+- Public discovery flow: the landing page, the Bihar SBTE Mechanical Semester III course catalog, static course-map detail pages for all nine courses, and a public Sources & Review directory. The catalog supports course-name/code search and filters by the actual course assessment labels. These pages describe course maps only; lessons and saved learner progress are not available.
+- The visual identity follows the supplied 3rd-sem mark: vivid orange `#F85326`, charcoal `#231D1F`, and warm white `#FFFDF9`. The three-circle symbol is used in the wordmark, app icon, and footer; orange is the accent and darker rust `#C83D1C` is reserved for readable interactive text. Assets are in `public/brand-logo.svg` and `public/icon.svg`. Planned paths remain clearly distinct from the single current diploma pilot.
 - Responsive dashboard, course/unit map, content-pending lesson shell, review/exam placeholders, progress, profile, and multi-PDF upload/review screens.
 - English/Hindi/Hinglish selector; device language is suggested on first visit and can be changed.
 - Select multiple PDFs as separate syllabus spaces or combine syllabus, exam pattern and notes in one space.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   Bell,
@@ -29,6 +29,8 @@ import { copy, type Language } from "@/lib/i18n";
 import { courses, type Course } from "@/lib/syllabus";
 import { learningReferences } from "@/lib/references";
 import { parsePdf } from "@/lib/parse-pdf";
+import { PublicFooter, PublicHeader } from "@/components/public-shell";
+import { coursePath, pilotCatalogPath } from "@/lib/site-path";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -228,9 +230,10 @@ export default function App() {
   if (screen === "landing") {
     return (
       <LandingPage
-        onEnter={() => setScreen("home")}
-        onExplore={() => setScreen("courses")}
-        onSources={() => setScreen("sources")}
+        onExplore={() => window.location.assign(pilotCatalogPath)}
+        onSources={() =>
+          window.location.assign(`${basePath}/about/sources-and-review/`)
+        }
       />
     );
   }
@@ -449,63 +452,18 @@ export default function App() {
 }
 
 function LandingPage({
-  onEnter,
   onExplore,
   onSources,
 }: {
-  onEnter: () => void;
   onExplore: () => void;
   onSources: () => void;
 }) {
-  const footerRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const footer = footerRef.current;
-    if (!footer) return;
-    if (!("IntersectionObserver" in window)) {
-      footer.classList.add("footer-is-visible");
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          footer.classList.add("footer-is-visible");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(footer);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <main className="landing-page">
       <a className="skip-link" href="#landing-main">
         Skip to content
       </a>
-      <header className="landing-nav">
-        <button
-          className="landing-brand"
-          onClick={onEnter}
-          aria-label="Open 3rd-sem workspace"
-        >
-          <img
-            src={`${basePath}/brand-logo.svg`}
-            alt="3rd-sem"
-            width="210"
-            height="54"
-          />
-        </button>
-        <nav className="landing-links" aria-label="Landing page">
-          <a href="#learning-paths">Learning paths</a>
-          <a href="#how-it-works">How it works</a>
-          <button onClick={onSources}>About &amp; sources</button>
-        </nav>
-        <a className="landing-nav-cta" href="#learning-paths">
-          Find your path <ChevronRight size={16} />
-        </a>
-      </header>
+      <PublicHeader />
 
       <div id="landing-main">
         <section className="landing-hero">
@@ -521,24 +479,24 @@ function LandingPage({
                 <span>every next step.</span>
               </h1>
               <p className="landing-lede">
-                We’re building clear, source-aware paths for school learners,
-                entrance aspirants, and diploma students—one reviewed pathway at
-                a time.
+                3rd-sem helps you find a clear next step—whether you’re building
+                school foundations, preparing for entrance exams, or exploring a
+                diploma. Lessons stay unpublished until people review them.
               </p>
               <div className="landing-actions">
                 <a className="landing-primary" href="#learning-paths">
                   Explore learning paths <ChevronRight size={18} />
                 </a>
-                <button className="landing-secondary" onClick={onExplore}>
-                  Open the current pilot
-                </button>
+                <a className="landing-secondary" href={pilotCatalogPath}>
+                  See the current pilot
+                </a>
               </div>
               <div className="landing-proof-row">
                 <span>
-                  <ShieldCheck size={15} /> Learning content is human-reviewed
+                  <BookOpen size={15} /> Course maps and source links
                 </span>
                 <span>
-                  <ExternalLink size={15} /> Sources and rights stay visible
+                  <ShieldCheck size={15} /> Lesson review pending
                 </span>
               </div>
             </div>
@@ -547,11 +505,11 @@ function LandingPage({
               <div className="hero-path-card-head">
                 <div>
                   <span className="hero-path-overline">
-                    YOUR LEARNING JOURNEY
+                    SELECT YOUR LEARNING PATH
                   </span>
-                  <h2>Choose a direction</h2>
+                  <h2>Learning paths</h2>
                 </div>
-                <span className="hero-path-count">01 / 04</span>
+                <span className="hero-path-count">4 options</span>
               </div>
               <div className="hero-path-list">
                 <div className="hero-path-row">
@@ -566,37 +524,29 @@ function LandingPage({
                   <span className="hero-path-index">02</span>
                   <span className="hero-path-title">
                     <b>JEE &amp; NEET</b>
-                    <small>Entrance preparation</small>
+                    <small>JEE/IIT and NEET preparation</small>
                   </span>
                   <span className="hero-path-state">Planned</span>
                 </div>
-                <button
-                  className="hero-path-row hero-path-current"
-                  onClick={onExplore}
-                >
+                <div className="hero-path-row">
                   <span className="hero-path-index">03</span>
                   <span className="hero-path-title">
                     <b>Diploma</b>
-                    <small>All branches &amp; semesters</small>
-                  </span>
-                  <span className="hero-path-state is-live">Pilot</span>
-                </button>
-                <div className="hero-path-row">
-                  <span className="hero-path-index">04</span>
-                  <span className="hero-path-title">
-                    <b>College &amp; beyond</b>
-                    <small>More learning goals</small>
+                    <small>Across branches &amp; semesters</small>
                   </span>
                   <span className="hero-path-state">Planned</span>
                 </div>
-              </div>
-              <div className="hero-pilot-note">
-                <span className="pilot-dot" />
-                <span>
-                  <small>FIRST PILOT</small>
-                  <b>Bihar · SBTE · Mechanical · Semester III</b>
-                </span>
-                <ChevronRight size={17} />
+                <a
+                  className="hero-path-row hero-path-current"
+                  href={pilotCatalogPath}
+                >
+                  <span className="hero-path-index">04</span>
+                  <span className="hero-path-title">
+                    <b>Bihar SBTE · Mechanical · Semester III</b>
+                    <small>Current diploma pilot</small>
+                  </span>
+                  <span className="hero-path-state is-live">Pilot</span>
+                </a>
               </div>
             </div>
           </div>
@@ -611,26 +561,26 @@ function LandingPage({
               <BookOpen size={18} />
             </span>
             <span>
-              <b>One platform</b>
-              <small>Many ages, subjects, and goals</small>
+              <b>Current pilot</b>
+              <small>Bihar SBTE · Mechanical · Semester III</small>
             </span>
           </div>
           <div>
-            <span className="trust-icon trust-cyan">
+            <span className="trust-icon">
               <ExternalLink size={18} />
             </span>
             <span>
               <b>Sources stay visible</b>
-              <small>Links and rights notes are easy to find</small>
+              <small>Link and rights status are recorded</small>
             </span>
           </div>
           <div>
-            <span className="trust-icon trust-amber">
+            <span className="trust-icon">
               <ShieldCheck size={18} />
             </span>
             <span>
-              <b>People review learning content</b>
-              <small>No invented lessons or answer keys</small>
+              <b>Review before lessons</b>
+              <small>Subject-expert approval is still pending</small>
             </span>
           </div>
         </section>
@@ -672,8 +622,7 @@ function LandingPage({
               <p className="learning-path-kicker">ENTRANCE PREP</p>
               <h3>JEE &amp; NEET</h3>
               <p className="learning-path-description">
-                Structured preparation paths for engineering and medical
-                aspirants.
+                Planned preparation paths for JEE/IIT and NEET aspirants.
               </p>
               <span className="learning-path-status">In planning</span>
             </article>
@@ -686,12 +635,13 @@ function LandingPage({
                 <Library size={20} />
               </span>
               <p className="learning-path-kicker">DIPLOMA</p>
-              <h3>All branches &amp; semesters</h3>
+              <h3>Diploma learning paths</h3>
               <p className="learning-path-description">
-                Starting with Bihar SBTE Mechanical · Semester III.
+                Branches and semesters 3–6 are planned. The current pilot is
+                Bihar SBTE Mechanical · Semester III.
               </p>
               <span className="learning-path-status is-live">
-                Current pilot <ChevronRight size={14} />
+                One current pilot <ChevronRight size={14} />
               </span>
             </button>
             <article className="learning-path-card">
@@ -731,10 +681,10 @@ function LandingPage({
           </div>
           <div className="landing-course-grid">
             {courses.map((course) => (
-              <button
+              <a
                 className="landing-course-card"
+                href={coursePath(course)}
                 key={course.id}
-                onClick={onExplore}
               >
                 <span className={`landing-course-mark tone-${course.tone}`}>
                   {course.icon}
@@ -750,7 +700,7 @@ function LandingPage({
                   </span>
                 </span>
                 <ChevronRight size={16} />
-              </button>
+              </a>
             ))}
           </div>
         </section>
@@ -809,80 +759,7 @@ function LandingPage({
         </section>
       </div>
 
-      <footer className="landing-footer" ref={footerRef}>
-        <span className="footer-motion-line" aria-hidden="true">
-          <span />
-        </span>
-        <div className="landing-footer-main">
-          <div className="footer-brand-column">
-            <button className="landing-footer-brand" onClick={onEnter}>
-              <img src={`${basePath}/icon.svg`} alt="" />
-              <span>3rd-sem</span>
-            </button>
-            <p>One learning space. Many ways to grow.</p>
-            <span className="footer-brand-note">
-              A thoughtful platform for school, entrance preparation, diploma,
-              and college learning paths.
-            </span>
-            <div className="footer-brand-actions">
-              <button onClick={onEnter}>Explore the platform</button>
-              <button onClick={onSources}>View source notes</button>
-            </div>
-          </div>
-          <div className="footer-link-column footer-journey-column">
-            <h2>Learning paths</h2>
-            <p>
-              Planned journeys, added as each map is researched and reviewed.
-            </p>
-            <ul>
-              <li>
-                School &amp; NCERT <small>Classes 8–12</small>
-              </li>
-              <li>
-                Entrance preparation <small>JEE · IIT · NEET</small>
-              </li>
-              <li>
-                Diploma <small>All branches · semesters 3–6</small>
-              </li>
-              <li>College &amp; beyond</li>
-            </ul>
-          </div>
-          <div className="footer-link-column">
-            <h2>About 3rd-sem</h2>
-            <a href="#how-it-works">How it works</a>
-            <a href="#content-promise">Content promise</a>
-            <button onClick={onSources}>Sources &amp; attributions</button>
-            <button onClick={onSources}>Content rights</button>
-          </div>
-          <div className="footer-about-column">
-            <h2>Developer &amp; licenses</h2>
-            <p className="footer-developer-credit">
-              Project developer: <strong>Prashant Kumar</strong>
-            </p>
-            <a
-              className="footer-license-link"
-              href={`${basePath}/SOFTWARE-LICENSE.txt`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              MIT software license <ExternalLink size={13} />
-            </a>
-            <p className="footer-rights-note">
-              Software licensing does not cover third-party learning materials.
-              Each item keeps its own rights and attribution requirements.
-            </p>
-          </div>
-        </div>
-        <div className="landing-footer-bottom">
-          <span>
-            © 2026 Prashant Kumar · 3rd-sem · Independent learning project · No
-            board, exam, or institution affiliation implied
-          </span>
-          <button onClick={onSources}>
-            Sources &amp; rights notes <ChevronRight size={14} />
-          </button>
-        </div>
-      </footer>
+      <PublicFooter />
     </main>
   );
 }
