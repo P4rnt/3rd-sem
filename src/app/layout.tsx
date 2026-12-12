@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./public-pages.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
-  title: "3rd-sem — A clearer way to find your learning path",
+  title: "3rd-sem — A learning home for every next step",
   description:
-    "A thoughtful learning platform with clear course maps, starting with SBTE Bihar Diploma Mechanical Semester III.",
+    "Source-aware course maps for school, entrance, diploma, and future college learners, starting with the Bihar SBTE Mechanical Semester III pilot.",
   applicationName: "3rd-sem",
   manifest: `${basePath}/manifest.webmanifest`,
   icons: {
