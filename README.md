@@ -17,7 +17,7 @@ The GitHub Actions workflow in `.github/workflows/static.yml` builds a static ex
 
 ## Current prototype
 
-- New branded landing page and learner workspace use the navy, drafting-cyan, and amber visual system; the logo and compact app mark are in `public/brand-logo.svg` and `public/icon.svg`.
+- New branded landing page and learner workspace use a navy, cyan, and amber visual system. The open-book learning-path logo is designed for a broad learning platform—not a specific exam or engineering course—and is in `public/brand-logo.svg` with its compact app mark in `public/icon.svg`.
 - Responsive dashboard, course/unit map, content-pending lesson shell, review/exam placeholders, progress, profile, and multi-PDF upload/review screens.
 - English/Hindi/Hinglish selector; device language is suggested on first visit and can be changed.
 - Select multiple PDFs as separate syllabus spaces or combine syllabus, exam pattern and notes in one space.
