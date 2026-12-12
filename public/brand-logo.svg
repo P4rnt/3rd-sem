@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
   <title id="title">3rd-sem learning platform</title>
   <desc id="desc">An open book with a rising, connected path and a spark for discovery across subjects.</desc>
-  <g stroke="#11164D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 48c25 0 49 8 68 25 19-17 43-25 68-25v96c-26-1-49 7-68 22-19-15-42-23-68-22z" fill="#F8F7F2"/>
+  <g stroke="#234538" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 48c25 0 49 8 68 25 19-17 43-25 68-25v96c-26-1-49 7-68 22-19-15-42-23-68-22z" fill="#F6F2E9"/>
     <path d="M92 74v91" fill="none"/>
   </g>
-  <path d="M49 119l25-24 24 10 37-43" fill="none" stroke="#159CCB" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="49" cy="119" r="7" fill="#234675"/>
-  <circle cx="74" cy="95" r="7" fill="#159CCB"/>
-  <circle cx="98" cy="105" r="7" fill="#234675"/>
-  <circle cx="135" cy="62" r="8" fill="#159CCB"/>
-  <path d="M156 17l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#E5A34B"/>
-  <text x="204" y="121" fill="#11164D" font-family="Manrope, Inter, Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="-4">3rd-sem</text>
+  <path d="M49 119l25-24 24 10 37-43" fill="none" stroke="#557351" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="119" r="7" fill="#355C49"/>
+  <circle cx="74" cy="95" r="7" fill="#557351"/>
+  <circle cx="98" cy="105" r="7" fill="#355C49"/>
+  <circle cx="135" cy="62" r="8" fill="#557351"/>
+  <path d="M156 17l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#C9A15A"/>
+  <text x="204" y="121" fill="#234538" font-family="Manrope, Inter, Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="-4">3rd-sem</text>
 </svg>
