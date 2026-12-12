@@ -9,6 +9,7 @@ const site = "https://p4rnt.github.io/3rd-sem";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "",
+    "/paths/diploma/",
     "/paths/diploma/bihar-sbte/mechanical/semester-iii/",
     "/about/",
     "/about/sources-and-review/",

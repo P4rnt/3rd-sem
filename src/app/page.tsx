@@ -24,6 +24,11 @@ import {
   CircleHelp,
   Library,
   ExternalLink,
+  GraduationCap,
+  School,
+  Video,
+  Play,
+  CheckCircle2,
 } from "lucide-react";
 import { copy, type Language } from "@/lib/i18n";
 import { courses, type Course } from "@/lib/syllabus";
@@ -31,7 +36,7 @@ import { learningReferences } from "@/lib/references";
 import { parsePdf } from "@/lib/parse-pdf";
 import { PublicFooter, PublicHeader } from "@/components/public-shell";
 import { CourseIcon } from "@/components/course-icon";
-import { coursePath, pilotCatalogPath } from "@/lib/site-path";
+import { coursePath, sitePath } from "@/lib/site-path";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -47,7 +52,8 @@ type Screen =
   | "lesson"
   | "practice"
   | "exam"
-  | "profile";
+  | "profile"
+  | "video";
 type Document = {
   name: string;
   role: string;
@@ -231,11 +237,24 @@ export default function App() {
   if (screen === "landing") {
     return (
       <LandingPage
-        onExplore={() => window.location.assign(pilotCatalogPath)}
         onSources={() =>
           window.location.assign(`${basePath}/about/sources-and-review/`)
         }
+        onUpload={() => setScreen("upload")}
+        onVideo={() => setScreen("video")}
       />
+    );
+  }
+  if (screen === "video") {
+    return (
+      <div className="public-page">
+        <a className="skip-link" href="#video-builder">
+          Skip to lesson builder
+        </a>
+        <PublicHeader />
+        <VideoLessonPage onBack={() => setScreen("landing")} />
+        <PublicFooter />
+      </div>
     );
   }
 
@@ -453,239 +472,434 @@ export default function App() {
 }
 
 function LandingPage({
-  onExplore,
   onSources,
+  onUpload,
+  onVideo,
 }: {
-  onExplore: () => void;
   onSources: () => void;
+  onUpload: () => void;
+  onVideo: () => void;
 }) {
+  const [pathSearch, setPathSearch] = useState("");
+  const learningPaths = [
+    {
+      icon: <School size={21} />,
+      label: "School · Class 8–12 · Boards",
+      title: "School ki padhai, class ke hisaab se",
+      detail: "Class 8–12 · CBSE · Bihar Board · ICSE · State Boards",
+      status: "Abhi tayyar ho raha hai",
+      tone: "school",
+      keywords: "school class eighth ninth tenth eleventh twelfth 8 9 10 11 12 board cbse bihar board icse state board कक्षा आठ नौ दस ग्यारह बारह बिहार बोर्ड सीबीएसई राज्य बोर्ड",
+    },
+    {
+      icon: <Target size={21} />,
+      label: "JEE · Main & Advanced",
+      title: "JEE ki taiyari, subject by subject",
+      detail: "Physics · Chemistry · Maths · concept practice aur revision",
+      status: "Abhi tayyar ho raha hai",
+      tone: "jee",
+      keywords: "jee jee main jee advanced engineering entrance physics chemistry mathematics iit जेईई मुख्य एडवांस्ड भौतिकी रसायन गणित",
+    },
+    {
+      icon: <GraduationCap size={21} />,
+      label: "NEET · UG",
+      title: "NEET UG ki taiyari",
+      detail: "Biology · Physics · Chemistry · syllabus ke saath revision",
+      status: "Abhi tayyar ho raha hai",
+      tone: "neet",
+      keywords: "neet neet ug medical entrance biology physics chemistry नीट जीवविज्ञान भौतिकी रसायन चिकित्सा प्रवेश",
+    },
+    {
+      icon: <Library size={21} />,
+      label: "Diploma · Polytechnic",
+      title: "Apna course map dekhein",
+      detail: "Live abhi: Mechanical Semester III ke 9 maps, Bihar SBTE syllabus source se.",
+      status: "9 course maps live",
+      tone: "diploma",
+      keywords: "diploma polytechnic sbte mechanical semester course engineering डिप्लोमा पॉलिटेक्निक मैकेनिकल यांत्रिक",
+    },
+    {
+      icon: <Video size={21} />,
+      label: "Apna video · Apna syllabus",
+      title: "Apna lesson, apne video se",
+      detail: "Video aur syllabus ki detail se edit karne layak lesson draft banayein.",
+      status: "Local demo",
+      tone: "video-path",
+      keywords: "video upload lesson teacher student create syllabus record share वीडियो पाठ अपलोड शिक्षक विद्यार्थी",
+    },
+  ];
+  const visiblePaths = learningPaths.filter((path) =>
+    `${path.label} ${path.title} ${path.detail} ${path.keywords}`
+      .toLowerCase()
+      .includes(pathSearch.trim().toLowerCase()),
+  );
+
   return (
-    <main className="landing-page">
+    <main className="landing-page broad-home" lang="hi-Latn">
       <a className="skip-link" href="#landing-main">
         Skip to content
       </a>
       <PublicHeader />
 
       <div id="landing-main">
-        <section className="landing-hero">
-          <div className="landing-hero-panel">
-            <div className="landing-copy">
-              <div className="landing-kicker">
-                <span className="landing-kicker-dot" /> CURRENT LIVE PILOT
-              </div>
-              <h1>
-                Bihar SBTE Mechanical Sem III —
-                <br />
-                <span>9 subjects ke unit-wise maps, free.</span>
-              </h1>
-              <p className="landing-lede">
-                Course code se search karo, unit headings dekho, aur syllabus
-                references tak seedha jao. Abhi course maps live hain; full
-                lessons nahi.
+        <section className="broad-hero" aria-labelledby="broad-hero-title">
+          <div className="broad-hero-inner">
+            <div className="broad-hero-copy">
+              <p className="broad-eyebrow">
+                <span /> Padhai aapki · raasta bhi aapka
               </p>
-              <div className="landing-actions">
-                <a className="landing-primary" href={pilotCatalogPath}>
-                  9 course maps dekho <ChevronRight size={18} />
+              <h1 id="broad-hero-title">
+                Apna syllabus. <em>Apni raftaar.</em>
+              </h1>
+              <p className="broad-hero-lede">
+                Class 8–12 ke board subjects, JEE ya NEET ki taiyari, diploma ke
+                course maps—ya apne video se padhane ki shuruaat. Jo abhi live
+                hai, use saaf batate hain; jo taiyar ho raha hai, use live nahi
+                kehte.
+              </p>
+              <div className="broad-hero-actions">
+                <a className="broad-button-primary" href="#learning-paths">
+                  Apni padhai chunein <ChevronRight size={18} />
                 </a>
-                <a className="landing-secondary" href="#course-map">
-                  Subject list
-                </a>
+                <button className="broad-button-secondary" onClick={onVideo}>
+                  <Video size={16} /> Video se lesson banayein
+                </button>
               </div>
-              <div className="landing-proof-row">
-                <span>
-                  <BookOpen size={15} /> 9 course maps
-                </span>
-                <span>
-                  <ExternalLink size={15} /> Free to browse
-                </span>
-                <span>
-                  <ShieldCheck size={15} /> Source links included
-                </span>
-              </div>
+              <p className="broad-availability">
+                <span aria-hidden="true" /> Abhi live: Mechanical Diploma
+                Semester III ke 9 syllabus maps. 3rd-sem independent project hai,
+                Board ki official site nahi.
+              </p>
             </div>
-
-            <div className="hero-path-card" aria-label="Learning path overview">
-              <div className="hero-path-card-head">
-                <div>
-                  <span className="hero-path-overline">CURRENT LIVE PILOT</span>
-                  <h2>Bihar SBTE Mechanical</h2>
-                </div>
-                <span className="hero-path-count">9 subjects</span>
-              </div>
-              <div className="hero-path-list">
+            <figure className="broad-hero-image">
+              <img
+                src="https://images.pexels.com/photos/18650478/pexels-photo-18650478.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                alt="Two children reading a book together in a classroom in Gurugram, India"
+                width="1280"
+                height="853"
+                fetchPriority="high"
+              />
+              <figcaption>
+                <span>Saath padhna, saath samajhna.</span>
                 <a
-                  className="hero-path-row hero-path-current"
-                  href={pilotCatalogPath}
+                  href="https://www.pexels.com/photo/two-children-reading-in-a-classroom-18650478/"
+                  target="_blank"
+                  rel="noreferrer"
                 >
-                  <span className="hero-path-title">
-                    <b>Diploma · Semester III</b>
-                    <small>Unit-wise course maps · Free to browse</small>
-                  </span>
-                  <ChevronRight size={18} aria-hidden="true" />
+                  Photo: school projects / Pexels
                 </a>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
+          </div>
+          <div className="broad-hero-bottom" aria-label="Study areas">
+            <span>Class 8–12 &amp; Boards</span>
+            <i /> <span>JEE</span>
+            <i /> <span>NEET</span>
+            <i /> <span>Diploma</span>
+            <i /> <span>Student video lessons</span>
           </div>
         </section>
 
         <section
-          className="landing-trust-strip"
-          aria-label="What the current pilot includes"
-        >
-          <div>
-            <span className="trust-icon">
-              <BookOpen size={18} />
-            </span>
-            <span>
-              <b>9 subjects</b>
-              <small>All Semester III course maps</small>
-            </span>
-          </div>
-          <div>
-            <span className="trust-icon">
-              <Search size={18} />
-            </span>
-            <span>
-              <b>Search by code</b>
-              <small>Course names and codes</small>
-            </span>
-          </div>
-          <div>
-            <span className="trust-icon">
-              <ExternalLink size={18} />
-            </span>
-            <span>
-              <b>Source links</b>
-              <small>Go to original references</small>
-            </span>
-          </div>
-        </section>
-
-        <section
-          className="learning-journeys pilot-summary"
+          className="broad-paths"
           id="learning-paths"
-          aria-labelledby="pilot-summary-title"
+          aria-labelledby="paths-title"
         >
-          <div className="learning-journeys-heading">
-            <p className="landing-section-kicker">LIVE NOW · ONE PILOT</p>
-            <h2 id="pilot-summary-title">
-              Start with the semester you’re studying.
-            </h2>
-            <p>
-              Bihar SBTE Diploma · Mechanical · Semester III. Ek jagah par 9
-              subject maps, unit headings, aur source links.
-            </p>
-          </div>
-          <div className="pilot-summary-card">
-            <span className="pilot-summary-mark" aria-hidden="true">
-              <Library size={26} />
-            </span>
+          <div className="broad-section-heading paths-heading">
             <div>
-              <p className="landing-section-kicker">CURRENT PILOT</p>
-              <h3>Bihar SBTE · Mechanical · Semester III</h3>
-              <p>9 course maps · free to browse · no sign-up required</p>
+              <p className="broad-eyebrow">Aapke liye alag-alag shuruaati raaste</p>
+              <h2 id="paths-title">Aaj kis padhai mein madad chahiye?</h2>
             </div>
-            <a className="landing-primary" href={pilotCatalogPath}>
-              Open course maps <ChevronRight size={17} />
-            </a>
+            <label className="path-search">
+              <Search size={17} aria-hidden="true" />
+              <input
+                value={pathSearch}
+                onChange={(event) => setPathSearch(event.target.value)}
+                placeholder="Class, board, JEE, NEET, diploma…"
+                aria-label="Class, board ya exam ke hisaab se study path khojein"
+              />
+            </label>
           </div>
-          <p className="coming-soon-note">
-            Coming soon: School/NCERT classes 8–12, JEE/IIT &amp; NEET, more
-            diploma branches and semesters, and college pathways.
+          <div className="broad-path-grid">
+            {visiblePaths.map((path) => (
+              <article
+                className={`broad-path-card ${path.tone}`}
+                key={path.tone}
+              >
+                <div className="broad-path-card-top">
+                  <span className="broad-path-icon">{path.icon}</span>
+                  <span className="broad-status">{path.status}</span>
+                </div>
+                <p className="broad-path-label">{path.label}</p>
+                <h3>{path.title}</h3>
+                <p className="broad-path-detail">{path.detail}</p>
+                {path.tone === "diploma" ? (
+                  <a className="broad-path-link" href={sitePath("/paths/diploma/")}>
+                    Live course maps dekhein <ChevronRight size={16} />
+                  </a>
+                ) : path.tone === "video-path" ? (
+                  <button className="broad-path-link" onClick={onVideo}>
+                    Video se shuruaat karein <ChevronRight size={16} />
+                  </button>
+                ) : (
+                  <span className="broad-path-muted">
+                    Is path ka content abhi live nahi
+                  </span>
+                )}
+              </article>
+            ))}
+            {visiblePaths.length === 0 && (
+              <p className="path-no-results" role="status">
+                Is keyword ke liye path nahi mila. “Class 10”, “Bihar Board”,
+                “JEE”, “NEET” ya “Diploma” try karein.
+              </p>
+            )}
+          </div>
+          <p className="path-keyword-note">
+            Search: कक्षा 8–12 · CBSE · Bihar Board · ICSE · JEE Main/Advanced
+            · NEET UG · Diploma · Video lesson
           </p>
         </section>
-        <section className="landing-course-section" id="course-map">
-          <div className="landing-section-heading">
-            <div>
-              <p className="landing-section-kicker">
-                CURRENT DIPLOMA PILOT · BIHAR
-              </p>
-              <h2>Mechanical · Semester III</h2>
-              <p>
-                Abhi 9 subject maps aur unit headings live hain. Study notes aur
-                PYQs abhi available nahi hain.
-              </p>
-            </div>
-            <button className="landing-text-link" onClick={onExplore}>
-              Open all nine courses <ChevronRight size={16} />
-            </button>
+
+        <section
+          className="broad-tool-section"
+          id="pdf-reader"
+          aria-labelledby="tool-title"
+        >
+          <div className="broad-tool-art" aria-hidden="true">
+            <span className="broad-tool-paper">
+              <FileText size={36} />
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="broad-tool-spark">
+              <CheckCircle2 size={22} />
+            </span>
           </div>
-          <div className="landing-course-grid">
-            {courses.map((course) => (
-              <a
-                className="landing-course-card"
-                href={coursePath(course)}
-                key={course.id}
-              >
-                <span className={`landing-course-mark tone-${course.tone}`}>
-                  <CourseIcon name={course.icon} size={20} />
-                </span>
-                <span className="landing-course-copy">
-                  <small>{course.code}</small>
-                  <b>{course.short}</b>
-                  <span>
-                    {course.units.length
-                      ? `${course.units.length} units`
-                      : "Activity-based"}{" "}
-                    · {course.assessment}
-                  </span>
-                </span>
-                <ChevronRight size={16} />
+          <div className="broad-tool-copy">
+              <p className="broad-eyebrow">Agar syllabus PDF paas hai</p>
+              <h2 id="tool-title">
+                PDF ka outline dekhein—phir original syllabus se milayein.
+              </h2>
+              <p>
+                PDF ka text aur headings isi browser mein padhe jaate hain. Jo
+                outline nikle, use original file se khud verify karein; yeh
+                ready-made lesson ya personalized study plan nahi hai.
+              </p>
+              <button className="broad-button-primary" onClick={onUpload}>
+                Syllabus PDF dekhein <ChevronRight size={18} />
+              </button>
+              <a className="broad-privacy-link" href={sitePath("/privacy/")}>
+                Browser-local data ke baare mein <ChevronRight size={14} />
               </a>
-            ))}
           </div>
         </section>
 
-        <section className="landing-how" id="how-it-works">
-          <div className="landing-section-heading">
-            <div>
-              <p className="landing-section-kicker">QUICK GUIDE</p>
-              <h2>Course code se shuru karo.</h2>
-            </div>
+        <section className="broad-pilot" aria-labelledby="pilot-title">
+          <div className="broad-pilot-copy">
+              <p className="broad-eyebrow">Abhi site par kya milta hai</p>
+              <h2 id="pilot-title">Filhaal 9 diploma course maps live hain.</h2>
+              <p>
+                Bihar SBTE 2024–25 Mechanical syllabus ke Semester III par bane
+                nau maps—unit headings aur original source links ke saath.
+                3rd-sem independent project hai, official Board site nahi; yeh
+                maps full lessons nahi hain. School aur exam libraries abhi
+                tayyar ho rahi hain.
+              </p>
+              <a
+                className="broad-button-light"
+                href={sitePath("/paths/diploma/")}
+              >
+                Diploma course maps dekhein <ChevronRight size={18} />
+              </a>
           </div>
-          <div className="landing-steps">
+          <div className="broad-pilot-mark" aria-hidden="true">
+            <Library size={38} />
+            <span>9</span>
+          </div>
+        </section>
+
+        <section
+          className="broad-how"
+          id="how-it-works"
+          aria-labelledby="how-title"
+        >
+          <div className="broad-section-heading">
+            <div>
+              <p className="broad-eyebrow">Hum kaam kaise karte hain</p>
+              <h2 id="how-title">Padhai mein bharosa, saaf baat se aata hai.</h2>
+            </div>
+            <button className="broad-inline-link" onClick={onSources}>
+              Source aur review ka tareeka <ChevronRight size={16} />
+            </button>
+          </div>
+          <div className="broad-principles">
             <article>
               <span>01</span>
-              <BookOpen size={21} />
-              <h3>Find your subject</h3>
-              <p>Course code ya subject name se search karo.</p>
+              <h3>Live aur planned alag</h3>
+              <p>
+                Jo abhi available hai, use planned paths se alag aur saaf dikhate hain.
+              </p>
             </article>
             <article>
               <span>02</span>
-              <ExternalLink size={21} />
-              <h3>Unit map kholo</h3>
-              <p>Semester III ka official course outline ek jagah dekho.</p>
+              <h3>Source tak khud jao</h3>
+              <p>
+                Link se syllabus verify karein; link milna, kisi ka content
+                reuse karne ki permission nahi hoti.
+              </p>
             </article>
             <article>
               <span>03</span>
-              <ShieldCheck size={21} />
-              <h3>Source tak jao</h3>
+              <h3>Lesson par insaan ki nazar</h3>
               <p>
-                References open karo aur original syllabus se cross-check karo.
+                Publish hone se pehle lesson ko subject expert aur rights
+                reviewer se check karaya jana chahiye.
               </p>
             </article>
           </div>
-        </section>
-
-        <section className="landing-content-note" id="content-promise">
-          <span className="content-note-icon">
-            <ShieldCheck size={20} />
-          </span>
-          <div>
-            <p className="landing-section-kicker">SOURCES &amp; RIGHTS</p>
-            <h2>Source link diya hai. Reuse rights alag cheez hain.</h2>
-            <p>
-              Har listed reference ka original link kholo; kisi public page ko
-              dekh pana uska content copy karne ki permission nahi hoti.
-            </p>
-          </div>
-          <button onClick={onSources}>
-            Sources &amp; rights dekho <ChevronRight size={16} />
-          </button>
         </section>
       </div>
 
       <PublicFooter />
+    </main>
+  );
+}
+
+function VideoLessonPage({ onBack }: { onBack: () => void }) {
+  const [file, setFile] = useState<File | null>(null);
+  const [videoUrl, setVideoUrl] = useState("");
+  const [path, setPath] = useState("School · Class 10");
+  const [subject, setSubject] = useState("");
+  const [lessonTitle, setLessonTitle] = useState("");
+  const [language, setLanguage] = useState("Hindi");
+  const [summary, setSummary] = useState("");
+  const [rightsConfirmed, setRightsConfirmed] = useState(false);
+  const [prepared, setPrepared] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!file) {
+      setVideoUrl("");
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setVideoUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  const handleFile = (candidate?: File) => {
+    setError("");
+    setPrepared(false);
+    if (!candidate) {
+      setFile(null);
+      return;
+    }
+    if (!candidate.type.startsWith("video/")) {
+      setError("Please choose a video file.");
+      setFile(null);
+      return;
+    }
+    if (candidate.size > 500 * 1024 * 1024) {
+      setError("Demo limit is 500 MB. Choose a smaller video for local preview.");
+      setFile(null);
+      return;
+    }
+    setFile(candidate);
+  };
+
+  const prepareDraft = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!file || !subject.trim() || !lessonTitle.trim() || !summary.trim() || !rightsConfirmed) {
+      setError("Add the video, path/subject, lesson title, a short lesson explanation and rights confirmation.");
+      return;
+    }
+    setError("");
+    setPrepared(true);
+  };
+
+  return (
+    <main className="video-builder-page" id="video-builder">
+      <button className="video-back" onClick={onBack}>
+        <ArrowLeft size={16} /> Back to all learning paths
+      </button>
+      <header className="video-builder-heading">
+        <p className="public-eyebrow">STUDENT &amp; TEACHER CONTRIBUTION · LOCAL DEMO</p>
+        <h1>Apne video se lesson ka pehla draft banayein.</h1>
+        <p>Apna syllabus path, topic aur video chunein. Pehle version mein video aapke device par hi preview hoga; public ya cloud par upload nahi hoga.</p>
+      </header>
+      <div className="video-builder-grid">
+        <form className="video-builder-form" onSubmit={prepareDraft}>
+          <label>
+            <span>Learning path</span>
+            <select value={path} onChange={(event) => setPath(event.target.value)}>
+              <option>School · Class 8</option>
+              <option>School · Class 9</option>
+              <option>School · Class 10</option>
+              <option>School · Class 11</option>
+              <option>School · Class 12</option>
+              <option>JEE Main / Advanced</option>
+              <option>NEET UG</option>
+              <option>Diploma / Polytechnic</option>
+              <option>Other syllabus</option>
+            </select>
+          </label>
+          <div className="video-form-row">
+            <label>
+              <span>Board / exam / subject</span>
+              <input value={subject} onChange={(event) => setSubject(event.target.value)} placeholder="e.g. Bihar Board · Physics" required />
+            </label>
+            <label>
+              <span>Lesson language</span>
+              <select value={language} onChange={(event) => setLanguage(event.target.value)}>
+                <option>Hindi</option><option>Hinglish</option><option>English</option><option>Other</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>Lesson title</span>
+            <input value={lessonTitle} onChange={(event) => setLessonTitle(event.target.value)} placeholder="e.g. Light — reflection basics" required />
+          </label>
+          <label>
+            <span>What does this lesson explain?</span>
+            <textarea value={summary} onChange={(event) => setSummary(event.target.value)} placeholder="Write 2–4 lines in your own words. This becomes the editable lesson description; it is not auto-generated." rows={4} required />
+          </label>
+          <label className="video-file-drop">
+            <Video size={25} />
+            <strong>{file ? file.name : "Choose your lesson video"}</strong>
+            <small>MP4, WebM or other browser-playable video · up to 500 MB for local preview</small>
+            <input type="file" accept="video/*" onChange={(event) => handleFile(event.target.files?.[0])} />
+          </label>
+          <label className="video-rights-check">
+            <input type="checkbox" checked={rightsConfirmed} onChange={(event) => setRightsConfirmed(event.target.checked)} />
+            <span>I created this recording or have permission to use it. I have consent for any identifiable learner shown or heard in it.</span>
+          </label>
+          {error && <p className="video-form-error" role="alert">{error}</p>}
+          <button className="broad-button-primary video-submit" type="submit">
+            Prepare editable lesson draft <ChevronRight size={17} />
+          </button>
+          <p className="video-privacy-note"><ShieldCheck size={15} /> This prototype does not send the selected file to a server or save it after you leave.</p>
+        </form>
+        <aside className="video-preview-panel">
+          <p className="public-eyebrow">PREVIEW &amp; REVIEW STATUS</p>
+          {videoUrl ? (
+            <video controls preload="metadata" src={videoUrl} aria-label="Local video preview" />
+          ) : (
+            <div className="video-preview-empty"><Play size={29} /><span>Your video preview will appear here</span></div>
+          )}
+          <div className="video-draft-preview">
+            <span className={`video-draft-badge ${prepared ? "ready" : ""}`}>
+              {prepared ? <><CheckCircle2 size={13} /> Local draft ready</> : "Not submitted"}
+            </span>
+            <h2>{lessonTitle || "Your lesson title"}</h2>
+            <p>{path}{subject ? ` · ${subject}` : " · subject not set"} · {language}</p>
+            <p>{summary || "Your original lesson description will show here."}</p>
+            {prepared && <small>Next in a full release: captions, syllabus-topic mapping, human subject review and a clear publish/feedback history.</small>}
+          </div>
+        </aside>
+      </div>
+      <p className="video-demo-disclaimer">Demo only: this creates a temporary in-browser preview and editable text draft. It does not upload, transcribe, publish or retain the video. A secure upload, moderation, captions and reviewer workflow require backend work and consent controls before launch.</p>
     </main>
   );
 }
