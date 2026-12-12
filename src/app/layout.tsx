@@ -4,9 +4,9 @@ import "./globals.css";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
-  title: "3rd-sem — Learn your syllabus, one step at a time",
+  title: "3rd-sem — A clearer way to find your learning path",
   description:
-    "A clear, syllabus-first learning space for SBTE Bihar Diploma Mechanical Semester III.",
+    "A thoughtful learning platform with clear course maps, starting with SBTE Bihar Diploma Mechanical Semester III.",
   applicationName: "3rd-sem",
   manifest: `${basePath}/manifest.webmanifest`,
   icons: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, statusBarStyle: "default", title: "3rd-sem" },
 };
 export const viewport: Viewport = {
-  themeColor: "#11164d",
+  themeColor: "#234538",
   width: "device-width",
   initialScale: 1,
 };

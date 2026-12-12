@@ -476,12 +476,12 @@ function LandingPage({
           />
         </button>
         <nav className="landing-links" aria-label="Landing page">
-          <a href="#course-map">Course map</a>
+          <a href="#course-map">Learning paths</a>
           <a href="#how-it-works">How it works</a>
-          <button onClick={onSources}>Sources</button>
+          <button onClick={onSources}>About &amp; sources</button>
         </nav>
         <button className="landing-nav-cta" onClick={onEnter}>
-          Open workspace <ChevronRight size={16} />
+          Start learning <ChevronRight size={16} />
         </button>
       </header>
 
@@ -489,30 +489,29 @@ function LandingPage({
         <section className="landing-hero">
           <div className="landing-copy">
             <div className="landing-kicker">
-              <span className="landing-kicker-dot" /> SBTE BIHAR
-              <span className="landing-kicker-divider">/</span> MECHANICAL
-              <span className="landing-kicker-divider">/</span> SEMESTER III
+              <span className="landing-kicker-dot" /> LEARNING, WITH DIRECTION
             </div>
             <h1>
-              Your semester,
+              A clearer way to find
               <br />
-              <span>clearly mapped.</span>
+              <span>your learning path.</span>
             </h1>
             <p className="landing-lede">
-              Find your course units, follow the syllabus, and see where
-              learning materials come from—all in one calm, student-first space.
+              Begin with a thoughtfully organized course map. Keep sources in
+              view, learn at your pace, and take the next step when you’re
+              ready.
             </p>
             <div className="landing-actions">
               <button className="landing-primary" onClick={onExplore}>
-                Explore the course map <ChevronRight size={18} />
+                Explore learning paths <ChevronRight size={18} />
               </button>
-              <button className="landing-secondary" onClick={onEnter}>
-                Open learner workspace
-              </button>
+              <a className="landing-secondary" href="#how-it-works">
+                How it works
+              </a>
             </div>
             <div className="landing-proof-row">
               <span>
-                <Check size={15} /> 9 Semester III courses
+                <Check size={15} /> Start with SBTE Mechanical · Semester III
               </span>
               <span>
                 <ShieldCheck size={15} /> Human-review first
@@ -520,71 +519,111 @@ function LandingPage({
             </div>
           </div>
 
-          <div
-            className="landing-visual"
-            aria-label="Preview of the syllabus dashboard"
+          <figure
+            className="journey-illustration"
+            aria-label="Illustrated learning journey"
           >
-            <div className="landing-orbit orbit-a" />
-            <div className="landing-orbit orbit-b" />
-            <div className="landing-preview-card">
-              <div className="landing-preview-top">
-                <span className="landing-preview-icon">
-                  <img src={`${basePath}/icon.svg`} alt="" />
-                </span>
-                <span>
-                  <small>YOUR SEMESTER MAP</small>
-                  <b>Mechanical · Semester III</b>
-                </span>
-                <span
-                  className="landing-live-dot"
-                  title="Course outline available"
-                />
-              </div>
-              <div className="landing-preview-stat">
-                <strong>09</strong>
-                <span>
-                  courses organized
-                  <br />
-                  around the SBTE syllabus
-                </span>
-              </div>
-              <div className="landing-preview-list">
-                {courses.slice(0, 3).map((course, index) => (
-                  <div className="landing-preview-row" key={course.id}>
-                    <span className={`landing-mini-icon mini-${index + 1}`}>
-                      {index === 0 ? (
-                        <BookOpen size={16} />
-                      ) : index === 1 ? (
-                        <FileText size={16} />
-                      ) : (
-                        <Target size={16} />
-                      )}
-                    </span>
-                    <span>
-                      <small>{course.code}</small>
-                      <b>{course.short}</b>
-                    </span>
-                    <ChevronRight size={15} />
-                  </div>
-                ))}
-              </div>
-              <div className="landing-preview-footer">
-                <span>
-                  <span className="landing-status-dot" /> Syllabus outline ready
-                </span>
-                <span>Lessons await faculty review</span>
-              </div>
+            <div className="journey-label journey-label-school">SCHOOL</div>
+            <div className="journey-label journey-label-entrance">
+              JEE · NEET
             </div>
-            <div className="landing-float-note">
+            <div className="journey-label journey-label-diploma">DIPLOMA</div>
+            <div className="journey-label journey-label-college">COLLEGE</div>
+            <svg
+              viewBox="0 0 520 430"
+              role="img"
+              aria-labelledby="journey-title journey-desc"
+            >
+              <title id="journey-title">Many paths, one place to learn</title>
+              <desc id="journey-desc">
+                A hand-drawn path rises from an open book, joining small
+                milestones and a discovery spark.
+              </desc>
+              <path
+                d="M72 298C141 249 130 190 211 183s62-79 138-82 59-32 81-53"
+                fill="none"
+                stroke="#C7CDBB"
+                strokeWidth="2"
+                strokeDasharray="3 9"
+                strokeLinecap="round"
+              />
+              <path
+                d="M75 299C142 253 142 213 201 204s66-82 128-83 79-30 100-58"
+                fill="none"
+                stroke="#557351"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+              <circle
+                cx="119"
+                cy="267"
+                r="8"
+                fill="#C86F4A"
+                stroke="#F6F2E9"
+                strokeWidth="5"
+              />
+              <circle
+                cx="203"
+                cy="203"
+                r="8"
+                fill="#C9A15A"
+                stroke="#F6F2E9"
+                strokeWidth="5"
+              />
+              <circle
+                cx="329"
+                cy="120"
+                r="8"
+                fill="#557351"
+                stroke="#F6F2E9"
+                strokeWidth="5"
+              />
+              <path
+                d="M426 37l6 13 14 6-14 6-6 14-6-14-14-6 14-6z"
+                fill="#C9A15A"
+              />
+              <path
+                d="M80 315c43-5 76 2 109 29 33-27 65-34 109-29v45c-41-4-75 4-109 30-33-26-67-34-109-30z"
+                fill="#FFFCF5"
+                stroke="#234538"
+                strokeWidth="4"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M189 344v46M94 326c31-2 62 6 95 22 34-16 65-24 96-22"
+                fill="none"
+                stroke="#234538"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              <path
+                d="M101 335c29 0 57 8 88 24m-84-15c25 2 50 10 73 22m30-7c23-12 47-20 70-23m-70 33c24-12 49-19 74-20"
+                fill="none"
+                stroke="#BCC8B3"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M45 392c39 12 88 17 144 17s105-5 144-17"
+                fill="none"
+                stroke="#C86F4A"
+                strokeWidth="2"
+                strokeLinecap="round"
+                opacity=".8"
+              />
+            </svg>
+            <figcaption>
+              <span className="caption-rule" />
+              One thoughtful place for every next step.
+            </figcaption>
+            <div className="journey-availability">
+              <span className="availability-mark" />
               <span>
-                <Sparkles size={16} />
+                <b>Available now</b>
+                <small>SBTE Bihar · Mechanical · Semester III</small>
               </span>
-              <div>
-                <b>Clear, not crowded</b>
-                <small>One course at a time</small>
-              </div>
             </div>
-          </div>
+          </figure>
         </section>
 
         <section
@@ -596,8 +635,8 @@ function LandingPage({
               <BookOpen size={18} />
             </span>
             <span>
-              <b>Syllabus-first</b>
-              <small>Course maps tied to Semester III</small>
+              <b>Start with a clear map</b>
+              <small>Units organized around a real syllabus</small>
             </span>
           </div>
           <div>
@@ -605,8 +644,8 @@ function LandingPage({
               <ExternalLink size={18} />
             </span>
             <span>
-              <b>Sources in view</b>
-              <small>Links and rights notes stay visible</small>
+              <b>Sources stay visible</b>
+              <small>Links and rights notes are easy to find</small>
             </span>
           </div>
           <div>
@@ -614,20 +653,54 @@ function LandingPage({
               <ShieldCheck size={18} />
             </span>
             <span>
-              <b>Human-reviewed</b>
+              <b>People review learning content</b>
               <small>No invented lessons or answer keys</small>
             </span>
           </div>
         </section>
 
+        <section
+          className="learning-journeys"
+          aria-label="Learning platform vision"
+        >
+          <div>
+            <p className="landing-section-kicker">ONE PLATFORM, MANY GOALS</p>
+            <h2>
+              Different goals.
+              <br />A considered place to begin.
+            </h2>
+          </div>
+          <div
+            className="journey-categories"
+            aria-label="Future learning paths"
+          >
+            <span>
+              School <small>planned</small>
+            </span>
+            <span>
+              JEE &amp; NEET <small>planned</small>
+            </span>
+            <span>
+              Diploma <small>available now</small>
+            </span>
+            <span>
+              College <small>planned</small>
+            </span>
+          </div>
+          <p className="journey-note">
+            More learning paths will appear here as their course maps are
+            researched and reviewed.
+          </p>
+        </section>
+
         <section className="landing-course-section" id="course-map">
           <div className="landing-section-heading">
             <div>
-              <p className="landing-section-kicker">START WITH THE MAP</p>
-              <h2>Every course has a place.</h2>
+              <p className="landing-section-kicker">AVAILABLE LEARNING PATH</p>
+              <h2>Start with the course map.</h2>
               <p>
-                Browse the course outline first. Open a subject to see its unit
-                structure and source notes.
+                Browse the nine Semester III courses. Open a subject to see its
+                unit structure and source notes.
               </p>
             </div>
             <button className="landing-text-link" onClick={onExplore}>
@@ -664,35 +737,34 @@ function LandingPage({
           <div className="landing-section-heading">
             <div>
               <p className="landing-section-kicker">A SIMPLE WAY IN</p>
-              <h2>Know where you are. See what comes next.</h2>
+              <h2>Find your place. Take the next step.</h2>
             </div>
           </div>
           <div className="landing-steps">
             <article>
               <span>01</span>
               <BookOpen size={21} />
-              <h3>Choose a course</h3>
+              <h3>Find your direction</h3>
               <p>
-                Start with the official course map and unit headings for
-                Semester III.
+                Choose a course map that matches the syllabus you are studying.
               </p>
             </article>
             <article>
               <span>02</span>
               <ExternalLink size={21} />
-              <h3>Check the sources</h3>
+              <h3>Study with structure</h3>
               <p>
-                See candidate learning references and their access or reuse
-                notes.
+                See the units, references, and notes together in one calm
+                workspace.
               </p>
             </article>
             <article>
               <span>03</span>
               <ShieldCheck size={21} />
-              <h3>Learn with confidence</h3>
+              <h3>See what comes next</h3>
               <p>
-                Lessons stay unavailable until human authors and subject experts
-                review them.
+                Track your progress; learning content waits for human and
+                subject-expert review.
               </p>
             </article>
           </div>
@@ -721,7 +793,7 @@ function LandingPage({
         <button className="landing-footer-brand" onClick={onEnter}>
           <img src={`${basePath}/icon.svg`} alt="" /> 3rd-sem
         </button>
-        <span>SBTE Bihar · Diploma Mechanical · Semester III</span>
+        <span>Learning paths, built with care.</span>
         <button onClick={onSources}>Sources &amp; attributions</button>
       </footer>
     </main>
