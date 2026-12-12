@@ -543,15 +543,6 @@ function LandingPage({
 
       <div id="landing-main">
         <section className="broad-hero broad-hero-overlap" aria-labelledby="broad-hero-title">
-          <div className="broad-hero-art" aria-hidden="true">
-            <img
-              src={sitePath("/images/hero-syllabus-cutaway.webp")}
-              alt=""
-              width="1672"
-              height="941"
-              fetchPriority="high"
-            />
-          </div>
           <div className="broad-hero-inner">
             <div className="broad-hero-copy">
               <p className="broad-eyebrow">Class 8–12 · JEE · NEET · Diploma</p>
@@ -579,6 +570,15 @@ function LandingPage({
                 Independent project, not the official board website.
               </p>
             </div>
+            <figure className="broad-hero-image">
+              <img
+                src={sitePath("/images/user-hero-reference.jpg")}
+                alt="User-supplied cutaway illustration of a wrist-worn LCD projector and its internal components"
+                width="735"
+                height="547"
+                fetchPriority="high"
+              />
+            </figure>
           </div>
           <div className="broad-hero-bottom" aria-label="Study areas">
             <span>Class 8–12 &amp; Boards</span>
