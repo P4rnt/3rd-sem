@@ -1,4 +1,4 @@
-const CACHE = "3rd-sem-shell-v5";
+const CACHE = "3rd-sem-shell-v6";
 const scopeUrl = new URL("./", self.location.href);
 const SHELL = [
   scopeUrl.href,

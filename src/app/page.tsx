@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   Bell,
@@ -457,6 +457,28 @@ function LandingPage({
   onExplore: () => void;
   onSources: () => void;
 }) {
+  const footerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer) return;
+    if (!("IntersectionObserver" in window)) {
+      footer.classList.add("footer-is-visible");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          footer.classList.add("footer-is-visible");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className="landing-page">
       <a className="skip-link" href="#landing-main">
@@ -770,7 +792,7 @@ function LandingPage({
           </div>
         </section>
 
-        <section className="landing-content-note">
+        <section className="landing-content-note" id="content-promise">
           <span className="content-note-icon">
             <ShieldCheck size={20} />
           </span>
@@ -789,12 +811,49 @@ function LandingPage({
         </section>
       </div>
 
-      <footer className="landing-footer">
-        <button className="landing-footer-brand" onClick={onEnter}>
-          <img src={`${basePath}/icon.svg`} alt="" /> 3rd-sem
-        </button>
-        <span>Learning paths, built with care.</span>
-        <button onClick={onSources}>Sources &amp; attributions</button>
+      <footer className="landing-footer" ref={footerRef}>
+        <span className="footer-motion-line" aria-hidden="true">
+          <span />
+        </span>
+        <div className="landing-footer-main">
+          <div className="footer-brand-column">
+            <button className="landing-footer-brand" onClick={onEnter}>
+              <img src={`${basePath}/icon.svg`} alt="" />
+              <span>3rd-sem</span>
+            </button>
+            <p>A clearer place to find your next learning step.</p>
+            <span className="footer-current-path">
+              <span /> Available now: SBTE Bihar · Mechanical · Semester III
+            </span>
+          </div>
+          <div className="footer-link-column">
+            <h2>Explore</h2>
+            <a href="#course-map">Learning paths</a>
+            <button onClick={onExplore}>Course map</button>
+            <a href="#how-it-works">How it works</a>
+          </div>
+          <div className="footer-link-column">
+            <h2>Sources &amp; trust</h2>
+            <button onClick={onSources}>Sources &amp; attributions</button>
+            <a href="#content-promise">Content promise</a>
+            <button onClick={onSources}>Rights notes</button>
+          </div>
+          <div className="footer-about-column">
+            <h2>About the project</h2>
+            <p>
+              An independent learning project, built with care for clear course
+              maps and human-reviewed learning materials.
+            </p>
+          </div>
+        </div>
+        <div className="landing-footer-bottom">
+          <span>
+            © 2026 3rd-sem · Independent project · Not an official SBTE resource
+          </span>
+          <button onClick={onSources}>
+            Sources &amp; attributions <ChevronRight size={14} />
+          </button>
+        </div>
       </footer>
     </main>
   );
