@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 180" role="img" aria-labelledby="title desc">
+  <title id="title">3rd-sem</title>
+  <desc id="desc">A technical learning mark with an open book, connected drafting nodes and a cyan focus point.</desc>
+  <g fill="none" stroke="#11164D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 44v91M142 44v91M44 135l49-38m49 38L93 97M44 44l49 31 49-31"/>
+    <path d="M66 59c10 0 20 3 27 9 8-6 18-9 28-9v49c-11 0-20 4-28 11-7-7-17-11-27-11z" fill="#F8F7F2"/>
+    <circle cx="44" cy="42" r="15" fill="#F8F7F2"/>
+    <circle cx="142" cy="42" r="15" fill="#F8F7F2"/>
+    <circle cx="44" cy="137" r="15" fill="#F8F7F2"/>
+    <circle cx="142" cy="137" r="15" fill="#F8F7F2"/>
+  </g>
+  <path d="M65 30a62 62 0 0 1 56 0" fill="none" stroke="#E5A34B" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="93" cy="97" r="23" fill="#F8F7F2" stroke="#159CCB" stroke-width="9"/>
+  <circle cx="93" cy="97" r="9" fill="#234675"/>
+  <text x="195" y="125" fill="#11164D" font-family="Manrope, Inter, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-5">3rd-sem</text>
+</svg>
