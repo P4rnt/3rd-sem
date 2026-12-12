@@ -1086,45 +1086,17 @@
   inset: 0 0 auto;
   height: 89px;
   border-radius: 9px 9px 0 0;
-  background:
-    linear-gradient(130deg, rgba(35, 29, 31, 0.08), rgba(35, 29, 31, 0.36)),
-    repeating-linear-gradient(
-      142deg,
-      #dad2cd 0 14px,
-      #c9c0ba 15px 17px,
-      #eee9e5 18px 38px
-    );
+  background: #e9e3df;
   content: "";
 }
 .landing-page .learning-path-card:nth-child(2)::before {
-  background:
-    linear-gradient(130deg, rgba(35, 29, 31, 0.05), rgba(35, 29, 31, 0.38)),
-    repeating-linear-gradient(
-      28deg,
-      #d8d0cc 0 12px,
-      #bab1ad 13px 15px,
-      #eee9e5 16px 34px
-    );
+  background: #e1d9d5;
 }
 .landing-page .learning-path-card:nth-child(3)::before {
-  background:
-    linear-gradient(130deg, rgba(35, 29, 31, 0.08), rgba(35, 29, 31, 0.48)),
-    repeating-linear-gradient(
-      155deg,
-      #c9c2bd 0 13px,
-      #a9a19d 14px 16px,
-      #e9e4e0 17px 36px
-    );
+  background: #d8cfcb;
 }
 .landing-page .learning-path-card:nth-child(4)::before {
-  background:
-    linear-gradient(130deg, rgba(35, 29, 31, 0.08), rgba(35, 29, 31, 0.38)),
-    repeating-linear-gradient(
-      108deg,
-      #d8d0cc 0 15px,
-      #b9b0ac 16px 18px,
-      #eee9e5 19px 38px
-    );
+  background: #e5ddda;
 }
 .landing-page .learning-path-card .learning-path-number {
   z-index: 1;
@@ -1171,14 +1143,7 @@
 }
 .landing-page .learning-path-active::before {
   border-radius: 7px 7px 0 0;
-  background:
-    linear-gradient(120deg, rgba(200, 61, 28, 0.28), rgba(35, 29, 31, 0.68)),
-    repeating-linear-gradient(
-      155deg,
-      #76635e 0 13px,
-      #473e3d 14px 17px,
-      #b38b7c 18px 36px
-    );
+  background: #4a3d3f;
 }
 .landing-page .learning-path-active .learning-path-number,
 .landing-page .learning-path-active h3 {
@@ -1531,5 +1496,270 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+/* Pilot-first home and truthful public-information pages. */
+.landing-page .hero-path-card-head h2 {
+  font-size: 16px;
+}
+.landing-page .hero-path-overline {
+  color: var(--public-rust);
+}
+.landing-page .landing-copy h1 {
+  max-width: 690px;
+  font-size: clamp(38px, 3.8vw, 48px);
+}
+.landing-page .landing-copy h1 span {
+  color: #ff8763;
+  font-size: 0.91em;
+}
+.landing-page .learning-journeys.pilot-summary {
+  width: min(1200px, calc(100% - 48px));
+  padding: 62px 0 54px;
+}
+.landing-page .pilot-summary .learning-journeys-heading {
+  max-width: 760px;
+  margin-bottom: 22px;
+}
+.landing-page .pilot-summary .learning-journeys-heading h2 {
+  font-size: clamp(29px, 3.5vw, 40px);
+}
+.pilot-summary-card {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid #ddd4d1;
+  border-left: 4px solid var(--public-orange);
+  border-radius: 9px;
+  background: #fff;
+}
+.pilot-summary-mark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--public-pale-orange);
+  color: var(--public-rust);
+}
+.pilot-summary-card h3 {
+  margin: 3px 0 4px;
+  color: var(--public-charcoal);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.pilot-summary-card p:last-child {
+  margin: 0;
+  color: var(--public-muted);
+  font-size: 12px;
+}
+.landing-page .pilot-summary-card .landing-primary {
+  min-height: 42px;
+  border-radius: 22px;
+  color: var(--public-charcoal);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.coming-soon-note {
+  margin: 14px 0 0;
+  color: #61585a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.landing-page
+  .landing-course-section
+  .landing-section-heading
+  > div
+  > p:last-child {
+  color: #5c5456;
+}
+.landing-page .landing-content-note {
+  border-radius: 8px;
+}
+
+.info-page > .public-eyebrow {
+  margin-bottom: 8px;
+}
+.info-page > h1 {
+  max-width: 880px;
+  margin: 0;
+  color: var(--public-charcoal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(37px, 5vw, 58px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+.info-page > .public-lede {
+  max-width: 760px;
+  margin-bottom: 26px;
+}
+.info-panel {
+  margin-top: 16px;
+  padding: 21px 23px;
+  border: 1px solid #e5dcda;
+  border-radius: 9px;
+  background: #fff;
+}
+.info-panel h2 {
+  margin: 0 0 9px;
+  color: var(--public-charcoal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+.info-panel p {
+  max-width: 900px;
+  margin: 9px 0 0;
+  color: #5e5658;
+  font-size: 14px;
+  line-height: 1.72;
+}
+.info-action {
+  width: fit-content;
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0 15px;
+  border-radius: 23px;
+  background: var(--public-charcoal);
+  color: var(--public-ivory) !important;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.info-action:hover {
+  background: #43393c;
+}
+.info-muted {
+  margin: 18px 0;
+  color: var(--public-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.contact-panel > svg {
+  color: var(--public-rust);
+}
+.faq-list {
+  display: grid;
+  gap: 9px;
+  margin: 24px 0 14px;
+}
+.faq-item summary {
+  grid-template-columns: minmax(0, 1fr) 22px;
+  min-height: 62px;
+}
+.faq-item summary > span:first-child {
+  display: block;
+}
+.faq-item summary > span:first-child b {
+  font-size: 14px;
+}
+.faq-item .faq-plus {
+  color: var(--public-rust);
+  font-size: 22px;
+  font-weight: 400;
+  text-align: center;
+  transition: transform 160ms ease;
+}
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+}
+.faq-item .public-unit-body {
+  padding: 14px 18px;
+}
+.faq-item .public-unit-body p {
+  max-width: 800px;
+}
+.release-card {
+  margin-top: 26px;
+  padding: 24px;
+  border: 1px solid #e1d9d7;
+  border-left: 4px solid var(--public-orange);
+  border-radius: 9px;
+  background: #fff;
+}
+.release-card h2 {
+  margin: 6px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+.release-card ul {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding-left: 20px;
+  color: #5e5658;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.info-secondary-link {
+  display: inline-block;
+  margin-top: 19px;
+  color: var(--public-rust) !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.info-secondary-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.unit-report-link {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 7px;
+  color: var(--public-rust) !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.public-unit-body > div {
+  display: grid;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .landing-page .learning-journeys.pilot-summary {
+    width: calc(100% - 36px);
+    padding: 43px 0 38px;
+  }
+  .pilot-summary-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  .pilot-summary-mark {
+    width: 40px;
+    height: 40px;
+  }
+  .pilot-summary-card h3 {
+    font-size: 14px;
+  }
+  .pilot-summary-card p:last-child {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .landing-page .pilot-summary-card .landing-primary {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .info-panel {
+    padding: 17px;
+  }
+  .release-card {
+    padding: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item .faq-plus {
+    transition: none;
   }
 }

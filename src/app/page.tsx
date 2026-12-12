@@ -30,6 +30,7 @@ import { courses, type Course } from "@/lib/syllabus";
 import { learningReferences } from "@/lib/references";
 import { parsePdf } from "@/lib/parse-pdf";
 import { PublicFooter, PublicHeader } from "@/components/public-shell";
+import { CourseIcon } from "@/components/course-icon";
 import { coursePath, pilotCatalogPath } from "@/lib/site-path";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -470,33 +471,35 @@ function LandingPage({
           <div className="landing-hero-panel">
             <div className="landing-copy">
               <div className="landing-kicker">
-                <span className="landing-kicker-dot" /> ONE HOME FOR MANY
-                LEARNING GOALS
+                <span className="landing-kicker-dot" /> CURRENT LIVE PILOT
               </div>
               <h1>
-                A learning home for
+                Bihar SBTE Mechanical Sem III —
                 <br />
-                <span>every next step.</span>
+                <span>9 subjects ke unit-wise maps, free.</span>
               </h1>
               <p className="landing-lede">
-                3rd-sem helps you find a clear next step—whether you’re building
-                school foundations, preparing for entrance exams, or exploring a
-                diploma. Lessons stay unpublished until people review them.
+                Course code se search karo, unit headings dekho, aur syllabus
+                references tak seedha jao. Abhi course maps live hain; full
+                lessons nahi.
               </p>
               <div className="landing-actions">
-                <a className="landing-primary" href="#learning-paths">
-                  Explore learning paths <ChevronRight size={18} />
+                <a className="landing-primary" href={pilotCatalogPath}>
+                  9 course maps dekho <ChevronRight size={18} />
                 </a>
-                <a className="landing-secondary" href={pilotCatalogPath}>
-                  See the current pilot
+                <a className="landing-secondary" href="#course-map">
+                  Subject list
                 </a>
               </div>
               <div className="landing-proof-row">
                 <span>
-                  <BookOpen size={15} /> Course maps and source links
+                  <BookOpen size={15} /> 9 course maps
                 </span>
                 <span>
-                  <ShieldCheck size={15} /> Lesson review pending
+                  <ExternalLink size={15} /> Free to browse
+                </span>
+                <span>
+                  <ShieldCheck size={15} /> Source links included
                 </span>
               </div>
             </div>
@@ -504,48 +507,21 @@ function LandingPage({
             <div className="hero-path-card" aria-label="Learning path overview">
               <div className="hero-path-card-head">
                 <div>
-                  <span className="hero-path-overline">
-                    SELECT YOUR LEARNING PATH
-                  </span>
-                  <h2>Learning paths</h2>
+                  <span className="hero-path-overline">CURRENT LIVE PILOT</span>
+                  <h2>Bihar SBTE Mechanical</h2>
                 </div>
-                <span className="hero-path-count">4 options</span>
+                <span className="hero-path-count">9 subjects</span>
               </div>
               <div className="hero-path-list">
-                <div className="hero-path-row">
-                  <span className="hero-path-index">01</span>
-                  <span className="hero-path-title">
-                    <b>School &amp; NCERT</b>
-                    <small>Classes 8–12 · all boards</small>
-                  </span>
-                  <span className="hero-path-state">Planned</span>
-                </div>
-                <div className="hero-path-row">
-                  <span className="hero-path-index">02</span>
-                  <span className="hero-path-title">
-                    <b>JEE &amp; NEET</b>
-                    <small>JEE/IIT and NEET preparation</small>
-                  </span>
-                  <span className="hero-path-state">Planned</span>
-                </div>
-                <div className="hero-path-row">
-                  <span className="hero-path-index">03</span>
-                  <span className="hero-path-title">
-                    <b>Diploma</b>
-                    <small>Across branches &amp; semesters</small>
-                  </span>
-                  <span className="hero-path-state">Planned</span>
-                </div>
                 <a
                   className="hero-path-row hero-path-current"
                   href={pilotCatalogPath}
                 >
-                  <span className="hero-path-index">04</span>
                   <span className="hero-path-title">
-                    <b>Bihar SBTE · Mechanical · Semester III</b>
-                    <small>Current diploma pilot</small>
+                    <b>Diploma · Semester III</b>
+                    <small>Unit-wise course maps · Free to browse</small>
                   </span>
-                  <span className="hero-path-state is-live">Pilot</span>
+                  <ChevronRight size={18} aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -554,15 +530,24 @@ function LandingPage({
 
         <section
           className="landing-trust-strip"
-          aria-label="Platform principles"
+          aria-label="What the current pilot includes"
         >
           <div>
             <span className="trust-icon">
               <BookOpen size={18} />
             </span>
             <span>
-              <b>Current pilot</b>
-              <small>Bihar SBTE · Mechanical · Semester III</small>
+              <b>9 subjects</b>
+              <small>All Semester III course maps</small>
+            </span>
+          </div>
+          <div>
+            <span className="trust-icon">
+              <Search size={18} />
+            </span>
+            <span>
+              <b>Search by code</b>
+              <small>Course names and codes</small>
             </span>
           </div>
           <div>
@@ -570,99 +555,45 @@ function LandingPage({
               <ExternalLink size={18} />
             </span>
             <span>
-              <b>Sources stay visible</b>
-              <small>Link and rights status are recorded</small>
-            </span>
-          </div>
-          <div>
-            <span className="trust-icon">
-              <ShieldCheck size={18} />
-            </span>
-            <span>
-              <b>Review before lessons</b>
-              <small>Subject-expert approval is still pending</small>
+              <b>Source links</b>
+              <small>Go to original references</small>
             </span>
           </div>
         </section>
 
         <section
-          className="learning-journeys"
+          className="learning-journeys pilot-summary"
           id="learning-paths"
-          aria-label="Learning paths"
+          aria-labelledby="pilot-summary-title"
         >
           <div className="learning-journeys-heading">
-            <p className="landing-section-kicker">
-              BUILT FOR DIFFERENT LEARNING GOALS
-            </p>
-            <h2>Find the path that feels like yours.</h2>
+            <p className="landing-section-kicker">LIVE NOW · ONE PILOT</p>
+            <h2 id="pilot-summary-title">
+              Start with the semester you’re studying.
+            </h2>
             <p>
-              The platform is growing across school, entrance preparation, and
-              diploma learning. We’ll open each path as its map is researched
-              and reviewed.
+              Bihar SBTE Diploma · Mechanical · Semester III. Ek jagah par 9
+              subject maps, unit headings, aur source links.
             </p>
           </div>
-          <div className="learning-path-grid">
-            <article className="learning-path-card">
-              <span className="learning-path-number">01</span>
-              <span className="learning-path-icon">
-                <BookOpen size={20} />
-              </span>
-              <p className="learning-path-kicker">SCHOOL &amp; NCERT</p>
-              <h3>Classes 8–12</h3>
-              <p className="learning-path-description">
-                Course maps for NCERT and state-board learners.
-              </p>
-              <span className="learning-path-status">In planning</span>
-            </article>
-            <article className="learning-path-card">
-              <span className="learning-path-number">02</span>
-              <span className="learning-path-icon">
-                <Target size={20} />
-              </span>
-              <p className="learning-path-kicker">ENTRANCE PREP</p>
-              <h3>JEE &amp; NEET</h3>
-              <p className="learning-path-description">
-                Planned preparation paths for JEE/IIT and NEET aspirants.
-              </p>
-              <span className="learning-path-status">In planning</span>
-            </article>
-            <button
-              className="learning-path-card learning-path-active"
-              onClick={onExplore}
-            >
-              <span className="learning-path-number">03</span>
-              <span className="learning-path-icon">
-                <Library size={20} />
-              </span>
-              <p className="learning-path-kicker">DIPLOMA</p>
-              <h3>Diploma learning paths</h3>
-              <p className="learning-path-description">
-                Branches and semesters 3–6 are planned. The current pilot is
-                Bihar SBTE Mechanical · Semester III.
-              </p>
-              <span className="learning-path-status is-live">
-                One current pilot <ChevronRight size={14} />
-              </span>
-            </button>
-            <article className="learning-path-card">
-              <span className="learning-path-number">04</span>
-              <span className="learning-path-icon">
-                <Sparkles size={20} />
-              </span>
-              <p className="learning-path-kicker">MORE TO COME</p>
-              <h3>College &amp; beyond</h3>
-              <p className="learning-path-description">
-                Room to grow into new subjects and learning goals.
-              </p>
-              <span className="learning-path-status">In planning</span>
-            </article>
+          <div className="pilot-summary-card">
+            <span className="pilot-summary-mark" aria-hidden="true">
+              <Library size={26} />
+            </span>
+            <div>
+              <p className="landing-section-kicker">CURRENT PILOT</p>
+              <h3>Bihar SBTE · Mechanical · Semester III</h3>
+              <p>9 course maps · free to browse · no sign-up required</p>
+            </div>
+            <a className="landing-primary" href={pilotCatalogPath}>
+              Open course maps <ChevronRight size={17} />
+            </a>
           </div>
-          <p className="learning-path-footnote">
-            Only the Bihar SBTE Mechanical Semester III course map is in the
-            current pilot; other paths are not live yet.
+          <p className="coming-soon-note">
+            Coming soon: School/NCERT classes 8–12, JEE/IIT &amp; NEET, more
+            diploma branches and semesters, and college pathways.
           </p>
         </section>
-
         <section className="landing-course-section" id="course-map">
           <div className="landing-section-heading">
             <div>
@@ -671,8 +602,8 @@ function LandingPage({
               </p>
               <h2>Mechanical · Semester III</h2>
               <p>
-                Explore the nine SBTE course maps. Unit structure and source
-                notes are visible; lesson content remains pending expert review.
+                Abhi 9 subject maps aur unit headings live hain. Study notes aur
+                PYQs abhi available nahi hain.
               </p>
             </div>
             <button className="landing-text-link" onClick={onExplore}>
@@ -687,7 +618,7 @@ function LandingPage({
                 key={course.id}
               >
                 <span className={`landing-course-mark tone-${course.tone}`}>
-                  {course.icon}
+                  <CourseIcon name={course.icon} size={20} />
                 </span>
                 <span className="landing-course-copy">
                   <small>{course.code}</small>
@@ -708,33 +639,29 @@ function LandingPage({
         <section className="landing-how" id="how-it-works">
           <div className="landing-section-heading">
             <div>
-              <p className="landing-section-kicker">A SIMPLE WAY IN</p>
-              <h2>Find your place. Take the next step.</h2>
+              <p className="landing-section-kicker">QUICK GUIDE</p>
+              <h2>Course code se shuru karo.</h2>
             </div>
           </div>
           <div className="landing-steps">
             <article>
               <span>01</span>
               <BookOpen size={21} />
-              <h3>Find your direction</h3>
-              <p>Choose a learning path that matches your goal.</p>
+              <h3>Find your subject</h3>
+              <p>Course code ya subject name se search karo.</p>
             </article>
             <article>
               <span>02</span>
               <ExternalLink size={21} />
-              <h3>Study with structure</h3>
-              <p>
-                See course maps, references, and notes together in one
-                workspace.
-              </p>
+              <h3>Unit map kholo</h3>
+              <p>Semester III ka official course outline ek jagah dekho.</p>
             </article>
             <article>
               <span>03</span>
               <ShieldCheck size={21} />
-              <h3>Learn with confidence</h3>
+              <h3>Source tak jao</h3>
               <p>
-                Materials wait for human authors and subject experts to review
-                them.
+                References open karo aur original syllabus se cross-check karo.
               </p>
             </article>
           </div>
@@ -745,16 +672,15 @@ function LandingPage({
             <ShieldCheck size={20} />
           </span>
           <div>
-            <p className="landing-section-kicker">OUR CONTENT PROMISE</p>
-            <h2>References guide the work. People approve the lessons.</h2>
+            <p className="landing-section-kicker">SOURCES &amp; RIGHTS</p>
+            <h2>Source link diya hai. Reuse rights alag cheez hain.</h2>
             <p>
-              Public access does not automatically grant reuse rights. 3rd-sem
-              keeps source links visible and waits for human-authored,
-              faculty-reviewed material.
+              Har listed reference ka original link kholo; kisi public page ko
+              dekh pana uska content copy karne ki permission nahi hoti.
             </p>
           </div>
           <button onClick={onSources}>
-            Explore source notes <ChevronRight size={16} />
+            Sources &amp; rights dekho <ChevronRight size={16} />
           </button>
         </section>
       </div>
@@ -865,7 +791,9 @@ function HomePage({
           <h1>
             {t.hello}
             {name !== "Learner" ? `, ${name}` : ""}{" "}
-            <span className="wave">✦</span>
+            <span className="wave">
+              <Sparkles size={18} aria-hidden="true" />
+            </span>
           </h1>
           <p className="subheading">{t.daily}</p>
         </div>
@@ -1037,7 +965,9 @@ function CourseCard({
 }) {
   return (
     <button className="course-card" onClick={onClick}>
-      <span className={`course-symbol ${course.tone}`}>{course.icon}</span>
+      <span className={`course-symbol ${course.tone}`}>
+        <CourseIcon name={course.icon} size={20} />
+      </span>
       <span className="course-card-top">
         <small>{course.code}</small>
         <span className="course-progress">Outline</span>
@@ -1112,7 +1042,7 @@ function CoursePage({
       </button>
       <div className="course-hero">
         <span className={`course-symbol large ${course.tone}`}>
-          {course.icon}
+          <CourseIcon name={course.icon} size={25} />
         </span>
         <div>
           <p className="eyebrow">SBTE BIHAR · SEMESTER III · {course.code}</p>
@@ -1258,7 +1188,9 @@ function LessonPage({
             </div>
           </div>
           <div className="aside-card green-card">
-            <span className="aside-illustration">✦</span>
+            <span className="aside-illustration">
+              <Sparkles size={19} aria-hidden="true" />
+            </span>
             <b>Two levels, one syllabus</b>
             <p>
               Core and Deep will share the same official unit coverage after
@@ -1665,7 +1597,7 @@ function ProgressPage({
               onClick={() => onCourse(course)}
             >
               <span className={`course-symbol ${course.tone}`}>
-                {course.icon}
+                <CourseIcon name={course.icon} size={20} />
               </span>
               <span className="progress-course-title">
                 <b>{course.short}</b>

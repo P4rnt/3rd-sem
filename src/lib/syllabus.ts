@@ -1,11 +1,21 @@
 export type Unit = { id: string; title: string };
+export type CourseIconName =
+  | "manufacturing"
+  | "materials"
+  | "strength"
+  | "thermodynamics"
+  | "cad"
+  | "internship"
+  | "constitution"
+  | "knowledge"
+  | "community";
 export type Course = {
   id: string;
   code: string;
   title: string;
   short: string;
   tone: string;
-  icon: string;
+  icon: CourseIconName;
   assessment: string;
   units: Unit[];
 };
@@ -23,7 +33,7 @@ export const courses: Course[] = [
     title: "Manufacturing Engineering",
     short: "Manufacturing",
     tone: "mint",
-    icon: "⚙",
+    icon: "manufacturing",
     assessment: "Theory + lab",
     units: units([
       "Introduction to Manufacturing Processes",
@@ -39,7 +49,7 @@ export const courses: Course[] = [
     title: "Material Science & Engineering",
     short: "Material Science",
     tone: "sand",
-    icon: "◈",
+    icon: "materials",
     assessment: "Theory",
     units: units([
       "Introduction to Engineering Material",
@@ -55,7 +65,7 @@ export const courses: Course[] = [
     title: "Strength of Materials for Mechanical Engineering",
     short: "Strength of Materials",
     tone: "lavender",
-    icon: "⌁",
+    icon: "strength",
     assessment: "Theory + lab",
     units: units([
       "Direct Stresses and Strains in Components",
@@ -73,7 +83,7 @@ export const courses: Course[] = [
     title: "Basic Thermodynamics",
     short: "Thermodynamics",
     tone: "peach",
-    icon: "◉",
+    icon: "thermodynamics",
     assessment: "Theory + lab",
     units: units([
       "Fundamental Concepts of Thermodynamics",
@@ -89,7 +99,7 @@ export const courses: Course[] = [
     title: "Computer Aided Drafting and Modeling",
     short: "CAD & Modelling",
     tone: "sky",
-    icon: "▱",
+    icon: "cad",
     assessment: "Practical + term work",
     units: units([
       "Basic Computer Aided Drafting",
@@ -106,7 +116,7 @@ export const courses: Course[] = [
     title: "Summer Internship I",
     short: "Summer Internship",
     tone: "sand",
-    icon: "✦",
+    icon: "internship",
     assessment: "Internship + report",
     units: units([]),
   },
@@ -116,7 +126,7 @@ export const courses: Course[] = [
     title: "Indian Constitution",
     short: "Indian Constitution",
     tone: "lavender",
-    icon: "▤",
+    icon: "constitution",
     assessment: "Course activities",
     units: units([
       "Constitution and Preamble",
@@ -130,7 +140,7 @@ export const courses: Course[] = [
     title: "Essence of Indian Knowledge System and Tradition",
     short: "Indian Knowledge System",
     tone: "peach",
-    icon: "✺",
+    icon: "knowledge",
     assessment: "Theory + activities",
     units: units([
       "Introduction to Indian Knowledge Systems",
@@ -143,7 +153,7 @@ export const courses: Course[] = [
     title: "Community / Society Development",
     short: "Community Development",
     tone: "mint",
-    icon: "⌂",
+    icon: "community",
     assessment: "Non-exam course",
     units: units([
       "Community and Society Development Framework",
