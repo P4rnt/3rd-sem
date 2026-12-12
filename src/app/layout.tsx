@@ -13,14 +13,14 @@ const ibmPlexSans = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://p4rnt.github.io/3rd-sem/"),
-  title: "3rd-sem | Apna syllabus. Apni raftaar.",
+  title: "3rd-sem | Syllabus maps for school, JEE, NEET and Diploma learners",
   description:
-    "An independent learning project for school classes, JEE, NEET and diploma learners. Browse the live Semester III Mechanical syllabus maps, check a PDF outline, or try a local video-lesson draft.",
+    "Syllabus-led study paths for Class 8–12, JEE, NEET and Diploma learners. Nine Bihar SBTE Mechanical Semester III maps are live; other paths are planned. Independent project, not the official board website.",
   alternates: { canonical: "https://p4rnt.github.io/3rd-sem/" },
   openGraph: {
-    title: "3rd-sem | Apna syllabus. Apni raftaar.",
+    title: "Syllabus maps for school, JEE, NEET and Diploma learners | 3rd-sem",
     description:
-      "An independent study resource for school, JEE, NEET and diploma learners. See which syllabus maps and browser-local tools are available today.",
+      "Nine Bihar SBTE Mechanical Semester III maps are live. School, JEE and NEET paths are planned. Independent project, not the official board website.",
     url: "https://p4rnt.github.io/3rd-sem/",
     siteName: "3rd-sem",
     locale: "en_IN",
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "3rd-sem | Apna syllabus. Apni raftaar.",
+    title: "Syllabus maps for school, JEE, NEET and Diploma learners | 3rd-sem",
     description:
-      "Independent syllabus maps and study starts for school classes, JEE, NEET and diploma learners. See what is live before you begin.",
+      "Nine Bihar SBTE Mechanical Semester III maps are live; school, JEE and NEET paths are planned.",
   },
   applicationName: "3rd-sem",
   manifest: `${basePath}/manifest.webmanifest`,

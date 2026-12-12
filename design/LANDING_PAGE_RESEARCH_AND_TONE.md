@@ -8,7 +8,7 @@
 
 ## 3rd-sem's own direction
 
-- Slogan: **“Apna syllabus. Apni raftaar.”** Short, conversational and directly about the learner—not a generic “next step” promise.
+- Homepage headline is descriptive, not slogan-led: identify the syllabus paths and the learners they serve. Keep “Apna syllabus. Apni raftaar.” out of hero/footer copy because it does not explain the current offer on its own.
 - Explain the five audiences in words they use: Class 8–12/boards, JEE Main/Advanced, NEET UG, diploma/polytechnic, and a student/teacher video lesson draft.
 - Keep availability plain: the Mechanical Diploma Semester III course maps are the currently live catalogue; school/exam paths remain planned; video lesson creation is a browser-local demo.
 - Replace the template-like all-uppercase corporate feel with a warm, strict three-colour palette and one locally hosted IBM Plex Sans Variable family. Keep labels readable and body copy at 16px/1.6; use the same sans family for headlines and interface text.

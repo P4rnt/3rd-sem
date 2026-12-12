@@ -40,55 +40,53 @@ Promotion ideas that fit this palette and the actual product:
 
 ## C. Hero rewrite
 
-**Headline:** Apna syllabus. Apni raftaar.
+**Headline:** Syllabus maps for Class 8–12, JEE, NEET aur Diploma students.
 
-**Subtext:** Class 8–12 ke boards, JEE, NEET ya diploma—apne syllabus se padhai shuru karein. Abhi Mechanical Semester III ke course maps live hain; baaki paths tayyar ho rahe hain. Jo available hai, wahi saaf likha hai.
+**Prominent live status:** 9 Diploma maps are live now.
 
-**Primary CTA:** Apni padhai chunein
+**Subtext:** Apne syllabus se shuru karein. Abhi Mechanical Semester III ke maps live hain; School, JEE aur NEET ke paths planned hain.
 
-**Secondary CTA:** Video lesson ka local demo
+**One primary CTA:** View Live Course Maps →
 
-The hero stays left-aligned. The live note says that nine Mechanical Diploma Semester III maps are based on the Bihar SBTE 2024–25 syllabus, and states that 3rd-sem is independent and not an official Board website. The source photo remains attributed to [school projects / Pexels](https://www.pexels.com/photo/two-children-reading-in-a-classroom-18650478/) under the [Pexels license](https://www.pexels.com/license/).
+**Evidence/review status:** The official syllabus portal is linked, but map-by-map source-PDF verification is not recorded. No expert-review sign-off is recorded for lessons yet. These are shown as pending, not as achieved trust badges.
+
+**Disclaimer:** Independent project, not the official board website.
+
+The hero stays left-aligned. The source photo remains attributed to [school projects / Pexels](https://www.pexels.com/photo/two-children-reading-in-a-classroom-18650478/) under the [Pexels license](https://www.pexels.com/license/). The homepage has one filled primary action; the header action is hidden on this page and other actions are plain links.
 
 ## D. Section-by-section copy and dashboard language
 
 ### Learning paths
 
-**Heading:** Aaj kis padhai mein madad chahiye?
+**Heading:** Apni class ya exam chunein
 
-**Search hint:** Class, board, JEE, NEET, diploma…
+**Search hint:** Try Class 10, Bihar Board, JEE…
 
-- **School · Class 8–12 · Boards:** School ki padhai, class ke hisaab se. *Class 8–12 · CBSE · Bihar Board · ICSE · State Boards.* Status: *Abhi tayyar ho raha hai.*
-- **JEE · Main & Advanced:** JEE ki taiyari, subject by subject. *Physics · Chemistry · Maths · concept practice aur revision.* Status: *Abhi tayyar ho raha hai.*
-- **NEET · UG:** NEET UG ki taiyari. *Biology · Physics · Chemistry · syllabus ke saath revision.* Status: *Abhi tayyar ho raha hai.*
-- **Diploma · Polytechnic:** Apna course map dekhein. *Live abhi: Mechanical Semester III ke 9 maps, Bihar SBTE syllabus source se.* Status: *9 course maps live.*
-- **Apna video · Apna syllabus:** Apna lesson, apne video se. *Video aur syllabus ki detail se edit karne layak lesson draft banayein.* Status: *Local demo.* The demo disclaimer remains explicit: no upload, transcription, retention, or publication.
+- **School · Class 8–12 · Boards:** *Apne class aur board ke hisaab se padhai ka raasta dhoondhein.* Status: *Planned.*
+- **JEE · Main & Advanced:** *Physics, Chemistry aur Maths ko topic ke hisaab se revise karein.* Status: *Planned.*
+- **NEET · UG:** *Biology, Physics aur Chemistry ki revision ko syllabus se jodein.* Status: *Planned.*
+- **Diploma · Polytechnic:** *Unit headings se apne diploma syllabus ka raasta dekhein.* Status: *Live · 9 maps.* Scope: Bihar SBTE Diploma Mechanical Semester III only.
+- **Video lesson ka local demo:** *Apni recording ko apne likhe lesson note ke saath preview karein.* Status: *Local demo.* It does not upload, transcribe, retain, or publish a video.
 
 ### Browser-local PDF check
 
-**Heading:** PDF ka outline dekhein—phir original se milayein.
+**Heading:** PDF ka outline dekhein, phir original se milayein.
 
-**Copy:** PDF ka text aur headings isi browser mein padhe jaate hain. Nikle hue outline ko original file se khud milayein. Yeh ready-made lesson ya personalised study plan nahi banata.
+**Copy:** PDF ka text aur headings isi browser mein padhein. Outline ko original file se milayein; yeh lesson ya personalised plan nahi banata.
 
-**CTA:** Syllabus PDF check karein. The adjacent three steps explain what the tool really does: read text in this browser, show extracted headings, and let the learner compare with the original.
+**Secondary action:** PDF checker kholein. The adjacent three steps explain what the tool really does: read text in this browser, show extracted headings, and let the learner compare with the original.
 
 ### Live pilot
 
-**Heading:** Mechanical Semester III ke 9 course maps.
+**Heading:** Mechanical Semester III ke 9 maps.
 
-**Copy:** Yeh maps Bihar SBTE 2024–25 Mechanical syllabus par based hain; inmein unit headings aur original source links hain. Yeh full lessons nahi hain. 3rd-sem ek independent learning project hai, official Board website nahi. School, JEE aur NEET paths planned hain.
+**Copy:** Bihar SBTE syllabus portal ka source link diya hai. Yeh unit maps hain, full lessons nahi; PDF ke saath har map ka verification abhi record nahi hua hai.
 
-**CTA:** Diploma course maps dekhein.
+### How it works
 
-### Trust and review
-
-**Heading:** Bharosa, saaf baat se shuru hota hai.
-
-- **Live aur planned alag:** Har path ka status alag dikhate hain—taaki pata rahe aaj kya use kar sakte hain.
-- **Source khud dekhein:** Link se syllabus verify karein. Source link hona, content reuse karne ki permission nahi hai.
-- **Lesson ki insaani jaanch:** Subject aur rights review ke bina lesson publish nahi hona chahiye.
-
-**CTA:** Source aur review ka tareeka.
+- **Live aur planned alag:** Live map aur planned path alag dikhte hain, taaki aap jaan sakein ki abhi kya khol sakte hain.
+- **Source PDF se milayein:** Official syllabus links diye hain. Map-by-map PDF check ko hum sign-off ke baad hi verified kahenge.
+- **Expert review:** Abhi kisi lesson ka expert sign-off record nahi hai. Review hone tak lesson ko reviewed nahi kahenge.
 
 ### Dashboard labels and empty states
 
@@ -100,7 +98,7 @@ The hero stays left-aligned. The live note says that nine Mechanical Diploma Sem
 - Empty state 1: **No reviewed cards yet.** There are no reviewed cards to study yet. Next: open the course map and check the syllabus source while lesson material is being reviewed.
 - Empty state 2: **Practice questions · empty.** No verified questions are available yet. Check the course outline next.
 
-No completion percentage, streak, “last updated” date, PYQ year, or fake activity count is shown. The corpus scope and review status must continue to match the tracked Mechanical syllabus work; source/year statements should only appear where the underlying syllabus record verifies them.
+No completion percentage, streak, “last updated” date, PYQ year, false source-verification badge, expert-review claim, or fake activity count is shown. The corpus scope and review status must continue to match the tracked Mechanical syllabus work; source/year statements should only appear where the underlying syllabus record verifies them.
 
 ## E. CSS tokens and type rules
 

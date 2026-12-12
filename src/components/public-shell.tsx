@@ -4,7 +4,11 @@ import { useState } from "react";
 import { ArrowUp, ChevronRight, Menu, X } from "lucide-react";
 import { pilotCatalogPath, sitePath } from "@/lib/site-path";
 
-export function PublicHeader() {
+export function PublicHeader({
+  showPrimaryCta = true,
+}: {
+  showPrimaryCta?: boolean;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const home = sitePath("/");
   const closeMenu = () => setMenuOpen(false);
@@ -46,13 +50,15 @@ export function PublicHeader() {
           <a href={`${home}#content-promise`} onClick={closeMenu}>
             Sources &amp; rights
           </a>
-          <a
-            className="public-header-cta"
-            href={`${home}#learning-paths`}
-            onClick={closeMenu}
-          >
-            Choose a path <ChevronRight size={15} />
-          </a>
+          {showPrimaryCta && (
+            <a
+              className="public-header-cta"
+              href={`${home}#learning-paths`}
+              onClick={closeMenu}
+            >
+              Choose a path <ChevronRight size={15} />
+            </a>
+          )}
         </nav>
       </div>
     </header>
@@ -74,10 +80,8 @@ export function PublicFooter() {
             <img src={sitePath("/icon.svg")} alt="" width="38" height="38" />
             <span>3rd-sem</span>
           </a>
-          <p>Apna syllabus. Apni raftaar.</p>
-          <small>
-            Syllabus maps aur unke original sources, seedhe aur saaf.
-          </small>
+          <p>Syllabus maps, seedhe aur saaf.</p>
+          <small>Live aur planned content ka status alag dikhaya gaya hai.</small>
         </div>
         <div className="public-footer-column public-footer-pilot">
           <h2>Current pilot</h2>
