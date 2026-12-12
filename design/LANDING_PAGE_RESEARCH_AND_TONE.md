@@ -11,10 +11,10 @@
 - Slogan: **“Apna syllabus. Apni raftaar.”** Short, conversational and directly about the learner—not a generic “next step” promise.
 - Explain the five audiences in words they use: Class 8–12/boards, JEE Main/Advanced, NEET UG, diploma/polytechnic, and a student/teacher video lesson draft.
 - Keep availability plain: the Mechanical Diploma Semester III course maps are the currently live catalogue; school/exam paths remain planned; video lesson creation is a browser-local demo.
-- Replace the template-like all-uppercase corporate feel with a warm editorial palette, readable serif headline, humanist sans body text and restrained micro-labels. Keep Hindi fallback fonts named explicitly and preserve readable line height.
+- Replace the template-like all-uppercase corporate feel with a warm, strict three-colour palette and one locally hosted IBM Plex Sans Variable family. Keep labels readable and body copy at 16px/1.6; use the same sans family for headlines and interface text.
 - Show real learners, properly credited; no AI-generated person/computer art. The user approved the Pexels photo of two children reading together in a Gurugram classroom, by school projects; the photo page lists a free Pexels license. The selected photo is used in the homepage hero with source link and credit: [photo page](https://www.pexels.com/photo/two-children-reading-in-a-classroom-18650478/) · [Pexels license](https://www.pexels.com/license/).
 - Unique product cue: an honest “make a lesson from your own video” contribution flow, with human-readable consent and a clear local-demo limit; never imply AI-generated content or instant publication.
 
 ## Motion and layout
 
-Use a 3:2 human photo next to the headline on desktop (roughly 58/42 text/photo), then stack text before photo on mobile. Path cards must remain visible and use explicit live/planned states. Keep motion under 700 ms, no carousels, no autoplay, no floating AI/robot effects, and honor `prefers-reduced-motion`.
+Use the approved human photo in a structured 4:3 frame beside the left-aligned headline, with its source credit below the image; stack the copy before the photo on mobile. Keep path cards visible with explicit live/planned states. Keep motion under 700 ms, no carousels, no autoplay, no floating AI/robot effects, and honor `prefers-reduced-motion`.

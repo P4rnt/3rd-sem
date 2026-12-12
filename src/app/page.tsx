@@ -552,26 +552,27 @@ function LandingPage({
                 Apna syllabus. <em>Apni raftaar.</em>
               </h1>
               <p className="broad-hero-lede">
-                Class 8–12 ke board subjects, JEE ya NEET ki taiyari, diploma ke
-                course maps—ya apne video se padhane ki shuruaat. Jo abhi live
-                hai, use saaf batate hain; jo taiyar ho raha hai, use live nahi
-                kehte.
+                Class 8–12 ke boards, JEE, NEET ya diploma—apne syllabus se
+                padhai shuru karein. Abhi Mechanical Semester III ke course maps
+                live hain; baaki paths tayyar ho rahe hain. Jo available hai,
+                wahi saaf likha hai.
               </p>
               <div className="broad-hero-actions">
                 <a className="broad-button-primary" href="#learning-paths">
                   Apni padhai chunein <ChevronRight size={18} />
                 </a>
                 <button className="broad-button-secondary" onClick={onVideo}>
-                  <Video size={16} /> Video se lesson banayein
+                  <Video size={16} /> Video lesson ka local demo
                 </button>
               </div>
               <p className="broad-availability">
-                <span aria-hidden="true" /> Abhi live: Mechanical Diploma
-                Semester III ke 9 syllabus maps. 3rd-sem independent project hai,
-                Board ki official site nahi.
+                <span aria-hidden="true" /> Abhi live: Bihar SBTE 2024–25 syllabus par based
+                Mechanical Diploma Semester III ke 9 course maps. 3rd-sem independent
+                project hai; Board ki official website nahi.
               </p>
             </div>
             <figure className="broad-hero-image">
+              <div className="broad-photo-frame">
               <img
                 src="https://images.pexels.com/photos/18650478/pexels-photo-18650478.jpeg?auto=compress&cs=tinysrgb&w=1600"
                 alt="Two children reading a book together in a classroom in Gurugram, India"
@@ -579,6 +580,7 @@ function LandingPage({
                 height="853"
                 fetchPriority="high"
               />
+              </div>
               <figcaption>
                 <span>Saath padhna, saath samajhna.</span>
                 <a
@@ -607,7 +609,7 @@ function LandingPage({
         >
           <div className="broad-section-heading paths-heading">
             <div>
-              <p className="broad-eyebrow">Aapke liye alag-alag shuruaati raaste</p>
+              <p className="broad-eyebrow">Class, exam ya course se chunein</p>
               <h2 id="paths-title">Aaj kis padhai mein madad chahiye?</h2>
             </div>
             <label className="path-search">
@@ -615,8 +617,8 @@ function LandingPage({
               <input
                 value={pathSearch}
                 onChange={(event) => setPathSearch(event.target.value)}
-                placeholder="Class, board, JEE, NEET, diploma…"
-                aria-label="Class, board ya exam ke hisaab se study path khojein"
+                placeholder="Try Class 10, Bihar Board, JEE…"
+                aria-label="Search by class, board, exam or course"
               />
             </label>
           </div>
@@ -650,14 +652,13 @@ function LandingPage({
             ))}
             {visiblePaths.length === 0 && (
               <p className="path-no-results" role="status">
-                Is keyword ke liye path nahi mila. “Class 10”, “Bihar Board”,
-                “JEE”, “NEET” ya “Diploma” try karein.
+                No matching path. Try a class, board, JEE, NEET or Diploma.
               </p>
             )}
           </div>
           <p className="path-keyword-note">
-            Search: कक्षा 8–12 · CBSE · Bihar Board · ICSE · JEE Main/Advanced
-            · NEET UG · Diploma · Video lesson
+            Search includes Class 8–12, CBSE, Bihar Board, ICSE, JEE Main/Advanced,
+            NEET UG, Diploma and video lessons.
           </p>
         </section>
 
@@ -666,29 +667,26 @@ function LandingPage({
           id="pdf-reader"
           aria-labelledby="tool-title"
         >
-          <div className="broad-tool-art" aria-hidden="true">
-            <span className="broad-tool-paper">
-              <FileText size={36} />
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="broad-tool-spark">
-              <CheckCircle2 size={22} />
-            </span>
+          <div className="broad-tool-steps" aria-label="What the PDF checker does">
+            <p className="broad-tool-steps-title"><FileText size={20} /> What you get</p>
+            <ol>
+              <li><b>1</b><span>PDF text read in this browser</span></li>
+              <li><b>2</b><span>Extracted headings shown for review</span></li>
+              <li><b>3</b><span>You compare the outline with the original</span></li>
+            </ol>
           </div>
           <div className="broad-tool-copy">
-              <p className="broad-eyebrow">Agar syllabus PDF paas hai</p>
+              <p className="broad-eyebrow">Syllabus PDF · browser mein check karein</p>
               <h2 id="tool-title">
-                PDF ka outline dekhein—phir original syllabus se milayein.
+                PDF ka outline dekhein—phir original se milayein.
               </h2>
               <p>
-                PDF ka text aur headings isi browser mein padhe jaate hain. Jo
-                outline nikle, use original file se khud verify karein; yeh
-                ready-made lesson ya personalized study plan nahi hai.
+                PDF ka text aur headings isi browser mein padhe jaate hain. Nikle
+                hue outline ko original file se khud milayein. Yeh ready-made
+                lesson ya personalised study plan nahi banata.
               </p>
               <button className="broad-button-primary" onClick={onUpload}>
-                Syllabus PDF dekhein <ChevronRight size={18} />
+                Syllabus PDF check karein <ChevronRight size={18} />
               </button>
               <a className="broad-privacy-link" href={sitePath("/privacy/")}>
                 Browser-local data ke baare mein <ChevronRight size={14} />
@@ -698,14 +696,13 @@ function LandingPage({
 
         <section className="broad-pilot" aria-labelledby="pilot-title">
           <div className="broad-pilot-copy">
-              <p className="broad-eyebrow">Abhi site par kya milta hai</p>
-              <h2 id="pilot-title">Filhaal 9 diploma course maps live hain.</h2>
+              <p className="broad-eyebrow">Abhi live · sirf syllabus outline</p>
+              <h2 id="pilot-title">Mechanical Semester III ke 9 course maps.</h2>
               <p>
-                Bihar SBTE 2024–25 Mechanical syllabus ke Semester III par bane
-                nau maps—unit headings aur original source links ke saath.
-                3rd-sem independent project hai, official Board site nahi; yeh
-                maps full lessons nahi hain. School aur exam libraries abhi
-                tayyar ho rahi hain.
+                Yeh maps Bihar SBTE 2024–25 Mechanical syllabus par based hain;
+                inmein unit headings aur original source links hain. Yeh full
+                lessons nahi hain. 3rd-sem ek independent learning project hai,
+                official Board website nahi. School, JEE aur NEET paths planned hain.
               </p>
               <a
                 className="broad-button-light"
@@ -728,7 +725,7 @@ function LandingPage({
           <div className="broad-section-heading">
             <div>
               <p className="broad-eyebrow">Hum kaam kaise karte hain</p>
-              <h2 id="how-title">Padhai mein bharosa, saaf baat se aata hai.</h2>
+              <h2 id="how-title">Bharosa, saaf baat se shuru hota hai.</h2>
             </div>
             <button className="broad-inline-link" onClick={onSources}>
               Source aur review ka tareeka <ChevronRight size={16} />
@@ -738,25 +735,17 @@ function LandingPage({
             <article>
               <span>01</span>
               <h3>Live aur planned alag</h3>
-              <p>
-                Jo abhi available hai, use planned paths se alag aur saaf dikhate hain.
-              </p>
+              <p>Har path ka status alag dikhate hain—taaki pata rahe aaj kya use kar sakte hain.</p>
             </article>
             <article>
               <span>02</span>
-              <h3>Source tak khud jao</h3>
-              <p>
-                Link se syllabus verify karein; link milna, kisi ka content
-                reuse karne ki permission nahi hoti.
-              </p>
+              <h3>Source khud dekhein</h3>
+              <p>Link se syllabus verify karein. Source link hona, content reuse karne ki permission nahi hai.</p>
             </article>
             <article>
               <span>03</span>
-              <h3>Lesson par insaan ki nazar</h3>
-              <p>
-                Publish hone se pehle lesson ko subject expert aur rights
-                reviewer se check karaya jana chahiye.
-              </p>
+              <h3>Lesson ki insaani jaanch</h3>
+              <p>Subject aur rights review ke bina lesson publish nahi hona chahiye.</p>
             </article>
           </div>
         </section>
@@ -998,10 +987,10 @@ function HomePage({
     .format(new Date())
     .toUpperCase();
   return (
-    <>
+    <div className="dashboard-home">
       <div className="welcome-row">
         <div>
-          <p className="eyebrow">{dayLabel} · SBTE SEMESTER III</p>
+          <p className="eyebrow">{dayLabel} · MECHANICAL SEMESTER III</p>
           <h1>
             {t.hello}
             {name !== "Learner" ? `, ${name}` : ""}{" "}
@@ -1021,34 +1010,32 @@ function HomePage({
           <article className="continue-card">
             <div className="continue-copy">
               <span className="tag-light">
-                <span className="tiny-dot" /> HUMAN-REVIEWED CONTENT GATE
+                <span className="tiny-dot" /> LIVE PILOT · OUTLINE ONLY
               </span>
-              <h2>Your syllabus map is ready</h2>
-              <p>SBTE Bihar · Diploma Mechanical · Semester III</p>
-              <h3>9 courses · official unit headings</h3>
+              <h2>Mechanical · Semester III</h2>
+              <p>Bihar SBTE · 2024–25 syllabus</p>
+              <h3>9 course maps · unit headings</h3>
               <p>
-                Lesson text will appear only after it is provided and approved
-                by a subject expert.
+                This is a syllabus map, not a set of lessons. Topic content is not
+                published until it has a source and human review.
               </p>
               <button
                 className="button button-light"
                 onClick={() => onNavigate("courses")}
               >
-                Explore course map <ChevronRight size={17} />
+                Open the course map <ChevronRight size={17} />
               </button>
             </div>
-            <div className="continue-art" aria-hidden="true">
-              <div className="learning-mark-art">
-                <span />
-                <span />
-                <span />
-              </div>
-            </div>
+            <dl className="dashboard-evidence">
+              <div><dt>Scope</dt><dd>Mechanical · Semester III</dd></div>
+              <div><dt>Evidence</dt><dd>Bihar SBTE syllabus · 2024–25</dd></div>
+              <div><dt>Next step</dt><dd>Open a course map and check its source link</dd></div>
+            </dl>
           </article>
           <section className="section-block">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">WHEN VERIFIED MATERIAL IS ADDED</p>
+                <p className="eyebrow">PLANNED LEARNING FLOW</p>
                 <h2>{t.path}</h2>
               </div>
             </div>
@@ -1056,26 +1043,26 @@ function HomePage({
               <PathStep
                 icon={<BookOpen />}
                 label={t.learn}
-                detail="Teacher-approved lesson"
+                detail="Planned · no lessons published"
               />
               <span className="path-connector" />
               <PathStep
                 icon={<BrainIcon />}
                 label={t.recall}
-                detail="Human-reviewed cards"
+                detail="Planned · no cards published"
               />
               <span className="path-connector" />
               <PathStep
                 icon={<Target />}
                 label={t.practice}
-                detail="Verified questions"
+                detail="Planned · no questions published"
               />
             </div>
           </section>
           <section className="section-block">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">SBTE · DIPLOMA MECHANICAL</p>
+                <p className="eyebrow">LIVE PILOT · SOURCE-LINKED OUTLINES</p>
                 <h2>{t.allCourses}</h2>
               </div>
               <button
@@ -1100,19 +1087,19 @@ function HomePage({
           <article className="focus-card">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">REVIEW QUEUE</p>
-                <h3>No cards yet</h3>
+                <p className="eyebrow">REVIEW QUEUE · EMPTY</p>
+                <h3>No reviewed cards yet</h3>
               </div>
               <span className="focus-icon">
                 <RotateCcw size={18} />
               </span>
             </div>
             <p className="micro-copy">
-              Flashcards will be added from human-authored, approved material
-              only.
+              There are no reviewed cards to study yet. Next: open the course map
+              and check the syllabus source while lesson material is being reviewed.
             </p>
             <button className="button button-outline" disabled>
-              Waiting for reviewed content
+              No cards published
             </button>
           </article>
           <article className="exam-card">
@@ -1120,8 +1107,8 @@ function HomePage({
               <ClipboardIcon />
             </span>
             <div>
-              <b>Exam practice</b>
-              <p>Questions are not published yet.</p>
+              <b>Practice questions · empty</b>
+              <p>No verified questions are available yet. Check the course outline next.</p>
             </div>
             <button
               className="round-arrow"
@@ -1134,13 +1121,12 @@ function HomePage({
           <div className="privacy-note">
             <ShieldCheck size={15} />
             <span>
-              PDF text is parsed for outline review, not saved as lesson
-              content.
+              PDF text is read in this browser for outline review; it is not saved as lesson content.
             </span>
           </div>
         </aside>
       </div>
-    </>
+    </div>
   );
 }
 

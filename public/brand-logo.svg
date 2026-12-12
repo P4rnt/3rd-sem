@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 124" role="img" aria-labelledby="title desc">
   <title id="title">3rd-sem</title>
-  <desc id="desc">Three warm orange circles and a bold 3rd-sem wordmark.</desc>
-  <g fill="#F85326">
+  <desc id="desc">Three terracotta circles and a bold 3rd-sem wordmark.</desc>
+  <g fill="#C83D1C">
     <circle cx="52" cy="36" r="23"/>
     <circle cx="52" cy="82" r="23"/>
     <circle cx="103" cy="59" r="15"/>
   </g>
-  <text x="139" y="83" fill="#231D1F" font-family="Arial, Helvetica, sans-serif" font-size="59" font-weight="750" letter-spacing="-2.8">3rd-sem</text>
+  <text x="139" y="83" fill="#231D1F" font-family="IBM Plex Sans, sans-serif" font-size="59" font-weight="750" letter-spacing="-2.8">3rd-sem</text>
 </svg>

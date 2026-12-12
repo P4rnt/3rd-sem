@@ -1,8 +1,15 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./public-pages.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const ibmPlexSans = localFont({
+  src: "../../public/fonts/ibm-plex-sans-latin-wght-normal.woff2",
+  variable: "--font-ibm-plex-sans",
+  weight: "100 700",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://p4rnt.github.io/3rd-sem/"),
@@ -34,7 +41,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, statusBarStyle: "default", title: "3rd-sem" },
 };
 export const viewport: Viewport = {
-  themeColor: "#F85326",
+  themeColor: "#C83D1C",
   width: "device-width",
   initialScale: 1,
 };
@@ -44,7 +51,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={ibmPlexSans.variable}>{children}</body>
     </html>
   );
 }
