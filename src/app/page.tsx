@@ -564,7 +564,7 @@ function LandingPage({
               <path
                 d="M72 298C141 249 130 190 211 183s62-79 138-82 59-32 81-53"
                 fill="none"
-                stroke="#C7CDBB"
+                stroke="#E8E2DF"
                 strokeWidth="2"
                 strokeDasharray="3 9"
                 strokeLinecap="round"
@@ -572,7 +572,7 @@ function LandingPage({
               <path
                 d="M75 299C142 253 142 213 201 204s66-82 128-83 79-30 100-58"
                 fill="none"
-                stroke="#557351"
+                stroke="#F85326"
                 strokeWidth="5"
                 strokeLinecap="round"
               />
@@ -580,55 +580,55 @@ function LandingPage({
                 cx="119"
                 cy="267"
                 r="8"
-                fill="#C86F4A"
-                stroke="#F6F2E9"
+                fill="#F85326"
+                stroke="#FFFDF9"
                 strokeWidth="5"
               />
               <circle
                 cx="203"
                 cy="203"
                 r="8"
-                fill="#C9A15A"
-                stroke="#F6F2E9"
+                fill="#F85326"
+                stroke="#FFFDF9"
                 strokeWidth="5"
               />
               <circle
                 cx="329"
                 cy="120"
                 r="8"
-                fill="#557351"
-                stroke="#F6F2E9"
+                fill="#F85326"
+                stroke="#FFFDF9"
                 strokeWidth="5"
               />
               <path
                 d="M426 37l6 13 14 6-14 6-6 14-6-14-14-6 14-6z"
-                fill="#C9A15A"
+                fill="#F85326"
               />
               <path
                 d="M80 315c43-5 76 2 109 29 33-27 65-34 109-29v45c-41-4-75 4-109 30-33-26-67-34-109-30z"
-                fill="#FFFCF5"
-                stroke="#234538"
+                fill="#FFFEFA"
+                stroke="#231D1F"
                 strokeWidth="4"
                 strokeLinejoin="round"
               />
               <path
                 d="M189 344v46M94 326c31-2 62 6 95 22 34-16 65-24 96-22"
                 fill="none"
-                stroke="#234538"
+                stroke="#231D1F"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
               <path
                 d="M101 335c29 0 57 8 88 24m-84-15c25 2 50 10 73 22m30-7c23-12 47-20 70-23m-70 33c24-12 49-19 74-20"
                 fill="none"
-                stroke="#BCC8B3"
+                stroke="#F4E8E4"
                 strokeWidth="2"
                 strokeLinecap="round"
               />
               <path
                 d="M45 392c39 12 88 17 144 17s105-5 144-17"
                 fill="none"
-                stroke="#C86F4A"
+                stroke="#F85326"
                 strokeWidth="2"
                 strokeLinecap="round"
                 opacity=".8"
@@ -1021,10 +1021,11 @@ function HomePage({
               </button>
             </div>
             <div className="continue-art" aria-hidden="true">
-              <div className="orbit orbit-one" />
-              <div className="orbit orbit-two" />
-              <div className="gear-art">⚙</div>
-              <span className="art-spark spark-a">✦</span>
+              <div className="learning-mark-art">
+                <span />
+                <span />
+                <span />
+              </div>
             </div>
           </article>
           <section className="section-block">
