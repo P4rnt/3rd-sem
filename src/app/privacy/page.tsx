@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <PublicHeader />
       <main className="public-main info-page" id="privacy-main">
         <p className="public-eyebrow">PRIVACY</p>
-        <h1>Your browser data stays on your device.</h1>
+        <h1>Your workspace data stays in your browser.</h1>
         <p className="public-lede">
           This policy describes the current 3rd-sem website and prototype. It
           does not cover third-party sites you open from source links.
