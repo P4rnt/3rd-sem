@@ -823,13 +823,19 @@ function LandingPage({
             </button>
             <p>One learning space. Many ways to grow.</p>
             <span className="footer-brand-note">
-              Built for learning journeys across school, exams, diploma, and
-              college.
+              A thoughtful platform for school, entrance preparation, diploma,
+              and college learning paths.
             </span>
+            <div className="footer-brand-actions">
+              <button onClick={onEnter}>Explore the platform</button>
+              <button onClick={onSources}>View source notes</button>
+            </div>
           </div>
           <div className="footer-link-column footer-journey-column">
-            <h2>Learning journeys</h2>
-            <p>Planned paths, introduced as each is researched and reviewed.</p>
+            <h2>Learning paths</h2>
+            <p>
+              Planned journeys, added as each map is researched and reviewed.
+            </p>
             <ul>
               <li>
                 School &amp; NCERT <small>Classes 8–12</small>
@@ -844,15 +850,16 @@ function LandingPage({
             </ul>
           </div>
           <div className="footer-link-column">
-            <h2>About &amp; sources</h2>
-            <a href="#how-it-works">Our approach</a>
+            <h2>About 3rd-sem</h2>
+            <a href="#how-it-works">How it works</a>
             <a href="#content-promise">Content promise</a>
             <button onClick={onSources}>Sources &amp; attributions</button>
+            <button onClick={onSources}>Content rights</button>
           </div>
           <div className="footer-about-column">
-            <h2>Developer &amp; licensing</h2>
+            <h2>Developer &amp; licenses</h2>
             <p className="footer-developer-credit">
-              Developer / software copyright: <strong>Prashant Kumar</strong>
+              Project developer: <strong>Prashant Kumar</strong>
             </p>
             <a
               className="footer-license-link"
@@ -860,18 +867,18 @@ function LandingPage({
               target="_blank"
               rel="noreferrer"
             >
-              Software license · MIT <ExternalLink size={13} />
+              MIT software license <ExternalLink size={13} />
             </a>
             <p className="footer-rights-note">
-              Third-party learning resources retain their own rights. Check
-              source notes for item-level credits and permissions.
+              The software license does not cover third-party learning content.
+              Each source keeps its own rights and attribution requirements.
             </p>
           </div>
         </div>
         <div className="landing-footer-bottom">
           <span>
-            © 2026 3rd-sem · Independent learning project · No official board,
-            exam, or institution affiliation implied
+            © 2026 Prashant Kumar · 3rd-sem · Independent learning project · No
+            board, exam, or institution affiliation implied
           </span>
           <button onClick={onSources}>
             Sources &amp; rights notes <ChevronRight size={14} />
