@@ -485,44 +485,44 @@ function LandingPage({
     {
       icon: <School size={21} />,
       label: "School · Class 8–12 · Boards",
-      title: "School ki padhai, class ke hisaab se",
-      detail: "Class 8–12 · CBSE · Bihar Board · ICSE · State Boards",
-      status: "Abhi tayyar ho raha hai",
+      title: "School boards · Classes 8–12",
+      detail: "Apne class aur board ke hisaab se padhai ka raasta dhoondhein.",
+      status: "Planned",
       tone: "school",
       keywords: "school class eighth ninth tenth eleventh twelfth 8 9 10 11 12 board cbse bihar board icse state board कक्षा आठ नौ दस ग्यारह बारह बिहार बोर्ड सीबीएसई राज्य बोर्ड",
     },
     {
       icon: <Target size={21} />,
       label: "JEE · Main & Advanced",
-      title: "JEE ki taiyari, subject by subject",
-      detail: "Physics · Chemistry · Maths · concept practice aur revision",
-      status: "Abhi tayyar ho raha hai",
+      title: "JEE Main & Advanced",
+      detail: "Physics, Chemistry aur Maths ko topic ke hisaab se revise karein.",
+      status: "Planned",
       tone: "jee",
       keywords: "jee jee main jee advanced engineering entrance physics chemistry mathematics iit जेईई मुख्य एडवांस्ड भौतिकी रसायन गणित",
     },
     {
       icon: <GraduationCap size={21} />,
       label: "NEET · UG",
-      title: "NEET UG ki taiyari",
-      detail: "Biology · Physics · Chemistry · syllabus ke saath revision",
-      status: "Abhi tayyar ho raha hai",
+      title: "NEET UG",
+      detail: "Biology, Physics aur Chemistry ki revision ko syllabus se jodein.",
+      status: "Planned",
       tone: "neet",
       keywords: "neet neet ug medical entrance biology physics chemistry नीट जीवविज्ञान भौतिकी रसायन चिकित्सा प्रवेश",
     },
     {
       icon: <Library size={21} />,
       label: "Diploma · Polytechnic",
-      title: "Apna course map dekhein",
-      detail: "Live abhi: Mechanical Semester III ke 9 maps, Bihar SBTE syllabus source se.",
-      status: "9 course maps live",
+      title: "Mechanical · Semester III",
+      detail: "Unit headings se apne diploma syllabus ka raasta dekhein.",
+      status: "Live · 9 maps",
       tone: "diploma",
       keywords: "diploma polytechnic sbte mechanical semester course engineering डिप्लोमा पॉलिटेक्निक मैकेनिकल यांत्रिक",
     },
     {
       icon: <Video size={21} />,
       label: "Apna video · Apna syllabus",
-      title: "Apna lesson, apne video se",
-      detail: "Video aur syllabus ki detail se edit karne layak lesson draft banayein.",
+      title: "Video lesson ka local demo",
+      detail: "Apni recording ko apne likhe lesson note ke saath preview karein.",
       status: "Local demo",
       tone: "video-path",
       keywords: "video upload lesson teacher student create syllabus record share वीडियो पाठ अपलोड शिक्षक विद्यार्थी",
@@ -539,36 +539,35 @@ function LandingPage({
       <a className="skip-link" href="#landing-main">
         Skip to content
       </a>
-      <PublicHeader />
+      <PublicHeader showPrimaryCta={false} />
 
       <div id="landing-main">
         <section className="broad-hero" aria-labelledby="broad-hero-title">
           <div className="broad-hero-inner">
             <div className="broad-hero-copy">
-              <p className="broad-eyebrow">
-                <span /> Padhai aapki · raasta bhi aapka
-              </p>
+              <p className="broad-eyebrow">Class 8–12 · JEE · NEET · Diploma</p>
               <h1 id="broad-hero-title">
-                Apna syllabus. <em>Apni raftaar.</em>
+                Syllabus maps for Class 8–12, JEE, NEET aur Diploma students.
               </h1>
+              <p className="broad-live-count">9 Diploma maps are live now</p>
               <p className="broad-hero-lede">
-                Class 8–12 ke boards, JEE, NEET ya diploma—apne syllabus se
-                padhai shuru karein. Abhi Mechanical Semester III ke course maps
-                live hain; baaki paths tayyar ho rahe hain. Jo available hai,
-                wahi saaf likha hai.
+                Apne syllabus se shuru karein. Abhi Mechanical Semester III ke
+                maps live hain; School, JEE aur NEET ke paths planned hain.
               </p>
-              <div className="broad-hero-actions">
-                <a className="broad-button-primary" href="#learning-paths">
-                  Apni padhai chunein <ChevronRight size={18} />
-                </a>
-                <button className="broad-button-secondary" onClick={onVideo}>
-                  <Video size={16} /> Video lesson ka local demo
-                </button>
+              <a
+                className="broad-button-primary broad-main-cta"
+                href={sitePath("/paths/diploma/bihar-sbte/mechanical/semester-iii/")}
+              >
+                View Live Course Maps →
+              </a>
+              <div className="broad-trust-status" aria-label="Source and review status">
+                <p>
+                  <b>Verified against source PDFs:</b> the official source portal is linked; map-by-map checks are not recorded yet. <a href={sitePath("/about/sources-and-review/")}>Source notes</a>
+                </p>
+                <p><b>Expert reviewed:</b> reviewer sign-off is not recorded yet.</p>
               </div>
               <p className="broad-availability">
-                <span aria-hidden="true" /> Abhi live: Bihar SBTE 2024–25 syllabus par based
-                Mechanical Diploma Semester III ke 9 course maps. 3rd-sem independent
-                project hai; Board ki official website nahi.
+                Independent project, not the official board website.
               </p>
             </div>
             <figure className="broad-hero-image">
@@ -609,8 +608,8 @@ function LandingPage({
         >
           <div className="broad-section-heading paths-heading">
             <div>
-              <p className="broad-eyebrow">Class, exam ya course se chunein</p>
-              <h2 id="paths-title">Aaj kis padhai mein madad chahiye?</h2>
+              <p className="broad-eyebrow">School se Diploma tak</p>
+              <h2 id="paths-title">Apni class ya exam chunein</h2>
             </div>
             <label className="path-search">
               <Search size={17} aria-hidden="true" />
@@ -636,8 +635,8 @@ function LandingPage({
                 <h3>{path.title}</h3>
                 <p className="broad-path-detail">{path.detail}</p>
                 {path.tone === "diploma" ? (
-                  <a className="broad-path-link" href={sitePath("/paths/diploma/")}>
-                    Live course maps dekhein <ChevronRight size={16} />
+                  <a className="broad-path-link" href={sitePath("/paths/diploma/bihar-sbte/mechanical/semester-iii/")}>
+                    Maps dekhein <ChevronRight size={16} />
                   </a>
                 ) : path.tone === "video-path" ? (
                   <button className="broad-path-link" onClick={onVideo}>
@@ -677,16 +676,13 @@ function LandingPage({
           </div>
           <div className="broad-tool-copy">
               <p className="broad-eyebrow">Syllabus PDF · browser mein check karein</p>
-              <h2 id="tool-title">
-                PDF ka outline dekhein—phir original se milayein.
-              </h2>
+              <h2 id="tool-title">PDF ka outline dekhein, phir original se milayein.</h2>
               <p>
-                PDF ka text aur headings isi browser mein padhe jaate hain. Nikle
-                hue outline ko original file se khud milayein. Yeh ready-made
-                lesson ya personalised study plan nahi banata.
+                PDF ka text aur headings isi browser mein padhein. Outline ko
+                original file se milayein; yeh lesson ya personalised plan nahi banata.
               </p>
-              <button className="broad-button-primary" onClick={onUpload}>
-                Syllabus PDF check karein <ChevronRight size={18} />
+              <button className="broad-text-action" onClick={onUpload}>
+                PDF checker kholein <ChevronRight size={16} />
               </button>
               <a className="broad-privacy-link" href={sitePath("/privacy/")}>
                 Browser-local data ke baare mein <ChevronRight size={14} />
@@ -696,19 +692,15 @@ function LandingPage({
 
         <section className="broad-pilot" aria-labelledby="pilot-title">
           <div className="broad-pilot-copy">
-              <p className="broad-eyebrow">Abhi live · sirf syllabus outline</p>
-              <h2 id="pilot-title">Mechanical Semester III ke 9 course maps.</h2>
+              <p className="broad-eyebrow">Live course maps · Diploma Mechanical</p>
+              <h2 id="pilot-title">Mechanical Semester III ke 9 maps.</h2>
               <p>
-                Yeh maps Bihar SBTE 2024–25 Mechanical syllabus par based hain;
-                inmein unit headings aur original source links hain. Yeh full
-                lessons nahi hain. 3rd-sem ek independent learning project hai,
-                official Board website nahi. School, JEE aur NEET paths planned hain.
+                Bihar SBTE syllabus portal ka source link diya hai. Yeh unit maps
+                hain, full lessons nahi; PDF ke saath har map ka verification abhi
+                record nahi hua hai.
               </p>
-              <a
-                className="broad-button-light"
-                href={sitePath("/paths/diploma/")}
-              >
-                Diploma course maps dekhein <ChevronRight size={18} />
+              <a className="broad-path-link" href={sitePath("/paths/diploma/bihar-sbte/mechanical/semester-iii/")}>
+                Maps dekhein <ChevronRight size={16} />
               </a>
           </div>
           <div className="broad-pilot-mark" aria-hidden="true">
@@ -724,8 +716,8 @@ function LandingPage({
         >
           <div className="broad-section-heading">
             <div>
-              <p className="broad-eyebrow">Hum kaam kaise karte hain</p>
-              <h2 id="how-title">Bharosa, saaf baat se shuru hota hai.</h2>
+              <p className="broad-eyebrow">How it works</p>
+              <h2 id="how-title">Padhai ke agle kadam</h2>
             </div>
             <button className="broad-inline-link" onClick={onSources}>
               Source aur review ka tareeka <ChevronRight size={16} />
@@ -735,17 +727,17 @@ function LandingPage({
             <article>
               <span>01</span>
               <h3>Live aur planned alag</h3>
-              <p>Har path ka status alag dikhate hain—taaki pata rahe aaj kya use kar sakte hain.</p>
+              <p>Live map aur planned path alag dikhte hain, taaki aap jaan sakein ki abhi kya khol sakte hain.</p>
             </article>
             <article>
               <span>02</span>
-              <h3>Source khud dekhein</h3>
-              <p>Link se syllabus verify karein. Source link hona, content reuse karne ki permission nahi hai.</p>
+              <h3>Source PDF se milayein</h3>
+              <p>Official syllabus links diye hain. Map-by-map PDF check ko hum sign-off ke baad hi verified kahenge.</p>
             </article>
             <article>
               <span>03</span>
-              <h3>Lesson ki insaani jaanch</h3>
-              <p>Subject aur rights review ke bina lesson publish nahi hona chahiye.</p>
+              <h3>Expert review</h3>
+              <p>Abhi kisi lesson ka expert sign-off record nahi hai. Review hone tak lesson ko reviewed nahi kahenge.</p>
             </article>
           </div>
         </section>
