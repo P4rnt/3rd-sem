@@ -13,7 +13,7 @@ npm run dev
 
 ## Deploy on GitHub Pages
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` builds a static export from the active Arena branch and publishes it under the repository path. The PDF outline parser runs locally in the browser so the published site does not depend on a server API. The workflow does not deploy `main`.
+The GitHub Actions workflow in `.github/workflows/static.yml` builds a static export from `main` and publishes it under the repository path. The PDF outline parser runs locally in the browser so the published site does not depend on a server API. Changes are developed on the active Arena branch and should reach `main` through a pull request before the production deployment runs.
 
 ## Current prototype
 
