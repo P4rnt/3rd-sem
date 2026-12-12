@@ -542,7 +542,7 @@ function LandingPage({
       <PublicHeader showPrimaryCta={false} />
 
       <div id="landing-main">
-        <section className="broad-hero" aria-labelledby="broad-hero-title">
+        <section className="broad-hero broad-hero-overlap" aria-labelledby="broad-hero-title">
           <div className="broad-hero-inner">
             <div className="broad-hero-copy">
               <p className="broad-eyebrow">Class 8–12 · JEE · NEET · Diploma</p>
