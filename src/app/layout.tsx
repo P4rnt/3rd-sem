@@ -5,9 +5,26 @@ import "./public-pages.css";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
-  title: "3rd-sem — A learning home for every next step",
+  metadataBase: new URL("https://p4rnt.github.io/3rd-sem/"),
+  title: "Bihar SBTE Mechanical Sem III — 9 course maps | 3rd-sem",
   description:
-    "Source-aware course maps for school, entrance, diploma, and future college learners, starting with the Bihar SBTE Mechanical Semester III pilot.",
+    "Browse nine free, unit-wise course maps for Bihar SBTE Diploma Mechanical Semester III. Search by code, open source references, and check the current syllabus.",
+  alternates: { canonical: "https://p4rnt.github.io/3rd-sem/" },
+  openGraph: {
+    title: "Bihar SBTE Mechanical Sem III — 9 course maps",
+    description:
+      "Nine free, unit-wise course maps for the Bihar SBTE Diploma Mechanical Semester III pilot.",
+    url: "https://p4rnt.github.io/3rd-sem/",
+    siteName: "3rd-sem",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Bihar SBTE Mechanical Sem III — 9 course maps",
+    description:
+      "Browse nine free, unit-wise course maps from the 3rd-sem pilot.",
+  },
   applicationName: "3rd-sem",
   manifest: `${basePath}/manifest.webmanifest`,
   icons: {

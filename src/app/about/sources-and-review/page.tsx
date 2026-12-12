@@ -1,13 +1,14 @@
 import { ExternalLink, ShieldCheck } from "lucide-react";
 import { PublicFooter, PublicHeader } from "@/components/public-shell";
+import { publicPageMetadata } from "@/lib/seo";
 import { learningReferences } from "@/lib/references";
 import { sitePath } from "@/lib/site-path";
 
-export const metadata = {
-  title: "Sources & review approach · 3rd-sem",
-  description:
-    "How 3rd-sem links to sources, records rights status, and reviews learning material before publication.",
-};
+export const metadata = publicPageMetadata(
+  "Sources & review approach",
+  "How 3rd-sem links to sources, records rights status, and reviews learning material before publication.",
+  "/about/sources-and-review/",
+);
 
 export default function SourcesAndReviewPage() {
   return (

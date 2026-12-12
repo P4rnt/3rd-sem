@@ -7,6 +7,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { PublicFooter, PublicHeader } from "@/components/public-shell";
+import { CourseIcon } from "@/components/course-icon";
 import { courses } from "@/lib/syllabus";
 import { learningReferences } from "@/lib/references";
 import {
@@ -33,13 +34,27 @@ export async function generateMetadata({
   params,
 }: CoursePageProps): Promise<Metadata> {
   const course = await getCourse(params);
+  const pageUrl = course
+    ? `https://p4rnt.github.io/3rd-sem/courses/${courseSlug(course)}/`
+    : "https://p4rnt.github.io/3rd-sem/";
+  const title = course
+    ? `${course.code} ${course.short} · Bihar SBTE Semester III · 3rd-sem`
+    : "Course map · 3rd-sem";
+  const description = course
+    ? `View the Bihar SBTE Diploma Mechanical Semester III map for ${course.title}: official course code, unit headings, listed course type, and source links.`
+    : "Bihar SBTE Diploma Mechanical Semester III course map.";
   return {
-    title: course
-      ? `${course.code} ${course.short} · 3rd-sem`
-      : "Course map · 3rd-sem",
-    description: course
-      ? `Bihar SBTE Diploma Mechanical Semester III course map for ${course.title}. Lesson content is pending expert review.`
-      : "Bihar SBTE Diploma Mechanical Semester III course map.",
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      title,
+      description,
+      url: pageUrl,
+      siteName: "3rd-sem",
+      type: "article",
+    },
+    twitter: { card: "summary", title, description },
   };
 }
 
@@ -75,7 +90,7 @@ export default async function PublicCourseDetailPage({
             className={`public-course-icon detail-course-icon tone-${course.tone}`}
             aria-hidden="true"
           >
-            {course.icon}
+            <CourseIcon name={course.icon} size={26} />
           </span>
           <div className="detail-title-block">
             <p className="public-eyebrow">
@@ -103,11 +118,11 @@ export default async function PublicCourseDetailPage({
           <ShieldCheck size={19} />
           <div>
             <strong>
-              Course map available · Lesson content awaits expert review.
+              Course map only · Study notes and PYQs are not available.
             </strong>
             <span>
-              This page lists the outline and references only; no lesson, worked
-              example, or answer key is published here.
+              This page lists unit headings and references; it does not include
+              lesson explanations, worked examples, or answer keys.
             </span>
           </div>
         </div>
@@ -143,11 +158,21 @@ export default async function PublicCourseDetailPage({
                     </summary>
                     <div className="public-unit-body">
                       <FileText size={15} />
-                      <p>
-                        Unit heading from the current course map. Detailed topic
-                        mapping and lesson material are awaiting human
-                        verification.
-                      </p>
+                      <div>
+                        <p>
+                          Unit heading from the current course map. Detailed
+                          topic mapping and lesson material are not published on
+                          this page.
+                        </p>
+                        <a
+                          className="unit-report-link"
+                          href={`https://github.com/P4rnt/3rd-sem/issues/new?title=${encodeURIComponent(`Course map correction: ${course.code} · ${unit.title}`)}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Kuch galat lage? Report karo
+                        </a>
+                      </div>
                     </div>
                   </details>
                 ))}

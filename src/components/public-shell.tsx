@@ -44,14 +44,14 @@ export function PublicHeader() {
             How it works
           </a>
           <a href={`${home}#content-promise`} onClick={closeMenu}>
-            Content promise
+            Sources &amp; rights
           </a>
           <a
             className="public-header-cta"
             href={pilotCatalogPath}
             onClick={closeMenu}
           >
-            Explore courses <ChevronRight size={15} />
+            Open 9 course maps <ChevronRight size={15} />
           </a>
         </nav>
       </div>
@@ -76,32 +76,28 @@ export function PublicFooter() {
           </a>
           <p>A learning home for every next step.</p>
           <small>
-            Clear course maps, visible source notes, and lesson review before
-            publication.
+            Course maps, unit headings, and links to original sources.
           </small>
-        </div>
-        <div className="public-footer-column">
-          <h2>Learning paths</h2>
-          <a href={`${home}#learning-paths`}>
-            School &amp; NCERT · Classes 8–12
-          </a>
-          <a href={`${home}#learning-paths`}>JEE/IIT &amp; NEET · Planned</a>
-          <a href={pilotCatalogPath}>Diploma · Current pilot</a>
-          <a href={`${home}#learning-paths`}>College &amp; beyond · Planned</a>
-        </div>
-        <div className="public-footer-column">
-          <h2>About &amp; review</h2>
-          <a href={`${home}#how-it-works`}>How it works</a>
-          <a href={`${home}#content-promise`}>Sources &amp; review approach</a>
-          <a href={sitePath("/about/sources-and-review/")}>Source directory</a>
         </div>
         <div className="public-footer-column public-footer-pilot">
           <h2>Current pilot</h2>
-          <a href={pilotCatalogPath}>Bihar SBTE · Mechanical</a>
-          <span>Semester III · Course map available</span>
-          <span className="public-pilot-status">
-            <i aria-hidden="true" /> Lesson review pending
-          </span>
+          <a href={pilotCatalogPath}>Bihar SBTE · Mechanical · Semester III</a>
+          <span>9 subject maps · free to browse</span>
+          <a href={sitePath("/about/sources-and-review/")}>
+            Sources &amp; rights
+          </a>
+        </div>
+        <div className="public-footer-column">
+          <h2>About 3rd-sem</h2>
+          <a href={sitePath("/about/")}>About the project</a>
+          <a href={sitePath("/whats-new/")}>What’s new</a>
+          <a href={sitePath("/faq/")}>FAQ</a>
+          <a href={sitePath("/contact/")}>Feedback &amp; contact</a>
+        </div>
+        <div className="public-footer-column">
+          <h2>Policies</h2>
+          <a href={sitePath("/privacy/")}>Privacy policy</a>
+          <a href={sitePath("/terms/")}>Terms of use</a>
           <a
             href={sitePath("/SOFTWARE-LICENSE.txt")}
             target="_blank"

@@ -17,7 +17,9 @@ The GitHub Actions workflow in `.github/workflows/static.yml` builds a static ex
 
 ## Current prototype
 
-- Public discovery flow: the landing page, the Bihar SBTE Mechanical Semester III course catalog, static course-map detail pages for all nine courses, and a public Sources & Review directory. The catalog supports course-name/code search and filters by the actual course assessment labels. These pages describe course maps only; lessons and saved learner progress are not available.
+- Public discovery flow: a pilot-first landing page, the Bihar SBTE Mechanical Semester III catalog, static course-map detail pages for all nine courses, a public Sources & Review directory, About, Privacy, Terms, FAQ, Feedback/Contact, What’s New, and a branded 404 page. The catalog supports course-name/code search and filters by the actual course assessment labels. These pages describe course maps only; lessons and saved learner progress are not available.
+- Course symbols are consistent hand-authored outline SVGs; no Unicode glyphs are used as course icons. The public page avoids unsupported social-proof numbers and labels other learning paths as coming soon.
+- Static SEO metadata includes route-specific titles/descriptions, canonical URLs, Open Graph/Twitter summaries, `sitemap.xml`, and `robots.txt`. No analytics or push-notification service is configured.
 - The visual identity follows the supplied 3rd-sem mark: vivid orange `#F85326`, charcoal `#231D1F`, and warm white `#FFFDF9`. The three-circle symbol is used in the wordmark, app icon, and footer; orange is the accent and darker rust `#C83D1C` is reserved for readable interactive text. Assets are in `public/brand-logo.svg` and `public/icon.svg`. Planned paths remain clearly distinct from the single current diploma pilot.
 - Responsive dashboard, course/unit map, content-pending lesson shell, review/exam placeholders, progress, profile, and multi-PDF upload/review screens.
 - English/Hindi/Hinglish selector; device language is suggested on first visit and can be changed.
@@ -35,7 +37,7 @@ Sources will be researched India-first; suitable international educational sourc
 
 ## Content build plan
 
-`CONTENT_BUILD_PLAN.md` tracks all nine courses and unit-level candidate references, with rights-check and faculty-review gates. The listed external materials are links for discovery only; no NPTEL/SBTE/book PDFs have been copied into lesson content.
+`CONTENT_BUILD_PLAN.md` tracks all nine courses and unit-level candidate references, with rights-check and faculty-review gates. The current proposed first full-depth plan is Strength of Materials (`SUBJECT_PLAN_2425303_STRENGTH.md`) and awaits user/faculty approval; it is not lesson content. The listed external materials are links for discovery only; no NPTEL/SBTE/book PDFs have been copied into lesson content.
 
 ## Not connected yet
 
