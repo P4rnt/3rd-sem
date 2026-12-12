@@ -3713,10 +3713,9 @@ button:disabled {
 }
 .landing-footer-main {
   display: grid;
-  grid-template-columns: minmax(230px, 1.35fr) minmax(120px, 0.65fr) minmax(
-      160px,
-      0.9fr
-    ) minmax(210px, 1.15fr);
+  grid-template-columns:
+    minmax(230px, 1.35fr) minmax(120px, 0.65fr) minmax(160px, 0.9fr)
+    minmax(210px, 1.15fr);
   gap: clamp(28px, 5vw, 76px);
   padding-bottom: 44px;
 }
@@ -3894,6 +3893,84 @@ button:disabled {
   }
   .footer-link-column a::after,
   .footer-link-column button::after {
+    transition: none;
+  }
+}
+
+/* Multi-path footer content: roadmap, maintainer credit, and separate rights. */
+.footer-brand-note {
+  display: block;
+  max-width: 270px;
+  color: #d1d9c8;
+  font-size: 10px;
+  line-height: 1.65;
+}
+.footer-journey-column > p {
+  max-width: 230px;
+  margin: 0 0 12px;
+  color: #bcc8b3;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.footer-journey-column ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-journey-column li {
+  color: #f6f2e9;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.footer-journey-column li small {
+  display: block;
+  margin-top: 2px;
+  color: #bcc8b3;
+  font-size: 8px;
+}
+.footer-about-column .footer-developer-credit {
+  color: #d1d9c8;
+}
+.footer-developer-credit strong {
+  color: #f6f2e9;
+  font-weight: 700;
+}
+.footer-about-column .footer-license-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 8px;
+  color: #f6f2e9;
+  font-size: 10px;
+  text-decoration: none;
+}
+.footer-about-column .footer-license-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  background: #c86f4a;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s ease;
+}
+.footer-about-column .footer-license-link:hover::after {
+  transform: scaleX(1);
+}
+.footer-about-column .footer-rights-note {
+  max-width: 270px;
+  margin-top: 7px;
+  color: #bcc8b3;
+  font-size: 9px;
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-about-column .footer-license-link::after {
     transition: none;
   }
 }

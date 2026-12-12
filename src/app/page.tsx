@@ -821,37 +821,60 @@ function LandingPage({
               <img src={`${basePath}/icon.svg`} alt="" />
               <span>3rd-sem</span>
             </button>
-            <p>A clearer place to find your next learning step.</p>
-            <span className="footer-current-path">
-              <span /> Available now: SBTE Bihar · Mechanical · Semester III
+            <p>One learning space. Many ways to grow.</p>
+            <span className="footer-brand-note">
+              Built for learning journeys across school, exams, diploma, and
+              college.
             </span>
           </div>
-          <div className="footer-link-column">
-            <h2>Explore</h2>
-            <a href="#course-map">Learning paths</a>
-            <button onClick={onExplore}>Course map</button>
-            <a href="#how-it-works">How it works</a>
+          <div className="footer-link-column footer-journey-column">
+            <h2>Learning journeys</h2>
+            <p>Planned paths, introduced as each is researched and reviewed.</p>
+            <ul>
+              <li>
+                School &amp; NCERT <small>Classes 8–12</small>
+              </li>
+              <li>
+                Entrance preparation <small>JEE · IIT · NEET</small>
+              </li>
+              <li>
+                Diploma <small>Semesters 3–6</small>
+              </li>
+              <li>College &amp; beyond</li>
+            </ul>
           </div>
           <div className="footer-link-column">
-            <h2>Sources &amp; trust</h2>
-            <button onClick={onSources}>Sources &amp; attributions</button>
+            <h2>About &amp; sources</h2>
+            <a href="#how-it-works">Our approach</a>
             <a href="#content-promise">Content promise</a>
-            <button onClick={onSources}>Rights notes</button>
+            <button onClick={onSources}>Sources &amp; attributions</button>
           </div>
           <div className="footer-about-column">
-            <h2>About the project</h2>
-            <p>
-              An independent learning project, built with care for clear course
-              maps and human-reviewed learning materials.
+            <h2>Developer &amp; licensing</h2>
+            <p className="footer-developer-credit">
+              Developer / software copyright: <strong>Prashant Kumar</strong>
+            </p>
+            <a
+              className="footer-license-link"
+              href={`${basePath}/SOFTWARE-LICENSE.txt`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Software license · MIT <ExternalLink size={13} />
+            </a>
+            <p className="footer-rights-note">
+              Third-party learning resources retain their own rights. Check
+              source notes for item-level credits and permissions.
             </p>
           </div>
         </div>
         <div className="landing-footer-bottom">
           <span>
-            © 2026 3rd-sem · Independent project · Not an official SBTE resource
+            © 2026 3rd-sem · Independent learning project · No official board,
+            exam, or institution affiliation implied
           </span>
           <button onClick={onSources}>
-            Sources &amp; attributions <ChevronRight size={14} />
+            Sources &amp; rights notes <ChevronRight size={14} />
           </button>
         </div>
       </footer>
