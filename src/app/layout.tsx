@@ -6,14 +6,14 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://p4rnt.github.io/3rd-sem/"),
-  title: "Bihar SBTE Mechanical Sem III — 9 course maps | 3rd-sem",
+  title: "3rd-sem | Apna syllabus. Apni raftaar.",
   description:
-    "Browse nine free, unit-wise course maps for Bihar SBTE Diploma Mechanical Semester III. Search by code, open source references, and check the current syllabus.",
+    "An independent learning project for school classes, JEE, NEET and diploma learners. Browse the live Semester III Mechanical syllabus maps, check a PDF outline, or try a local video-lesson draft.",
   alternates: { canonical: "https://p4rnt.github.io/3rd-sem/" },
   openGraph: {
-    title: "Bihar SBTE Mechanical Sem III — 9 course maps",
+    title: "3rd-sem | Apna syllabus. Apni raftaar.",
     description:
-      "Nine free, unit-wise course maps for the Bihar SBTE Diploma Mechanical Semester III pilot.",
+      "An independent study resource for school, JEE, NEET and diploma learners. See which syllabus maps and browser-local tools are available today.",
     url: "https://p4rnt.github.io/3rd-sem/",
     siteName: "3rd-sem",
     locale: "en_IN",
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Bihar SBTE Mechanical Sem III — 9 course maps",
+    title: "3rd-sem | Apna syllabus. Apni raftaar.",
     description:
-      "Browse nine free, unit-wise course maps from the 3rd-sem pilot.",
+      "Independent syllabus maps and study starts for school classes, JEE, NEET and diploma learners. See what is live before you begin.",
   },
   applicationName: "3rd-sem",
   manifest: `${basePath}/manifest.webmanifest`,

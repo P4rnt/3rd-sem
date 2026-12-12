@@ -38,7 +38,7 @@ export function PublicHeader() {
           aria-label="Main navigation"
         >
           <a href={`${home}#learning-paths`} onClick={closeMenu}>
-            Learning paths
+            Study paths
           </a>
           <a href={`${home}#how-it-works`} onClick={closeMenu}>
             How it works
@@ -48,10 +48,10 @@ export function PublicHeader() {
           </a>
           <a
             className="public-header-cta"
-            href={pilotCatalogPath}
+            href={`${home}#learning-paths`}
             onClick={closeMenu}
           >
-            Open 9 course maps <ChevronRight size={15} />
+            Choose a path <ChevronRight size={15} />
           </a>
         </nav>
       </div>
@@ -74,15 +74,15 @@ export function PublicFooter() {
             <img src={sitePath("/icon.svg")} alt="" width="38" height="38" />
             <span>3rd-sem</span>
           </a>
-          <p>A learning home for every next step.</p>
+          <p>Apna syllabus. Apni raftaar.</p>
           <small>
-            Course maps, unit headings, and links to original sources.
+            Syllabus maps aur unke original sources, seedhe aur saaf.
           </small>
         </div>
         <div className="public-footer-column public-footer-pilot">
           <h2>Current pilot</h2>
-          <a href={pilotCatalogPath}>Bihar SBTE · Mechanical · Semester III</a>
-          <span>9 subject maps · free to browse</span>
+          <a href={pilotCatalogPath}>Mechanical · Semester III syllabus maps</a>
+          <span>Bihar SBTE source · 9 maps · independent project</span>
           <a href={sitePath("/about/sources-and-review/")}>
             Sources &amp; rights
           </a>
