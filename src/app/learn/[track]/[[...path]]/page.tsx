@@ -12,6 +12,7 @@ import {
 import { trackById, tracks } from "@/lib/curriculum-data";
 import { sitePath } from "@/lib/site-path";
 import { ArrowLeft, ArrowRight, ChevronRight, Layers } from "lucide-react";
+import { UnitProgressPanel } from "@/components/unit-progress-panel";
 
 type Params = { track: string; path?: string[] };
 
@@ -206,6 +207,17 @@ export default async function LearnNodePage({
                 })}
               </div>
             )}
+          </section>
+        )}
+
+        {children.length === 0 && (
+          <section className="sx-grid sx-grid--dash sx-section">
+            <UnitProgressPanel
+              track={track.id}
+              subjectKey={path.length >= 2 ? path[path.length - 2] : path[0]}
+              unitKey={node.id}
+              unitLabel={node.label}
+            />
           </section>
         )}
 

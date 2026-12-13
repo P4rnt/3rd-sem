@@ -1,6 +1,7 @@
 import { createBrowserClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
-let cached: ReturnType<typeof createBrowserClient> | null = null;
+let cached: SupabaseClient | null = null;
 
 export const isSupabaseConfigured = () =>
   Boolean(
@@ -9,17 +10,16 @@ export const isSupabaseConfigured = () =>
   );
 
 /**
- * Browser client for Supabase Auth only.
+ * Browser client for Supabase Auth and owner-scoped sync.
  *
  * The app is a static export, so the browser talks to Supabase directly using
- * the anon key. Row Level Security in `supabase/migrations/` is the access
- * boundary; never add a service-role key here.
+ * the publishable (anon) key. Row Level Security in `supabase/migrations/` is
+ * the access boundary; never add a service-role or secret key here.
  */
-export function supabaseBrowser() {
-  if (!isSupabaseConfigured()) return null as never;
+export function supabaseBrowser(): SupabaseClient {
   cached ??= createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  );
+  ) as SupabaseClient;
   return cached;
 }

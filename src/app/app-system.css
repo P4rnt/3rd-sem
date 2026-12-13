@@ -1411,3 +1411,76 @@ a.sx-row:hover .sx-row-title {
     transform: none;
   }
 }
+
+/* ---------- Auth-aware sidebar user card ---------- */
+
+.sx-user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  margin-bottom: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--paper);
+  text-decoration: none;
+  color: var(--ink);
+}
+.sx-user-card--guest {
+  background: var(--paper-3);
+}
+.sx-user-avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--lilac);
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+.sx-user-meta {
+  min-width: 0;
+  display: grid;
+}
+.sx-user-meta b {
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sx-user-meta small {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sx-nav-button {
+  width: 100%;
+  border: 2px solid transparent;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+  font-family: inherit;
+}
+.sx-nav-button:hover {
+  background: var(--blush-soft);
+  border-color: var(--ink);
+}
+
+.sx-spin {
+  animation: sx-spin 0.9s linear infinite;
+}
+@keyframes sx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx-spin {
+    animation: none;
+  }
+}
