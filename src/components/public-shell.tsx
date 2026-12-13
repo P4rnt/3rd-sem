@@ -41,22 +41,25 @@ export function PublicHeader({
           id="public-navigation"
           aria-label="Main navigation"
         >
-          <a href={`${home}#learning-paths`} onClick={closeMenu}>
-            Study paths
+          <a href={sitePath("/learn/")} onClick={closeMenu}>
+            Learn
           </a>
-          <a href={`${home}#how-it-works`} onClick={closeMenu}>
-            How it works
+          <a href={sitePath("/library/")} onClick={closeMenu}>
+            Library
           </a>
-          <a href={`${home}#content-promise`} onClick={closeMenu}>
-            Sources &amp; rights
+          <a href={sitePath("/leaderboard/")} onClick={closeMenu}>
+            Leaderboard
+          </a>
+          <a href={sitePath("/dashboard/")} onClick={closeMenu}>
+            Dashboard
           </a>
           {showPrimaryCta && (
             <a
               className="public-header-cta"
-              href={`${home}#learning-paths`}
+              href={sitePath("/login/")}
               onClick={closeMenu}
             >
-              Choose a path <ChevronRight size={15} />
+              Sign in <ChevronRight size={15} />
             </a>
           )}
         </nav>

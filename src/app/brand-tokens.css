@@ -1,0 +1,96 @@
+@import "@fontsource/archivo-black";
+@import "@fontsource-variable/archivo";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+@import "@fontsource/caveat/500.css";
+@import "@fontsource/caveat/600.css";
+
+/*
+ 3rd-sem design tokens — hand-drawn editorial system.
+
+ Retuned from the supplied template references: cream paper, hard ink borders,
+ offset shadows, pastel blocks, bold display caps and a handwritten script.
+ The accent still funnels through --brand-accent so existing public pages pick
+ up the new palette without per-class rewrites.
+*/
+:root {
+  /* Core surfaces */
+  --ink: #14110f;
+  --paper: #fffdf7;
+  --paper-2: #f7f2e5;
+  --paper-3: #efe7d4;
+
+  /* Pastels from the template set */
+  --butter: #ffd84d;
+  --butter-soft: #fff1b8;
+  --lilac: #cfc2f2;
+  --lilac-soft: #ece6fb;
+  --sage: #c3dcaa;
+  --sage-soft: #e9f1dd;
+  --sky: #bcd9f2;
+  --sky-soft: #e5f0fa;
+  --blush: #f6c9c2;
+  --blush-soft: #fbe7e4;
+
+  /* Semantic */
+  --success: #2f6b3f;
+  --success-soft: var(--sage-soft);
+  --warning: #8a5a00;
+  --warning-soft: var(--butter-soft);
+  --danger: #8c2f22;
+  --danger-soft: var(--blush-soft);
+
+  /* Brand bindings kept for the existing public CSS */
+  --brand-primary: var(--ink);
+  --brand-accent: #6b4ecd;
+  --brand-neutral: var(--paper);
+
+  --bg: var(--paper);
+  --muted: #5f5850;
+  --faint: #8a8279;
+  --line: var(--ink);
+  --line-soft: #d8d0be;
+
+  --green: var(--brand-accent);
+  --green-dark: var(--brand-accent);
+  --green-pale: var(--lilac-soft);
+  --blue: var(--brand-accent);
+  --gold: var(--butter);
+
+  /* Structure */
+  --border-w: 2px;
+  --shadow: 5px 5px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-lg: 8px 8px 0 var(--ink);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 72px;
+
+  --type-12: 12px;
+  --type-14: 14px;
+  --type-16: 16px;
+  --type-20: 20px;
+  --type-24: 24px;
+  --type-32: 32px;
+  --type-40: 40px;
+  --type-48: 48px;
+
+  --font-display: "Archivo Black", "Archivo Variable", system-ui, sans-serif;
+  --font-ui: "Archivo Variable", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", "Archivo Variable", cursive;
+
+  --sidebar-w: 268px;
+  --maxw: 1240px;
+
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--bg);
+}

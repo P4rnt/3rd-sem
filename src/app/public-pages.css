@@ -9,11 +9,24 @@
   --public-pale-orange: color-mix(in srgb, var(--brand-neutral) 88%, var(--brand-accent));
 }
 
+/*
+ Rebrand layer: the hand-drawn editorial system replaces the old rust/charcoal
+ pairing on public pages. Accent text that was rust now uses the deeper violet
+ so body copy keeps AA contrast on cream paper.
+*/
+:root {
+  --public-rust: #533aa8;
+  --public-ivory: var(--paper);
+  --public-charcoal: var(--ink);
+  --public-line: #cfc6b4;
+  --public-muted: #5f5850;
+}
+
 .public-page {
   min-height: 100vh;
   background: var(--public-ivory);
   color: var(--public-charcoal);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: 16px;
 }
 .public-page * {
@@ -170,7 +183,7 @@
 .sources-intro h1 {
   margin: 10px 0 0;
   color: var(--public-charcoal);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: clamp(36px, 5vw, 56px);
   font-weight: 500;
   line-height: 1.08;
@@ -366,7 +379,7 @@
 .detail-aside-card h2 {
   margin: 8px 0 10px;
   color: var(--public-charcoal);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: 23px;
   font-weight: 550;
   line-height: 1.2;
@@ -490,7 +503,7 @@
 }
 .detail-section-heading h2 {
   margin: 5px 0 6px;
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: 28px;
   font-weight: 550;
 }
@@ -786,7 +799,7 @@
 }
 .public-source-card h2 {
   margin: 12px 0 4px;
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: 20px;
   font-weight: 600;
   line-height: 1.3;
@@ -860,7 +873,7 @@
 .public-footer-brand > p {
   margin: 13px 0 7px;
   color: var(--public-ivory);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: 17px;
 }
 .public-footer-brand > small {
@@ -999,7 +1012,7 @@
   padding-bottom: 10px;
 }
 .landing-page .hero-path-card-head h2 {
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: 18px;
   font-weight: 750;
 }
@@ -1123,7 +1136,7 @@
   margin-bottom: 6px;
 }
 .landing-page .learning-path-card h3 {
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: 16px;
   font-weight: 750;
 }
@@ -1586,7 +1599,7 @@
   max-width: 880px;
   margin: 0;
   color: var(--public-charcoal);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: clamp(37px, 5vw, 58px);
   font-weight: 500;
   line-height: 1.08;
@@ -1606,7 +1619,7 @@
 .info-panel h2 {
   margin: 0 0 9px;
   color: var(--public-charcoal);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: 22px;
   font-weight: 600;
 }
@@ -1686,7 +1699,7 @@
 }
 .release-card h2 {
   margin: 6px 0 12px;
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: 25px;
   font-weight: 600;
 }
@@ -1775,7 +1788,7 @@
   --broad-orange-dark: var(--brand-accent);
   background: var(--broad-ivory);
   color: var(--broad-ink);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   overflow: hidden;
 }
 .broad-home .public-header {
@@ -1840,7 +1853,7 @@
   max-width: 690px;
   margin: 0;
   color: var(--broad-ink);
-  font-family: var(--font-ibm-plex-sans), serif;
+  font-family: var(--font-ui), serif;
   font-size: clamp(43px, 5.1vw, 68px);
   font-weight: 500;
   letter-spacing: -1.2px;
@@ -1995,7 +2008,7 @@
   max-width: 720px;
   margin: 0;
   color: var(--broad-ink);
-  font-family: var(--font-ibm-plex-sans), serif;
+  font-family: var(--font-ui), serif;
   font-size: clamp(30px, 3.6vw, 45px);
   font-weight: 500;
   letter-spacing: -0.6px;
@@ -2563,7 +2576,7 @@
   max-width: 730px;
   margin: 0;
   color: var(--diploma-ink);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: clamp(38px, 4.7vw, 58px);
   font-weight: 500;
   letter-spacing: -1.7px;
@@ -2652,7 +2665,7 @@
 .diploma-sessions-heading h2 {
   margin: 0;
   color: var(--diploma-ink);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: clamp(25px, 3vw, 34px);
   font-weight: 500;
   letter-spacing: -0.6px;
@@ -3660,7 +3673,7 @@
   background: color-mix(in srgb, var(--brand-primary) 3%, var(--brand-neutral));
   border: 1px solid color-mix(in srgb, var(--brand-primary) 7%, var(--brand-neutral));
   border-radius: 8px;
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: 13px;
   font-weight: 700;
 }
@@ -4844,7 +4857,7 @@
   --broad-orange-dark: var(--brand-accent);
   color: var(--brand-primary);
   background: var(--brand-neutral);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
 }
 .broad-home .public-header,
 .broad-home .public-header-cta,
@@ -4931,7 +4944,7 @@
 .broad-section-heading h2,
 .broad-tool-copy h2,
 .broad-pilot h2 {
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   color: var(--brand-primary);
   letter-spacing: -0.035em;
 }
@@ -5063,7 +5076,7 @@
   --dash-muted: color-mix(in srgb, var(--brand-primary) 70%, var(--brand-neutral));
   --dash-tint: color-mix(in srgb, var(--brand-neutral) 92%, var(--brand-accent));
   color: var(--brand-primary);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: var(--type-16);
 }
 .app-shell :is(.sidebar, .topbar, .content-wrap, .main-area) { background: var(--dash-bg); }
@@ -5161,7 +5174,7 @@
 .dashboard-home {
   width: min(1100px, 100%);
   color: var(--brand-primary);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
   font-size: var(--type-16);
   line-height: 1.6;
 }
@@ -5293,7 +5306,7 @@
   padding: 0 24px 48px;
   background: var(--review-bg);
   color: var(--review-ink);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui), sans-serif;
 }
 .design-options-page * { box-sizing: border-box; }
 .design-options-header {
@@ -5775,4 +5788,58 @@
     justify-self: end;
     margin-top: -20px;
   }
+}
+
+
+/* ---------- Hand-drawn rebrand touches ---------- */
+
+.public-header {
+  border-bottom: 2px solid var(--ink);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+}
+.public-brand img {
+  filter: saturate(1);
+}
+.public-navigation a {
+  font-weight: 600;
+}
+.public-header-cta {
+  border: 2px solid var(--ink) !important;
+  border-radius: 999px !important;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.public-header-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.public-menu-toggle {
+  border: 2px solid var(--ink) !important;
+  border-radius: 10px;
+}
+.public-main h1,
+.info-page h1 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -1.2px;
+}
+.public-eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 1.8px;
+}
+.public-footer {
+  border-top: 2px solid var(--ink);
+  background: var(--paper-2);
+}
+.public-footer-logo span {
+  font-family: var(--font-display);
+}
+.public-footer h2 {
+  font-family: var(--font-mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.public-footer a:hover {
+  border-bottom-color: var(--butter);
 }
