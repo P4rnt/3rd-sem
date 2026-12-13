@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
+import { PageHero } from "@/components/page-hero";
+import { StudentHijab } from "@/components/illustrations";
 import { trackArt } from "@/components/track-art";
 import { tracks } from "@/lib/curriculum-data";
 import { sitePath } from "@/lib/site-path";
@@ -67,19 +69,19 @@ export default function OnboardingPage() {
   return (
     <AppShell demo={!user}>
       <main className="sx-content">
-        <p className="sx-kicker">
-          <b>ONBOARDING</b> · 4 STEPS · {user ? "SIGNED IN" : "SIGN-IN REQUIRED"}
-        </p>
-        <h1 className="sx-display">
-          Pehle <span className="sx-hl">raasta</span> chunein
-        </h1>
-        <p className="sx-lede">
-          Ek account mein multiple profiles ho sakte hain — jaise Class 10 CBSE
-          aur Diploma Semester 3. Ek waqt mein sirf ek active profile rehti hai,
-          taaki dashboard saaf rahe.
-        </p>
-
-        {!user && ready && (
+        <PageHero
+          kicker={
+            <>
+              <b>ONBOARDING</b> · 4 STEPS · {user ? "SIGNED IN" : "SIGN-IN REQUIRED"}
+            </>
+          }
+          title="Pehle"
+          highlight="raasta chunein"
+          lede="Ek account mein multiple profiles ho sakte hain — jaise Class 10 CBSE aur Diploma Semester 3. Ek waqt mein sirf ek active profile rehti hai."
+          art={<StudentHijab />}
+          tint="sage"
+        />
+{!user && ready && (
           <div className="sx-note sx-note--danger sx-section">
             <CircleAlert size={17} aria-hidden style={{ flex: "0 0 auto" }} />
             <p>

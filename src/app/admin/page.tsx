@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/app-shell";
+import { PageHero } from "@/components/page-hero";
+import { TeacherAdmin } from "@/components/illustrations";
 import { sitePath } from "@/lib/site-path";
 import { courses } from "@/lib/syllabus";
 import { countChapters } from "@/lib/curriculum";
@@ -40,19 +42,15 @@ export default function AdminPage() {
   return (
     <AppShell demo>
       <main className="sx-content">
-        <p className="sx-kicker">
-          <b>ADMIN</b> · READ-ONLY BUILD · AUTH REQUIRED FOR WRITES
-        </p>
-        <h1 className="sx-display">
-          Content <span className="sx-hl">operations</span>
-        </h1>
-        <p className="sx-lede">
-          Yeh console structure dikhata hai, par koi write action enabled nahi
-          hai. Static export mein mutations Supabase Auth + RLS ke bina safe nahi
-          hote, isliye forms read-only hain.
-        </p>
-
-        <div className="sx-note sx-note--danger sx-section">
+        <PageHero
+          kicker=<><b>ADMIN</b> · READ-ONLY BUILD</>
+          title="Content"
+          highlight="operations"
+          lede="Yeh console structure dikhata hai, par koi write action enabled nahi hai."
+          art={<TeacherAdmin />}
+          tint="sky"
+        />
+<div className="sx-note sx-note--danger sx-section">
           <CircleAlert size={18} aria-hidden style={{ flex: "0 0 auto" }} />
           <p>
             <b>No write access.</b> Publishing a unit, uploading a resource or

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/app-shell";
+import { PageHero } from "@/components/page-hero";
+import { StudentReading } from "@/components/illustrations";
 import { courses } from "@/lib/syllabus";
 import { sitePath } from "@/lib/site-path";
 import { learningReferences } from "@/lib/references";
@@ -23,19 +25,15 @@ export default function LibraryPage() {
   return (
     <AppShell demo>
       <main className="sx-content">
-        <p className="sx-kicker">
-          <b>LIBRARY</b> · LINK-ONLY · RIGHTS CHECK REQUIRED
-        </p>
-        <h1 className="sx-display">
-          Sources, <span className="sx-hl">saaf label</span> ke saath
-        </h1>
-        <p className="sx-lede">
-          Sirf wahi material jo legally link kar sakte hain. Har entry par
-          provider, type aur rights status likha hai. Free to view ka matlab
-          reuse ki permission nahi hoti.
-        </p>
-
-        <div className="sx-note sx-section">
+        <PageHero
+          kicker=<><b>LIBRARY</b> · LINK-ONLY · RIGHTS CHECK REQUIRED</>
+          title="Sources,"
+          highlight="saaf label ke saath"
+          lede="Sirf wahi material jo legally link kar sakte hain. Har entry par provider, type aur rights status likha hai."
+          art={<StudentReading />}
+          tint="sage"
+        />
+<div className="sx-note sx-section">
           <ShieldCheck size={18} aria-hidden style={{ flex: "0 0 auto" }} />
           <p>
             <b>No hosted book PDFs.</b> Open-access and CC material can be

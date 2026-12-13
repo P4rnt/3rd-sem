@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/app-shell";
+import { PageHero } from "@/components/page-hero";
+import { StudentsGroup } from "@/components/illustrations";
 import { trackArt, Squiggle } from "@/components/track-art";
 import { countChapters, type Track } from "@/lib/curriculum";
 import { tracks } from "@/lib/curriculum-data";
@@ -64,19 +66,19 @@ export default function LearnIndexPage() {
   return (
     <AppShell demo>
       <main className="sx-content">
-        <p className="sx-kicker">
-          <b>LEARN</b> · 1 LIVE TRACK · 3 PLANNED
-        </p>
-        <h1 className="sx-display">
-          Apni class ya exam <span className="sx-hl">chunein</span>
-        </h1>
-        <p className="sx-lede">
-          Chaar tracks, ek hi navigation. Diploma mein Section III ke{" "}
-          <b>{liveUnits} unit maps</b> live hain. School boards, JEE aur NEET ka
-          structure ready hai, par chapter content abhi publish nahi hua —
-          labels har jagah sach batate hain.
-        </p>
-        <Squiggle className="sx-squiggle" />
+        <PageHero
+          kicker={
+            <>
+              <b>LEARN</b> · 1 LIVE TRACK · 3 PLANNED
+            </>
+          }
+          title="Apni class ya exam"
+          highlight="chunein"
+          lede="Chaar tracks, ek hi navigation. Diploma mein Semester III ke 36 unit maps live hain. School boards, JEE aur NEET ka structure ready hai."
+          art={<StudentsGroup title="A group of students" />}
+          tint="lilac"
+        />
+<Squiggle className="sx-squiggle" />
 
         <div className="sx-grid sx-grid--2 sx-track-grid">
           {tracks.map((track) => (

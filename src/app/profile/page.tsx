@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/app-shell";
+import { PageHero } from "@/components/page-hero";
+import { StudentHijab } from "@/components/illustrations";
 import { demoState } from "@/lib/demo-data";
 import { tracks } from "@/lib/curriculum-data";
 import { sitePath } from "@/lib/site-path";
@@ -30,14 +32,15 @@ export default function ProfilePage() {
   return (
     <AppShell demo>
       <main className="sx-content">
-        <p className="sx-kicker">
-          <b>PROFILE</b> · LOCAL DEMO · NOT SIGNED IN
-        </p>
-        <h1 className="sx-display">
-          Tumhara <span className="sx-hl">account</span>
-        </h1>
-
-        <div className="sx-grid sx-grid--dash sx-section">
+        <PageHero
+          kicker=<><b>PROFILE</b> · LOCAL DEMO · NOT SIGNED IN</>
+          title="Tumhara"
+          highlight="account"
+          lede="Profile, education profiles, language aur privacy settings ek jagah."
+          art={<StudentHijab />}
+          tint="blush"
+        />
+<div className="sx-grid sx-grid--dash sx-section">
           <div>
             <section className="sx-card sx-section">
               <div className="sx-profile-head">

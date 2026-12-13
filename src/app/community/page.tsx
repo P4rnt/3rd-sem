@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/app-shell";
+import { PageHero } from "@/components/page-hero";
+import { StudentsTalking } from "@/components/illustrations";
 import { sitePath } from "@/lib/site-path";
 import { MessageCircleQuestion, Users, ShieldCheck, Mic } from "lucide-react";
 
@@ -34,19 +36,15 @@ export default function CommunityPage() {
   return (
     <AppShell demo>
       <main className="sx-content">
-        <p className="sx-kicker">
-          <b>COMMUNITY</b> · NOT OPEN · MODERATION FIRST
-        </p>
-        <h1 className="sx-display">
-          Saath padho, <span className="sx-hl">safe</span> raho
-        </h1>
-        <p className="sx-lede">
-          Community feature verified moderation, reporting aur a clear code of
-          conduct ke bina open nahi karenge. Tab tak yahan sirf design aur rules
-          dikh rahe hain.
-        </p>
-
-        <div className="sx-grid sx-grid--3 sx-section">
+        <PageHero
+          kicker=<><b>COMMUNITY</b> · NOT OPEN · MODERATION FIRST</>
+          title="Saath padho,"
+          highlight="safe raho"
+          lede="Community verified moderation, reporting aur code of conduct ke bina open nahi karenge."
+          art={<StudentsTalking />}
+          tint="sage"
+        />
+<div className="sx-grid sx-grid--3 sx-section">
           {modules.map((item) => (
             <div key={item.title} className={`sx-card ${item.accent}`}>
               <item.icon size={24} aria-hidden />

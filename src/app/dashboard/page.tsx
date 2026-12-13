@@ -3,6 +3,13 @@
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { Squiggle } from "@/components/track-art";
+import { PageHero } from "@/components/page-hero";
+import {
+  StudentThumbsUp,
+  StudentReading,
+  StudentCelebrate,
+  DoodleNotes,
+} from "@/components/illustrations";
 import { sitePath } from "@/lib/site-path";
 import {
   ArrowRight,
@@ -139,27 +146,36 @@ export default function DashboardPage() {
   return (
     <AppShell demo={learner.source === "demo"}>
       <main className="sx-content">
-        <div className="sx-section-head">
-          <div>
-            <p className="sx-kicker">
+        <PageHero
+          kicker={
+            <>
               <b>{learner.source === "cloud" ? "CLOUD SYNCED" : "DEMO MODE"}</b>{" "}
               · SBTE BIHAR · SEM III
-            </p>
-            <h1 className="sx-display" style={{ fontSize: "clamp(30px,4vw,44px)" }}>
-              Namaste, {firstName}
-              <span className="sx-hl">.</span>
-            </h1>
-            <p className="sx-hand">
-              {learner.source === "cloud"
-                ? "Aapka progress cloud me save ho raha hai."
-                : "Aaj ka target: 3 lessons aur 1 quiz."}
-            </p>
-            <Squiggle className="sx-squiggle" />
-          </div>
-          <a className="sx-btn sx-btn--primary" href={sitePath("/learn/")}>
-            Continue learning <ArrowRight size={16} />
-          </a>
-        </div>
+            </>
+          }
+          title={`Namaste, ${firstName}`}
+          highlight=""
+          lede={
+            learner.source === "cloud"
+              ? "Aapka progress cloud me save ho raha hai. Aaj ek unit kholte hain."
+              : "Aaj ka target: 3 lessons aur 1 quiz. Sign in karke progress save karein."
+          }
+          art={<StudentThumbsUp title="Student giving a thumbs up" />}
+          tint="butter"
+          meta={
+            <>
+              <span className="sx-pill sx-pill--live">
+                {learner.streakDays}-day streak
+              </span>
+              <span className="sx-pill">Week {weekStart()}</span>
+            </>
+          }
+          action={
+            <a className="sx-btn sx-btn--primary" href={sitePath("/learn/")}>
+              Continue learning <ArrowRight size={16} />
+            </a>
+          }
+        />
 
         {error && (
           <div className="sx-note sx-note--danger sx-section">
@@ -247,7 +263,7 @@ export default function DashboardPage() {
                     </div>
                   ) : (
                     <div className="sx-empty">
-                      <BookOpen size={20} aria-hidden />
+                      <StudentReading className="sx-empty-art" />
                       <b>Abhi koi unit shuru nahi hua</b>
                       <p>
                         Learn tree se ek unit kholein — progress yahan aur aapke
@@ -270,48 +286,64 @@ export default function DashboardPage() {
                     </div>
                     <a href={sitePath("/planner/")}>Open planner</a>
                   </div>
-                  <div className="sx-grid sx-grid--3">
-                    <div className="sx-bubble">
+                  <div className="sx-plan-grid">
+                    <a
+                      className="sx-plan-card sx-plan-card--butter"
+                      href={sitePath(
+                        "/learn/diploma/bihar/sbte/mechanical/semester-3/2425303-strength/u2",
+                      )}
+                    >
+                      <span className="sx-plan-num">01</span>
+                      <span className="sx-plan-art">
+                        <StudentReading />
+                      </span>
                       <span className="sx-pill sx-pill--live">
                         <BookOpen size={11} /> Lesson
                       </span>
-                      <h3 className="sx-h3" style={{ marginTop: 10 }}>
-                        Simple stress and strain
-                      </h3>
-                      <p className="sx-row-sub">Strength of Materials · Unit 2</p>
-                      <a
-                        className="sx-btn sx-btn--sm"
-                        href={sitePath(
-                          "/learn/diploma/bihar/sbte/mechanical/semester-3/2425303-strength/u2",
-                        )}
-                      >
-                        Start 20 min
-                      </a>
-                    </div>
-                    <div className="sx-bubble">
+                      <b className="sx-plan-title">Simple stress and strain</b>
+                      <span className="sx-row-sub">
+                        Strength of Materials · Unit 2
+                      </span>
+                      <span className="sx-plan-go">
+                        Start 20 min <ArrowRight size={14} />
+                      </span>
+                    </a>
+
+                    <a
+                      className="sx-plan-card sx-plan-card--lilac"
+                      href={sitePath("/practice/")}
+                    >
+                      <span className="sx-plan-num">02</span>
+                      <span className="sx-plan-art">
+                        <DoodleNotes />
+                      </span>
                       <span className="sx-pill sx-pill--demo">
                         <ListChecks size={11} /> Quiz
                       </span>
-                      <h3 className="sx-h3" style={{ marginTop: 10 }}>
-                        Material science recall
-                      </h3>
-                      <p className="sx-row-sub">10 questions · 12 min</p>
-                      <a className="sx-btn sx-btn--sm" href={sitePath("/practice/")}>
-                        Attempt
-                      </a>
-                    </div>
-                    <div className="sx-bubble">
+                      <b className="sx-plan-title">Material science recall</b>
+                      <span className="sx-row-sub">10 questions · 12 min</span>
+                      <span className="sx-plan-go">
+                        Attempt <ArrowRight size={14} />
+                      </span>
+                    </a>
+
+                    <a
+                      className="sx-plan-card sx-plan-card--sage"
+                      href={sitePath("/practice/")}
+                    >
+                      <span className="sx-plan-num">03</span>
+                      <span className="sx-plan-art">
+                        <StudentCelebrate />
+                      </span>
                       <span className="sx-pill sx-pill--soon">
                         <Target size={11} /> Cards
                       </span>
-                      <h3 className="sx-h3" style={{ marginTop: 10 }}>
-                        20 flashcards due
-                      </h3>
-                      <p className="sx-row-sub">Spaced repetition · today</p>
-                      <a className="sx-btn sx-btn--sm" href={sitePath("/practice/")}>
-                        Revise
-                      </a>
-                    </div>
+                      <b className="sx-plan-title">20 flashcards due</b>
+                      <span className="sx-row-sub">Spaced repetition · today</span>
+                      <span className="sx-plan-go">
+                        Revise <ArrowRight size={14} />
+                      </span>
+                    </a>
                   </div>
                 </section>
 
@@ -386,7 +418,7 @@ export default function DashboardPage() {
                     </div>
                   ) : (
                     <div className="sx-empty">
-                      <Trophy />
+                      <StudentCelebrate className="sx-empty-art" />
                       <b>League khaali hai</b>
                       <p>
                         Pehla study session complete karein — aap top par honge.
