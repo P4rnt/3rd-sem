@@ -18,6 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq/",
     "/contact/",
     "/whats-new/",
+    "/learn/",
+    "/learn/diploma/",
+    "/learn/diploma/bihar/sbte/mechanical/semester-3/",
   ];
   return [
     ...pages.map((path, index) => ({

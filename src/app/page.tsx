@@ -542,50 +542,74 @@ function LandingPage({
       <PublicHeader showPrimaryCta={false} />
 
       <div id="landing-main">
-        <section className="broad-hero broad-hero-overlap" aria-labelledby="broad-hero-title">
-          <div className="broad-hero-inner">
-            <div className="broad-hero-copy">
-              <p className="broad-eyebrow">Class 8–12 · JEE · NEET · Diploma</p>
-              <h1 id="broad-hero-title">
-                Syllabus maps for Class 8–12, JEE, NEET aur Diploma students.
-              </h1>
-              <p className="broad-live-count">9 Diploma maps are live now</p>
-              <p className="broad-hero-lede">
-                Apne syllabus se shuru karein. Abhi Mechanical Semester III ke
-                maps live hain; School, JEE aur NEET ke paths planned hain.
+        <section className="sx-hero" aria-labelledby="broad-hero-title">
+          <div className="sx-hero-grid">
+            <div className="sx-hero-copy">
+              <p className="sx-kicker">
+                <b>CLASS 8–12 · JEE · NEET · DIPLOMA</b> · INDIA
               </p>
-              <a
-                className="broad-button-primary broad-main-cta"
-                href={sitePath("/paths/diploma/bihar-sbte/mechanical/semester-iii/")}
-              >
-                View Live Course Maps →
-              </a>
-              <div className="broad-trust-status" aria-label="Source and review status">
-                <p>
-                  <b>Source PDFs:</b> the official source portal is linked; map-by-map checks are not recorded yet. <a href={sitePath("/about/sources-and-review/")}>Source notes</a>
-                </p>
-                <p><b>Expert review:</b> reviewer sign-off is not recorded yet.</p>
+              <h1 id="broad-hero-title" className="sx-display">
+                Padho. Seekho.
+                <br />
+                <span className="sx-hl">Aage badho.</span>
+              </h1>
+              <p className="sx-lede" style={{ fontSize: 17 }}>
+                Apne syllabus se shuru karein. Abhi Bihar SBTE Mechanical
+                Semester III ke 9 unit maps live hain; School, JEE aur NEET ke
+                tracks ka structure ready hai.
+              </p>
+              <div className="sx-hero-actions">
+                <a className="sx-btn sx-btn--ink" href={sitePath("/learn/")}>
+                  Apna track chunein <ChevronRight size={17} />
+                </a>
+                <a className="sx-btn" href={sitePath("/dashboard/")}>
+                  Dashboard dekhein
+                </a>
               </div>
-              <p className="broad-availability">
-                Independent project, not the official board website.
+              <div className="sx-hero-facts">
+                <span className="sx-pill sx-pill--live">9 maps live</span>
+                <span className="sx-pill sx-pill--planned">
+                  3 tracks planned
+                </span>
+                <span className="sx-pill sx-pill--demo">
+                  No AI content
+                </span>
+              </div>
+              <p className="broad-availability" style={{ marginTop: 16 }}>
+                Independent project, not the official board website. Sources aur
+                review status har page par likha hai.
               </p>
             </div>
-            <figure className="broad-hero-image">
-              <img
-                src={sitePath("/images/user-hero-reference.jpg")}
-                alt="User-supplied cutaway illustration of a wrist-worn LCD projector and its internal components"
-                width="735"
-                height="547"
-                fetchPriority="high"
-              />
-            </figure>
+            <div className="sx-hero-art">
+              <figure className="sx-hero-figure sx-card">
+                <img
+                  src={sitePath("/images/user-hero-reference.jpg")}
+                  alt="Cutaway illustration of a wrist-worn LCD projector and its internal components"
+                  width="735"
+                  height="547"
+                  fetchPriority="high"
+                />
+              </figure>
+              <div className="sx-hero-bubble sx-bubble">
+                <p className="sx-hand">
+                  “Roz 20 minute — unit heading se shuru, phir quiz.”
+                </p>
+              </div>
+              <span className="sx-hero-star" aria-hidden>
+                ✳
+              </span>
+            </div>
           </div>
-          <div className="broad-hero-bottom" aria-label="Study areas">
+          <div className="sx-marquee" aria-label="Study areas">
             <span>Class 8–12 &amp; Boards</span>
-            <i /> <span>JEE</span>
-            <i /> <span>NEET</span>
-            <i /> <span>Diploma</span>
-            <i /> <span>Student video lessons</span>
+            <i>✳</i>
+            <span>JEE Main &amp; Advanced</span>
+            <i>✳</i>
+            <span>NEET UG</span>
+            <i>✳</i>
+            <span>Diploma Polytechnic</span>
+            <i>✳</i>
+            <span>Student video lessons</span>
           </div>
         </section>
 

@@ -15,6 +15,77 @@ npm run dev
 
 The GitHub Actions workflow in `.github/workflows/static.yml` builds a static export from `main` and publishes it under the repository path. The PDF outline parser runs locally in the browser so the published site does not depend on a server API. Changes are developed on the active Arena branch and should reach `main` through a pull request before the production deployment runs.
 
+## App foundation (current branch)
+
+The public site now sits on top of a real application skeleton, so every roadmap
+phase has somewhere to land.
+
+### Design system
+
+The hand-drawn editorial system replaces the rust/charcoal palette:
+
+| Token | Value | Use |
+|---|---|---|
+| `--ink` | `#14110F` | Text, 2px borders, offset shadows |
+| `--paper` | `#FFFDF7` | Page and card ground |
+| `--butter` / `--butter-soft` | `#FFD84D` / `#FFF1B8` | Primary highlight, badges |
+| `--lilac` / `--lilac-soft` | `#CFC2F2` / `#ECE6FB` | Brand accent, primary buttons |
+| `--sage` / `--sage-soft` | `#C3DCAA` / `#E9F1DD` | Live/success states |
+| `--sky` / `--sky-soft` | `#BCD9F2` / `#E5F0FA` | Informational blocks |
+
+Type is Archivo Black (display caps), Archivo Variable (UI), Space Mono
+(numbering, labels) and Caveat (handwritten notes). Structure is 2px ink
+borders, 3–8px offset shadows, 12–18px radii and speech-bubble cards — no soft
+gradients. Tokens live in `src/app/brand-tokens.css`; app components use the
+`.sx-` namespace in `src/app/app-system.css` so public marketing pages keep
+their own rules.
+
+### Routes
+
+Public: `/`, `/paths/*`, `/courses/[slug]`, `/about`, `/about/sources-and-review`,
+`/faq`, `/contact`, `/privacy`, `/terms`, `/whats-new`.
+
+App (signed-in shell): `/dashboard`, `/learn`, `/library`, `/practice`,
+`/leaderboard`, `/progress`, `/planner`, `/community`, `/profile`, `/onboarding`,
+`/login`, `/admin`.
+
+Learn is one recursive tree: `/learn/[track]/[[...path]]` resolves
+state → board/programme → cohort → subject → unit for all four tracks. All
+paths are pre-rendered by `generateStaticParams`, so the static export ships 114
+pages with no client-side routing gaps.
+
+### Curriculum taxonomy
+
+`src/lib/curriculum.ts` defines a single node shape (`track | state | board |
+programme | cohort | subject | chapter`) with a `live | planned` status.
+`src/lib/curriculum-data.ts` supplies the trees:
+
+- **Diploma** — Bihar → SBTE → Mechanical → Semester III, live, 9 subjects and
+  36 units from `syllabus.ts`.
+- **Boards, JEE, NEET** — structure only, every node marked `planned`.
+
+`countChapters()` and `resolvePath()` keep coverage numbers and breadcrumbs
+honest; a `planned` node never renders invented chapters.
+
+### Auth and data
+
+- `src/lib/supabase/client.ts` creates a browser client from
+  `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` using
+  `@supabase/ssr`.
+- When those variables are absent, `/login` disables the form and says so — it
+  never fabricates a session.
+- `/dashboard`, `/progress`, `/planner` and `/leaderboard` read
+  `src/lib/demo-data.ts` from `localStorage` and label it as demo data.
+- `supabase/migrations/` still holds the schema and RLS policies; it is not
+  applied to a live project yet.
+
+### What is still not real
+
+Lessons, notes, flashcards, question banks and assignments are not published.
+`/practice`, `/community`, `/admin` and the planned tracks describe their planned
+shape with zero fabricated questions or chapters. Vercel is not wired up; the
+GitHub Pages workflow remains the deploy path.
+
 ## Current prototype
 
 - Public discovery flow: a pilot-first landing page, the Bihar SBTE Mechanical Semester III catalog, static course-map detail pages for all nine courses, a public Sources & Review directory, About, Privacy, Terms, FAQ, Feedback/Contact, What’s New, and a branded 404 page. The catalog supports course-name/code search and filters by the actual course assessment labels. These pages describe course maps only; lessons and saved learner progress are not available.

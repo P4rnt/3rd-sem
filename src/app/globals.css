@@ -1,35 +1,12 @@
 :root {
-  --brand-primary: #231d1f;
-  --brand-accent: #c83d1c;
-  --brand-neutral: #fffdf9;
-  --bg: var(--brand-neutral);
-  --paper: var(--brand-neutral);
-  --ink: var(--brand-primary);
-  --muted: color-mix(in srgb, var(--brand-primary) 68%, var(--brand-neutral));
-  --line: color-mix(in srgb, var(--brand-neutral) 82%, var(--brand-primary));
-  --green: var(--brand-accent);
-  --green-dark: var(--brand-accent);
-  --green-pale: color-mix(in srgb, var(--brand-neutral) 86%, var(--brand-accent));
-  --blue: var(--brand-primary);
-  --gold: var(--brand-accent);
-  --shadow: none;
-  --space-1: 8px;
-  --space-2: 16px;
-  --space-3: 24px;
-  --space-4: 32px;
-  --space-5: 48px;
-  --type-12: 12px;
-  --type-14: 14px;
-  --type-16: 16px;
-  --type-20: 20px;
-  --type-24: 24px;
-  --type-32: 32px;
-  --type-40: 40px;
-  --type-48: 48px;
-  --radius: 8px;
-  font-family: var(--font-ibm-plex-sans), sans-serif;
-  color: var(--ink);
-  background: var(--bg);
+  --shadow: 5px 5px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-display: "Archivo Black", "Archivo Variable", system-ui, sans-serif;
+  --font-ui: "Archivo Variable", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
 }
 * {
   box-sizing: border-box;
@@ -37,7 +14,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: var(--type-16);
   line-height: 1.6;
 }
@@ -81,9 +58,7 @@ button:disabled {
   border: 0;
   background: none;
   color: var(--ink);
-  font:
-    800 21px var(--font-ibm-plex-sans),
-    sans-serif;
+  font: 700 21px var(--font-display);
   letter-spacing: -1px;
 }
 .brand-mark {
@@ -329,7 +304,7 @@ button:disabled {
 .lesson-heading h1 {
   margin: 6px 0 0;
   font:
-    700 30px/1.2 var(--font-ibm-plex-sans),
+    700 30px/1.2 var(--font-ui),
     sans-serif;
   letter-spacing: -1.2px;
 }
@@ -447,7 +422,7 @@ button:disabled {
 .continue-copy h2 {
   margin: 13px 0 4px;
   font:
-    700 24px var(--font-ibm-plex-sans),
+    700 24px var(--font-ui),
     sans-serif;
   letter-spacing: -0.6px;
 }
@@ -462,7 +437,7 @@ button:disabled {
 .continue-copy h3 {
   margin: 12px 0 16px;
   font:
-    600 16px var(--font-ibm-plex-sans),
+    600 16px var(--font-ui),
     sans-serif;
 }
 .progress-line {
@@ -618,7 +593,7 @@ button:disabled {
 .section-heading h2 {
   margin: 4px 0 0;
   font:
-    700 18px var(--font-ibm-plex-sans),
+    700 18px var(--font-ui),
     sans-serif;
   letter-spacing: -0.45px;
 }
@@ -807,7 +782,7 @@ button:disabled {
 .review-card h3 {
   margin: 4px 0 0;
   font:
-    700 15px var(--font-ibm-plex-sans),
+    700 15px var(--font-ui),
     sans-serif;
 }
 .focus-icon {
@@ -1019,7 +994,7 @@ button:disabled {
 .course-hero h1 {
   margin: 5px 0;
   font:
-    700 23px var(--font-ibm-plex-sans),
+    700 23px var(--font-ui),
     sans-serif;
   letter-spacing: -0.8px;
 }
@@ -1031,13 +1006,13 @@ button:disabled {
   justify-items: center;
   color: var(--green);
   font:
-    700 20px var(--font-ibm-plex-sans),
+    700 20px var(--font-ui),
     sans-serif;
 }
 .hero-progress small {
   color: color-mix(in srgb, var(--brand-primary) 46%, var(--brand-neutral));
   font:
-    400 9px var(--font-ibm-plex-sans),
+    400 9px var(--font-ui),
     sans-serif;
 }
 .unit-toolbar {
@@ -1050,7 +1025,7 @@ button:disabled {
 .unit-toolbar h2 {
   margin: 5px 0 0;
   font:
-    700 18px var(--font-ibm-plex-sans),
+    700 18px var(--font-ui),
     sans-serif;
 }
 .layer-chip {
@@ -1199,7 +1174,7 @@ button:disabled {
 .lesson-copy h2 {
   margin: 10px 0 8px;
   font:
-    700 20px var(--font-ibm-plex-sans),
+    700 20px var(--font-ui),
     sans-serif;
 }
 .lesson-copy > p {
@@ -1237,7 +1212,7 @@ button:disabled {
 .casting-figure text {
   fill: color-mix(in srgb, var(--brand-primary) 91%, var(--brand-neutral));
   font:
-    13px var(--font-ibm-plex-sans),
+    13px var(--font-ui),
     sans-serif;
 }
 .casting-figure figcaption {
@@ -1288,7 +1263,7 @@ button:disabled {
 .aside-card h3 {
   margin: 7px 0 5px;
   font:
-    700 14px var(--font-ibm-plex-sans),
+    700 14px var(--font-ui),
     sans-serif;
 }
 .aside-card > small {
@@ -1374,7 +1349,7 @@ button:disabled {
 .practice-wrap h1 {
   margin: 7px 0;
   font:
-    700 24px/1.3 var(--font-ibm-plex-sans),
+    700 24px/1.3 var(--font-ui),
     sans-serif;
   letter-spacing: -0.6px;
 }
@@ -1463,7 +1438,7 @@ button:disabled {
 .review-main-card h2 {
   margin: 6px 0;
   font:
-    700 22px var(--font-ibm-plex-sans),
+    700 22px var(--font-ui),
     sans-serif;
 }
 .review-main-card > p:not(.eyebrow) {
@@ -1530,7 +1505,7 @@ button:disabled {
 }
 .stat-card > b {
   font:
-    700 21px var(--font-ibm-plex-sans),
+    700 21px var(--font-ui),
     sans-serif;
 }
 .stat-card > small {
@@ -1604,7 +1579,7 @@ button:disabled {
 .exam-setup h2 {
   margin: 0;
   font:
-    700 17px var(--font-ibm-plex-sans),
+    700 17px var(--font-ui),
     sans-serif;
 }
 .exam-setup p {
@@ -1922,7 +1897,7 @@ button:disabled {
   background: var(--brand-neutral);
   color: color-mix(in srgb, var(--brand-primary) 66%, var(--brand-neutral));
   font:
-    9px/1.5 var(--font-ibm-plex-sans),
+    9px/1.5 var(--font-ui),
     sans-serif;
   resize: vertical;
 }
@@ -2009,7 +1984,7 @@ button:disabled {
 .profile-header h2 {
   margin: 3px 0;
   font:
-    700 17px var(--font-ibm-plex-sans),
+    700 17px var(--font-ui),
     sans-serif;
 }
 .profile-header small {
@@ -2047,7 +2022,7 @@ button:disabled {
 .brand-panel h3 {
   margin: 5px 0;
   font:
-    700 17px var(--font-ibm-plex-sans),
+    700 17px var(--font-ui),
     sans-serif;
 }
 .brand-panel > div > p:last-child {
@@ -2112,7 +2087,7 @@ button:disabled {
     background: none;
     color: var(--ink);
     font:
-      800 17px var(--font-ibm-plex-sans),
+      800 17px var(--font-ui),
       sans-serif;
     letter-spacing: -0.6px;
   }
@@ -2838,7 +2813,7 @@ button:disabled {
   overflow: hidden;
   background: var(--landing-paper);
   color: var(--landing-ink);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
 }
 .landing-page button,
 .landing-page a {
@@ -2971,7 +2946,7 @@ button:disabled {
 .landing-copy h1 {
   margin: 0;
   color: var(--landing-ink);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: clamp(46px, 5.7vw, 72px);
   font-weight: 500;
   line-height: 1.04;
@@ -3108,7 +3083,7 @@ button:disabled {
   align-items: center;
   gap: 9px;
   color: var(--landing-muted);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: 13px;
   font-style: italic;
 }
@@ -3208,7 +3183,7 @@ button:disabled {
 .learning-journeys h2 {
   margin: 0;
   color: var(--landing-ink);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: clamp(29px, 3.5vw, 42px);
   font-weight: 500;
   line-height: 1.1;
@@ -3277,7 +3252,7 @@ button:disabled {
   max-width: 690px;
   margin: 0;
   color: var(--landing-ink);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: clamp(29px, 3.3vw, 40px);
   font-weight: 500;
   line-height: 1.15;
@@ -3367,7 +3342,7 @@ button:disabled {
 .landing-course-copy b {
   overflow: hidden;
   color: var(--landing-ink);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: 14px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -3405,7 +3380,7 @@ button:disabled {
   top: 21px;
   right: 6px;
   color: color-mix(in srgb, var(--brand-primary) 43%, var(--brand-neutral));
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: 12px;
 }
 .landing-steps article > svg {
@@ -3414,7 +3389,7 @@ button:disabled {
 .landing-steps h3 {
   margin: 15px 0 7px;
   color: var(--landing-ink);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: 17px;
   font-weight: 600;
 }
@@ -3778,7 +3753,7 @@ button:disabled {
   gap: 10px;
   padding: 0;
   color: var(--brand-neutral);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: 25px;
   font-weight: 600;
   letter-spacing: -0.5px;
@@ -3791,7 +3766,7 @@ button:disabled {
   max-width: 250px;
   margin: 16px 0 16px;
   color: var(--brand-neutral);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: 18px;
   line-height: 1.45;
 }
@@ -3822,7 +3797,7 @@ button:disabled {
 .footer-about-column h2 {
   margin: 3px 0 18px;
   color: color-mix(in srgb, var(--brand-accent) 90%, var(--brand-neutral));
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: 9px;
   font-weight: 750;
   letter-spacing: 1.35px;
@@ -4106,7 +4081,7 @@ button:disabled {
 .landing-copy h1 {
   max-width: 640px;
   color: var(--brand-neutral);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: clamp(42px, 5vw, 66px);
   font-weight: 500;
   line-height: 1.04;
@@ -4167,7 +4142,7 @@ button:disabled {
 .hero-path-card-head h2 {
   margin: 6px 0 0;
   color: var(--brand-primary);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: 25px;
   font-weight: 500;
 }
@@ -4286,7 +4261,7 @@ button.hero-path-row {
 .learning-journeys-heading h2 {
   margin: 0;
   color: var(--brand-primary);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: clamp(32px, 4vw, 48px);
   font-weight: 500;
   line-height: 1.08;
@@ -4344,7 +4319,7 @@ button.hero-path-row {
 .learning-path-card h3 {
   margin: 0;
   color: var(--brand-primary);
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  font-family: var(--font-ui);
   font-size: 19px;
   font-weight: 600;
   line-height: 1.2;
