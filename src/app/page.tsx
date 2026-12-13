@@ -36,6 +36,7 @@ import { learningReferences } from "@/lib/references";
 import { parsePdf } from "@/lib/parse-pdf";
 import { PublicFooter, PublicHeader } from "@/components/public-shell";
 import { CourseIcon } from "@/components/course-icon";
+import { StudentsGroup, DoodleFlask, DoodleNotes } from "@/components/illustrations";
 import { coursePath, sitePath } from "@/lib/site-path";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -598,6 +599,7 @@ function LandingPage({
               <span className="sx-hero-star" aria-hidden>
                 ✳
               </span>
+              <StudentsGroup className="sx-hero-people" title="Students learning together" />
             </div>
           </div>
           <div className="sx-marquee" aria-label="Study areas">

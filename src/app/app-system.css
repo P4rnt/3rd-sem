@@ -1484,3 +1484,228 @@ a.sx-row:hover .sx-row-title {
     animation: none;
   }
 }
+
+/* ---------- Page hero with character scene ---------- */
+
+.sx-pagehero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 26px;
+  border-bottom: 2px dashed var(--line-soft);
+}
+.sx-pagehero-copy {
+  min-width: 0;
+}
+.sx-pagehero-copy .sx-display {
+  margin: 8px 0 10px;
+}
+.sx-pagehero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.sx-pagehero-action {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sx-pagehero-art {
+  width: 190px;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 26px 26px 26px 8px;
+  box-shadow: var(--shadow);
+  padding: 14px;
+  color: var(--ink);
+}
+.sx-pagehero-art--butter {
+  background: var(--butter-soft);
+}
+.sx-pagehero-art--lilac {
+  background: var(--lilac-soft);
+}
+.sx-pagehero-art--sage {
+  background: var(--sage-soft);
+}
+.sx-pagehero-art--sky {
+  background: var(--sky-soft);
+}
+.sx-pagehero-art--blush {
+  background: var(--blush-soft);
+}
+.sx-pagehero-art svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+
+/* Protruding "character" blocks inside cards */
+.sx-art-card {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+}
+.sx-art-card svg {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  color: var(--ink);
+}
+
+/* Empty states get a small figure so they do not look broken */
+.sx-empty-art {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 6px;
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .sx-pagehero {
+    grid-template-columns: minmax(0, 1fr) 128px;
+    gap: 16px;
+  }
+  .sx-pagehero-art {
+    width: 128px;
+    height: 128px;
+    padding: 10px;
+    border-radius: 20px 20px 20px 6px;
+  }
+}
+@media (max-width: 640px) {
+  .sx-pagehero {
+    grid-template-columns: 1fr;
+  }
+  .sx-pagehero-art {
+    grid-row: 1;
+    width: 108px;
+    height: 108px;
+    justify-self: start;
+  }
+}
+
+/* ---------- Numbered plan cards with characters ---------- */
+
+.sx-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.sx-plan-card {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 18px 16px 16px;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 22px 22px 22px 8px;
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease;
+}
+.sx-plan-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow);
+}
+.sx-plan-card--butter {
+  background: var(--butter-soft);
+}
+.sx-plan-card--lilac {
+  background: var(--lilac-soft);
+}
+.sx-plan-card--sage {
+  background: var(--sage-soft);
+}
+.sx-plan-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+.sx-plan-art {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin: 2px 0 4px;
+  color: var(--ink);
+}
+.sx-plan-art svg {
+  width: 100%;
+  height: 100%;
+}
+.sx-plan-title {
+  font-size: 15.5px;
+  line-height: 1.25;
+}
+.sx-plan-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding-bottom: 2px;
+  font-weight: 700;
+  font-size: 13.5px;
+  border-bottom: 2px solid currentColor;
+}
+
+@media (max-width: 1000px) {
+  .sx-plan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .sx-plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Auth art + landing people ---------- */
+
+.sx-auth-right--lilac {
+  background: var(--lilac-soft);
+}
+.sx-auth-doodle {
+  width: min(100%, 260px);
+  height: auto;
+  color: var(--ink);
+}
+.sx-auth-doodle-small {
+  width: 54px;
+  height: 54px;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+.sx-hero-people {
+  position: absolute;
+  right: -14px;
+  bottom: -34px;
+  width: min(58%, 300px);
+  height: auto;
+  color: var(--ink);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+  .sx-hero-people {
+    position: static;
+    width: 100%;
+    max-width: 340px;
+    margin-top: 12px;
+    opacity: 1;
+  }
+}

@@ -6,7 +6,7 @@ import { sitePath } from "@/lib/site-path";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useAuth } from "@/lib/supabase/auth-provider";
 import { Mail, Lock, ArrowRight, CircleAlert, Info, UserRound } from "lucide-react";
-import { TrackDoodle } from "@/components/track-doodle";
+import { StudentMeditate, DoodlePencil } from "@/components/illustrations";
 
 type Mode = "signin" | "signup" | "magic";
 
@@ -230,9 +230,10 @@ export default function LoginPage() {
         </p>
       </div>
 
-      <div className="sx-auth-right">
+      <div className="sx-auth-right sx-auth-right--lilac">
         <div className="sx-auth-art">
-          <TrackDoodle className="sx-auth-doodle" />
+          <StudentMeditate className="sx-auth-doodle" title="Student meditating" />
+          <DoodlePencil className="sx-auth-doodle-small" />
           <p className="sx-hand" style={{ fontSize: 26 }}>
             “Roz 20 minute — semester ke end tak sab clear.”
           </p>

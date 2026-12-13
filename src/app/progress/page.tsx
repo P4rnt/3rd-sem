@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app-shell";
+import { PageHero } from "@/components/page-hero";
+import { StudentThinking } from "@/components/illustrations";
 import { demoState } from "@/lib/demo-data";
 import { sitePath } from "@/lib/site-path";
 import { useAuth } from "@/lib/supabase/auth-provider";
@@ -108,19 +110,15 @@ export default function ProgressPage() {
   return (
     <AppShell demo={source === "demo"}>
       <main className="sx-content">
-        <p className="sx-kicker">
-          <b>PROGRESS</b> · {source === "cloud" ? "CLOUD SYNCED" : "SAMPLE DATA"}
-        </p>
-        <h1 className="sx-display">
-          Kahan tak <span className="sx-hl">pahunche</span>
-        </h1>
-        <p className="sx-lede">
-          {source === "cloud"
-            ? "Yeh numbers aapke Supabase account se aa rahe hain. Har device par same dikhenge."
-            : "Sign in karke apna asli progress dekhein. Abhi sample values dikh rahi hain."}
-        </p>
-
-        {error && (
+        <PageHero
+          kicker=<><b>PROGRESS</b> · WEEK-BY-WEEK</>
+          title="Kahan tak"
+          highlight="pahunche"
+          lede="Unit completion, quiz accuracy aur revision status — sab ek jagah."
+          art={<StudentThinking />}
+          tint="sky"
+        />
+{error && (
           <div className="sx-note sx-note--danger sx-section">
             <TriangleAlert size={17} aria-hidden style={{ flex: "0 0 auto" }} />
             <p>

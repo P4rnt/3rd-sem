@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/app-shell";
+import { PageHero } from "@/components/page-hero";
+import { StudentLaptop } from "@/components/illustrations";
 import { sitePath } from "@/lib/site-path";
 import { Brain, ListChecks, RotateCcw, Timer, TriangleAlert } from "lucide-react";
 
@@ -44,19 +46,15 @@ export default function PracticePage() {
   return (
     <AppShell demo>
       <main className="sx-content">
-        <p className="sx-kicker">
-          <b>PRACTICE</b> · 0 QUESTIONS PUBLISHED
-        </p>
-        <h1 className="sx-display">
-          Recall karo, <span className="sx-hl">guess</span> nahi
-        </h1>
-        <p className="sx-lede">
-          Practice ka structure ready hai. Par question bank khaali hai —
-          teacher-authored questions aur verified answer keys ke bina koi quiz
-          publish nahi hoga. Neeche har mode ka sach likha hai.
-        </p>
-
-        <div className="sx-note sx-note--danger sx-section">
+        <PageHero
+          kicker=<><b>PRACTICE</b> · 0 QUESTIONS PUBLISHED</>
+          title="Recall karo,"
+          highlight="guess nahi"
+          lede="Practice ka structure ready hai. Question bank khaali hai — teacher-authored questions aur verified answer keys ke bina koi quiz publish nahi hoga."
+          art={<StudentLaptop />}
+          tint="butter"
+        />
+<div className="sx-note sx-note--danger sx-section">
           <TriangleAlert size={18} aria-hidden style={{ flex: "0 0 auto" }} />
           <p>
             <b>No sample questions shown.</b> Invented questions would look like

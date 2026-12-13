@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app-shell";
+import { PageHero } from "@/components/page-hero";
+import { StudentCelebrate } from "@/components/illustrations";
 import { leagueRows, pointWeights } from "@/lib/demo-data";
 import { useAuth } from "@/lib/supabase/auth-provider";
 import {
@@ -60,20 +62,15 @@ export default function LeaderboardPage() {
   return (
     <AppShell demo={source === "demo"}>
       <main className="sx-content">
-        <p className="sx-kicker">
-          <b>LEADERBOARD</b> · WEEKLY RESET ·{" "}
-          {source === "cloud" ? "LIVE" : "SAMPLE ROWS"}
-        </p>
-        <h1 className="sx-display">
-          League <span className="sx-hl">fair</span> ho, na ki loud
-        </h1>
-        <p className="sx-lede">
-          Score sirf padhne ke ghanton se nahi banta. Accuracy, lessons,
-          flashcards aur assignments sab weight rakhte hain — isliye lambi “idle”
-          sessions se rank nahi ban sakti.
-        </p>
-
-        {error && (
+        <PageHero
+          kicker=<><b>LEADERBOARD</b> · WEEKLY RESET</>
+          title="League"
+          highlight="fair ho, na ki loud"
+          lede="Score sirf padhne ke ghanton se nahi banta. Accuracy, lessons, flashcards aur assignments sab weight rakhte hain."
+          art={<StudentCelebrate />}
+          tint="lilac"
+        />
+{error && (
           <div className="sx-note sx-note--danger sx-section">
             <TriangleAlert size={17} aria-hidden style={{ flex: "0 0 auto" }} />
             <p>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/app-shell";
+import { PageHero } from "@/components/page-hero";
+import { StudentBoard } from "@/components/illustrations";
 import { demoState } from "@/lib/demo-data";
 import { CalendarDays, CircleAlert, Clock, Target } from "lucide-react";
 
@@ -28,18 +30,15 @@ export default function PlannerPage() {
   return (
     <AppShell demo>
       <main className="sx-content">
-        <p className="sx-kicker">
-          <b>PLANNER</b> · BETA · MANUAL IN THIS BUILD
-        </p>
-        <h1 className="sx-display">
-          Hafte ka <span className="sx-hl">plan</span>
-        </h1>
-        <p className="sx-lede">
-          Abhi plan aap khud set karte hain. Auto-planning engine (syllabus
-          completion forecast + weak topics) pilot phase mein aayega.
-        </p>
-
-        <div className="sx-grid sx-grid--3 sx-section">
+        <PageHero
+          kicker=<><b>PLANNER</b> · BETA · MANUAL IN THIS BUILD</>
+          title="Hafte ka"
+          highlight="plan"
+          lede="Abhi plan aap khud set karte hain. Auto-planning engine pilot phase mein aayega."
+          art={<StudentBoard />}
+          tint="butter"
+        />
+<div className="sx-grid sx-grid--3 sx-section">
           <div className="sx-stat" style={{ background: "var(--butter-soft)" }}>
             <b>{planned}</b>
             <small>
