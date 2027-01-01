@@ -10,7 +10,6 @@ export function useStore() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as AppData;
-        // Merge with defaults for any missing fields
         const defaults = getDefaults();
         const merged: AppData = {
           profile: { ...defaults.profile, ...parsed.profile },
@@ -20,7 +19,6 @@ export function useStore() {
           goals: parsed.goals?.length ? parsed.goals : defaults.goals,
           internship: { ...defaults.internship, ...parsed.internship },
           chinese: { ...defaults.chinese, ...parsed.chinese },
-          chapters: parsed.chapters?.length ? parsed.chapters : defaults.chapters,
           extraNotes: parsed.extraNotes || "",
         };
         setData(merged);
@@ -32,11 +30,6 @@ export function useStore() {
     }
   }, []);
 
-  const save = useCallback((newData: AppData) => {
-    setData(newData);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(newData)); } catch {}
-  }, []);
-
   const update = useCallback((fn: (d: AppData) => AppData) => {
     setData(prev => {
       if (!prev) return prev;
@@ -46,5 +39,5 @@ export function useStore() {
     });
   }, []);
 
-  return { data, save, update };
+  return { data, update };
 }
