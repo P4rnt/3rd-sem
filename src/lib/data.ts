@@ -1,4 +1,3 @@
-// ===================== TYPES =====================
 export interface Profile {
   fullName: string;
   dob: string;
@@ -29,7 +28,7 @@ export interface Teacher {
   name: string;
   designation: string;
   qualification: string;
-  type: string; // Regular / Contract
+  type: string;
 }
 
 export interface Subject {
@@ -54,14 +53,7 @@ export interface Goal {
   icon: string;
   description: string;
   targetYear: string;
-  progress: number; // 0-100
-}
-
-export interface ChapterMeta {
-  id: string;
-  title: string;
-  emoji: string;
-  visible: boolean;
+  progress: number;
 }
 
 export interface InternshipData {
@@ -88,11 +80,11 @@ export interface AppData {
   goals: Goal[];
   internship: InternshipData;
   chinese: LanguageData;
-  chapters: ChapterMeta[];
   extraNotes: string;
 }
 
-// ===================== DEFAULTS =====================
+const uid = () => Math.random().toString(36).slice(2, 10);
+
 export const defaultProfile: Profile = {
   fullName: "Prashant Kumar",
   dob: "2005-01-01",
@@ -103,20 +95,20 @@ export const defaultProfile: Profile = {
   session: "2025-2028",
   admissionYear: "2025",
   rollNumber: "",
-  intro: "Mechanical Engineering Diploma student at Government Polytechnic Muzaffarpur, Bihar. Passionate about engineering, innovation, and building a strong foundation for competitive exams like JEE.",
+  intro: "Mechanical Engineering Diploma student at Government Polytechnic Muzaffarpur, Bihar. Passionate about engineering, innovation, and building a strong foundation for JEE.",
   interests: "Thermodynamics, Machine Design, Coding, Chinese Language, AI & Robotics",
   skills: "Mechanical Drawing, CAD Basics, Python, Problem Solving, Team Leadership",
   hobbies: "Reading engineering journals, Learning Chinese, Playing chess, Fitness & Sports",
   favSubjects: "Thermal Engineering, Theory of Machines, Manufacturing Technology",
-  careerAmbitions: "Clear JEE 2028, Get into IIT Bombay or NIT Trichy, Become a Mechanical Engineer in R&D, Work on cutting-edge technology and sustainable energy solutions",
+  careerAmbitions: "Clear JEE 2028, Get into IIT Bombay or NIT Trichy, Become a Mechanical Engineer in R&D",
   engInterests: "Thermodynamics, Fluid Mechanics, Robotics, Renewable Energy, Automobile Engineering, AI in Manufacturing",
-  achievements: "Joined Diploma in Mechanical Engineering, Started JEE preparation from Class 11 equivalent, Learning Chinese language, Goal setting for IIT/NIT",
+  achievements: "Joined Diploma in Mechanical Engineering, Started JEE preparation, Learning Chinese language, Goal setting for IIT/NIT",
   strengths: "Dedicated and disciplined, Quick learner, Strong analytical thinking, Good time management",
   improvements: "Need to improve speed in problem solving, Focus on advanced mathematics, Build more hands-on project experience",
   photoUrl: "",
   address: "Muzaffarpur, Bihar",
   email: "",
-  phone: ""
+  phone: "",
 };
 
 export const defaultTeachers: Teacher[] = [
@@ -142,7 +134,6 @@ export const defaultSubjects: Subject[] = [
 ];
 
 export const defaultJee: JeeChecklist[] = [
-  // Physics
   { id: "j1", subject: "Physics", topic: "Kinematics", done: false },
   { id: "j2", subject: "Physics", topic: "Laws of Motion", done: false },
   { id: "j3", subject: "Physics", topic: "Work, Energy & Power", done: false },
@@ -155,7 +146,6 @@ export const defaultJee: JeeChecklist[] = [
   { id: "j10", subject: "Physics", topic: "Magnetism & EM Induction", done: false },
   { id: "j11", subject: "Physics", topic: "Optics", done: false },
   { id: "j12", subject: "Physics", topic: "Modern Physics", done: false },
-  // Chemistry
   { id: "j13", subject: "Chemistry", topic: "Atomic Structure", done: false },
   { id: "j14", subject: "Chemistry", topic: "Chemical Bonding", done: false },
   { id: "j15", subject: "Chemistry", topic: "Chemical Equilibrium", done: false },
@@ -166,7 +156,6 @@ export const defaultJee: JeeChecklist[] = [
   { id: "j20", subject: "Chemistry", topic: "Electrochemistry", done: false },
   { id: "j21", subject: "Chemistry", topic: "Coordination Compounds", done: false },
   { id: "j22", subject: "Chemistry", topic: "Chemical Kinetics", done: false },
-  // Mathematics
   { id: "j23", subject: "Mathematics", topic: "Sets, Relations & Functions", done: false },
   { id: "j24", subject: "Mathematics", topic: "Trigonometry", done: false },
   { id: "j25", subject: "Mathematics", topic: "Complex Numbers", done: false },
@@ -182,58 +171,29 @@ export const defaultJee: JeeChecklist[] = [
 ];
 
 export const defaultGoals: Goal[] = [
-  { id: "g1", title: "IIT Bombay", icon: "🎯", description: "Crack JEE Main & Advanced and get into IIT Bombay - Mechanical Engineering", targetYear: "2028", progress: 5 },
-  { id: "g2", title: "NIT Trichy", icon: "🏛️", description: "Alternative dream college - NIT Tiruchirappalli through JEE Main", targetYear: "2028", progress: 5 },
-  { id: "g3", title: "Clear 4th Semester", icon: "📘", description: "Score above 80% in 4th semester exams with strong understanding", targetYear: "2026", progress: 20 },
-  { id: "g4", title: "Chinese Language HSK 2", icon: "🇨🇳", description: "Reach HSK Level 2 in Mandarin Chinese by end of 2026", targetYear: "2026", progress: 10 },
-  { id: "g5", title: "Internship Complete", icon: "💼", description: "Successfully complete July internship and gain practical experience", targetYear: "2026", progress: 0 },
-  { id: "g6", title: "5th Semester Ready", icon: "🚀", description: "Be fully prepared for 5th semester starting after internship", targetYear: "2027", progress: 0 },
+  { id: "g1", title: "IIT Bombay", icon: "🎯", description: "Crack JEE Main & Advanced — Mechanical Engineering", targetYear: "2028", progress: 5 },
+  { id: "g2", title: "NIT Trichy", icon: "🏛️", description: "Alternative dream college via JEE Main", targetYear: "2028", progress: 5 },
+  { id: "g3", title: "Clear 4th Semester", icon: "📘", description: "Score above 80% with strong understanding", targetYear: "2026", progress: 20 },
+  { id: "g4", title: "Chinese HSK 2", icon: "🇨🇳", description: "Reach HSK Level 2 in Mandarin Chinese", targetYear: "2026", progress: 10 },
+  { id: "g5", title: "Internship Complete", icon: "💼", description: "Complete July internship with good experience", targetYear: "2026", progress: 0 },
+  { id: "g6", title: "5th Semester Ready", icon: "🚀", description: "Be fully prepared for 5th semester", targetYear: "2027", progress: 0 },
 ];
 
 export const defaultInternship: InternshipData = {
   company: "",
-  role: "Intern - Mechanical Engineering",
+  role: "Intern — Mechanical Engineering",
   duration: "1 Month (July)",
   startDate: "2026-07-01",
   status: "Upcoming",
-  notes: "Industrial training / internship during July break between 4th and 5th semester"
+  notes: "Industrial training during July break between 4th & 5th semester",
 };
 
 export const defaultChinese: LanguageData = {
   name: "Mandarin Chinese",
   level: "Beginner",
   progress: 10,
-  goals: "HSK 1 → HSK 2 by end of 2026, basic conversational fluency, read simple texts"
+  goals: "HSK 1 → HSK 2 by end of 2026, basic conversational fluency",
 };
-
-export const defaultChapters: ChapterMeta[] = [
-  { id: "cover", title: "Cover", emoji: "✨", visible: true },
-  { id: "about", title: "About Me", emoji: "👤", visible: true },
-  { id: "college", title: "College Info", emoji: "🏛️", visible: true },
-  { id: "teachers", title: "Teachers", emoji: "👨‍🏫", visible: true },
-  { id: "subjects", title: "Subjects", emoji: "📚", visible: true },
-  { id: "attendance", title: "Attendance", emoji: "📊", visible: true },
-  { id: "jee", title: "JEE Prep", emoji: "🎯", visible: true },
-  { id: "goals", title: "Goals", emoji: "🏆", visible: true },
-  { id: "internship", title: "Internship", emoji: "💼", visible: true },
-  { id: "chinese", title: "Chinese", emoji: "🇨🇳", visible: true },
-  { id: "heatmap", title: "Activity", emoji: "📈", visible: true },
-  { id: "passport", title: "Passport", emoji: "🪪", visible: true },
-  { id: "extra1", title: "Page 13", emoji: "📝", visible: false },
-  { id: "extra2", title: "Page 14", emoji: "📝", visible: false },
-  { id: "extra3", title: "Page 15", emoji: "📝", visible: false },
-  { id: "extra4", title: "Page 16", emoji: "📝", visible: false },
-  { id: "extra5", title: "Page 17", emoji: "📝", visible: false },
-  { id: "extra6", title: "Page 18", emoji: "📝", visible: false },
-  { id: "extra7", title: "Page 19", emoji: "📝", visible: false },
-  { id: "extra8", title: "Page 20", emoji: "📝", visible: false },
-  { id: "extra9", title: "Page 21", emoji: "📝", visible: false },
-  { id: "extra10", title: "Page 22", emoji: "📝", visible: false },
-  { id: "extra11", title: "Page 23", emoji: "📝", visible: false },
-  { id: "extra12", title: "Page 24", emoji: "📝", visible: false },
-];
-
-export const STORAGE_KEY = "prashant-wrapped-2026";
 
 export function getDefaults(): AppData {
   return {
@@ -244,7 +204,8 @@ export function getDefaults(): AppData {
     goals: defaultGoals.map(g => ({ ...g })),
     internship: { ...defaultInternship },
     chinese: { ...defaultChinese },
-    chapters: defaultChapters.map(c => ({ ...c })),
     extraNotes: "",
   };
 }
+
+export const STORAGE_KEY = "prashant-passport-2026";
