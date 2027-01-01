@@ -1,16 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Wrapped 2026 — Year in Review",
-  description: "Your 2026 year wrapped with colorful stats, memories, and achievements.",
-  manifest: undefined,
+  title: "Prashant's 2026 Wrapped — Personal Progress Diary",
+  description: "Personal progress diary, year wrapped, and goal tracker for Prashant Kumar — Mechanical Engineering, GP Muzaffarpur",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0a0a",
+  themeColor: "#050510",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
